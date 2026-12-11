@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LiFePO4 cost per Wh | PricePerBuck</title><meta name="description" content="Compare LiFePO4 batteries by cost per watt-hour.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><a class="logo" href="index.html">PricePerBuck</a><nav><a href="protein.html">Protein</a><a href="batteries.html" aria-current=page>Batteries</a><a href="power.html">Power stations</a><a href="about.html">About</a></nav></header>
+<main><h1>LiFePO4 batteries</h1><p>Enter the price of each battery to see what one watt-hour costs.</p>
+<div class="controls"><div id="filters"><button data-f="all" aria-pressed="true">All</button><button data-f="12" aria-pressed="false">12V</button><button data-f="24" aria-pressed="false">24V</button><button data-f="48" aria-pressed="false">48V</button></div>
+<label>Sort by <select id="sort"><option value="cost">Cost per Wh</option><option value="ah">Capacity (Ah)</option></select></label><button id="resort">Update ranking</button></div>
+<ul id="list"></ul></main>
+<footer><p>PricePerBuck may earn a commission from some links, at no extra cost to you.</p><p><a href="privacy.html">Privacy</a></p></footer>
+<script>const KIND="batteries";</script><script src="app.js"></script></body></html>

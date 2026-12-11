@@ -1,0 +1,6 @@
+[
+ {"brand":"SAMPLE","name":"Whey Isolate","type":"Isolate","size_g":900,"serving_g":30,"protein_per_serving_g":25,"servings":30,"url":""},
+ {"brand":"SAMPLE","name":"Whey Concentrate","type":"Concentrate","size_g":2000,"serving_g":33,"protein_per_serving_g":24,"servings":60,"url":""},
+ {"brand":"SAMPLE","name":"Plant Blend","type":"Vegan","size_g":900,"serving_g":35,"protein_per_serving_g":22,"servings":25,"url":""},
+ {"brand":"SAMPLE","name":"Micellar Casein","type":"Casein","size_g":900,"serving_g":33,"protein_per_serving_g":24,"servings":27,"url":""}
+]

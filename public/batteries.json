@@ -1,0 +1,5 @@
+[
+ {"brand":"SAMPLE","name":"100Ah","voltage":12,"amp_hours":100,"watt_hours":1280,"url":""},
+ {"brand":"SAMPLE","name":"100Ah","voltage":24,"amp_hours":100,"watt_hours":2560,"url":""},
+ {"brand":"SAMPLE","name":"100Ah","voltage":48,"amp_hours":100,"watt_hours":5120,"url":""}
+]

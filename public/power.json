@@ -1,0 +1,5 @@
+[
+ {"brand":"SAMPLE","name":"Compact 300","watt_hours":288,"output_watts":300,"url":""},
+ {"brand":"SAMPLE","name":"Mid 1000","watt_hours":1024,"output_watts":1800,"url":""},
+ {"brand":"SAMPLE","name":"Large 2000","watt_hours":2048,"output_watts":2400,"url":""}
+]
