@@ -79,7 +79,10 @@
   "serving_g": 34,
   "protein_per_serving_g": 24,
   "servings": 53,
-  "url": "https://www.amazon.com/s?k=Optimum+Nutrition+Gold+Standard+100%25+Casein+4+lb"
+  "url": "https://www.amazon.com/s?k=Optimum+Nutrition+Gold+Standard+100%25+Casein+4+lb",
+  "price": 97.49,
+  "price_date": "11 Dec 2026",
+  "price_source": "Optimum Nutrition"
  },
  {
   "brand": "Naked Nutrition",
@@ -89,7 +92,10 @@
   "serving_g": 30,
   "protein_per_serving_g": 27,
   "servings": 76,
-  "url": "https://www.amazon.com/s?k=Naked+Pea+protein+5+lb+unflavored"
+  "url": "https://www.amazon.com/s?k=Naked+Pea+protein+5+lb+unflavored",
+  "price": 57.99,
+  "price_date": "11 Dec 2026",
+  "price_source": "Naked Nutrition"
  },
  {
   "brand": "Naked Nutrition",
@@ -109,7 +115,11 @@
   "serving_g": 46,
   "protein_per_serving_g": 21,
   "servings": 20,
-  "url": "https://www.amazon.com/s?k=Orgain+Organic+Protein+plant+based+powder+2.03+lb"
+  "url": "https://www.amazon.com/s?k=Orgain+Organic+Protein+plant+based+powder+2.03+lb",
+  "price": 37.99,
+  "price_date": "11 Dec 2026",
+  "price_source": "Orgain",
+  "note": "Page also shows $32.29 under purchase options"
  },
  {
   "brand": "Naked Nutrition",
@@ -152,5 +162,33 @@
   "price_source": "Sunwarrior",
   "url": "https://www.amazon.com/s?k=Sunwarrior+Active+Protein+1kg",
   "note": "Out of stock at check; serving size worked out from 1000 g / 20"
+ },
+ {
+  "brand": "Naked Nutrition",
+  "name": "Naked Pea 2 lb unflavored",
+  "type": "Vegan",
+  "size_g": 907,
+  "serving_g": 30,
+  "protein_per_serving_g": 27,
+  "servings": 30,
+  "price": 34.8,
+  "price_date": "11 Dec 2026",
+  "price_source": "Naked Nutrition",
+  "note": "Calculated from the site's $1.16 per serving x 30; serving size worked out from weight / servings",
+  "url": "https://www.amazon.com/s?k=Naked+Pea+protein+2+lb+unflavored"
+ },
+ {
+  "brand": "Naked Nutrition",
+  "name": "Naked Pea 1 lb unflavored",
+  "type": "Vegan",
+  "size_g": 454,
+  "serving_g": 30,
+  "protein_per_serving_g": 27,
+  "servings": 15,
+  "price": 19.95,
+  "price_date": "11 Dec 2026",
+  "price_source": "Naked Nutrition",
+  "note": "Calculated from the site's $1.33 per serving x 15; serving size worked out from weight / servings",
+  "url": "https://www.amazon.com/s?k=Naked+Pea+protein+1+lb+unflavored"
  }
 ]
