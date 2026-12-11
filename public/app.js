@@ -53,6 +53,11 @@ fetch(KIND + '.json').then(r => r.json()).then(data => {
     unit.append(out, el('span', protein ? 'per gram' : 'per Wh'));
     li.append(info, unit, label);
     const r = { p, li, input, out };
+    if (p.price) {
+      input.value = p.price;
+      info.append(el('small', `Price checked ${p.price_date} on ${p.price_source} site${p.note ? ' (' + p.note + ')' : ''}. Amazon price may differ.`, 'checked'));
+      show(r);
+    }
     input.addEventListener('input', () => show(r));
     return r;
   });

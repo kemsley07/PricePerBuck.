@@ -1,35 +1,207 @@
 [
  {
   "brand": "LiTime",
-  "name": "12V 100Ah",
+  "name": "12V 100Ah Group24",
   "voltage": 12,
   "amp_hours": 100,
   "watt_hours": 1280,
-  "url": "https://www.amazon.com/s?k=LiTime+12V+100Ah+LiFePO4+battery"
+  "price": 319.99,
+  "price_date": "11 Dec 2026",
+  "price_source": "LiTime",
+  "url": "https://www.amazon.com/s?k=LiTime+12V+100Ah+Group24+LiFePO4+battery"
  },
  {
   "brand": "LiTime",
-  "name": "12V 100Ah Max",
+  "name": "12V 100Ah Group24 Smart",
   "voltage": 12,
   "amp_hours": 100,
   "watt_hours": 1280,
-  "url": "https://www.amazon.com/s?k=LiTime+12V+100Ah+Max+LiFePO4+battery"
+  "price": 365.99,
+  "price_date": "11 Dec 2026",
+  "price_source": "LiTime",
+  "url": "https://www.amazon.com/s?k=LiTime+12V+100Ah+Group24+Smart+LiFePO4+battery"
+ },
+ {
+  "brand": "LiTime",
+  "name": "12V 100Ah ComFlex Smart",
+  "voltage": 12,
+  "amp_hours": 100,
+  "watt_hours": 1280,
+  "price": 369.99,
+  "price_date": "11 Dec 2026",
+  "price_source": "LiTime",
+  "url": "https://www.amazon.com/s?k=LiTime+12V+100Ah+ComFlex+Smart+LiFePO4+battery"
+ },
+ {
+  "brand": "LiTime",
+  "name": "12V 50Ah",
+  "voltage": 12,
+  "amp_hours": 50,
+  "watt_hours": 640,
+  "price": 209.99,
+  "price_date": "11 Dec 2026",
+  "price_source": "LiTime",
+  "url": "https://www.amazon.com/s?k=LiTime+12V+50Ah+LiFePO4+battery"
+ },
+ {
+  "brand": "LiTime",
+  "name": "12V 200Ah Smart",
+  "voltage": 12,
+  "amp_hours": 200,
+  "watt_hours": 2560,
+  "price": 519.99,
+  "price_date": "11 Dec 2026",
+  "price_source": "LiTime",
+  "url": "https://www.amazon.com/s?k=LiTime+12V+200Ah+Smart+LiFePO4+battery"
+ },
+ {
+  "brand": "LiTime",
+  "name": "12V 230Ah Smart",
+  "voltage": 12,
+  "amp_hours": 230,
+  "watt_hours": 2944,
+  "price": 589.99,
+  "price_date": "11 Dec 2026",
+  "price_source": "LiTime",
+  "url": "https://www.amazon.com/s?k=LiTime+12V+230Ah+Smart+LiFePO4+battery"
+ },
+ {
+  "brand": "LiTime",
+  "name": "24V 100Ah",
+  "voltage": 24,
+  "amp_hours": 100,
+  "watt_hours": 2560,
+  "price": 519.99,
+  "price_date": "11 Dec 2026",
+  "price_source": "LiTime",
+  "url": "https://www.amazon.com/s?k=LiTime+24V+100Ah+LiFePO4+battery"
+ },
+ {
+  "brand": "LiTime",
+  "name": "24V 100Ah Smart",
+  "voltage": 24,
+  "amp_hours": 100,
+  "watt_hours": 2560,
+  "price": 539.99,
+  "price_date": "11 Dec 2026",
+  "price_source": "LiTime",
+  "url": "https://www.amazon.com/s?k=LiTime+24V+100Ah+Smart+LiFePO4+battery"
+ },
+ {
+  "brand": "LiTime",
+  "name": "24V 100Ah Smart ComFlex",
+  "voltage": 24,
+  "amp_hours": 100,
+  "watt_hours": 2560,
+  "price": 559.99,
+  "price_date": "11 Dec 2026",
+  "price_source": "LiTime",
+  "url": "https://www.amazon.com/s?k=LiTime+24V+100Ah+Smart+ComFlex+LiFePO4+battery"
+ },
+ {
+  "brand": "LiTime",
+  "name": "48V 100Ah GC Smart",
+  "voltage": 48,
+  "amp_hours": 100,
+  "watt_hours": 5120,
+  "price": 999.99,
+  "price_date": "11 Dec 2026",
+  "price_source": "LiTime",
+  "url": "https://www.amazon.com/s?k=LiTime+48V+100Ah+GC+Smart+LiFePO4+battery"
+ },
+ {
+  "brand": "LiTime",
+  "name": "48V 100Ah ComFlex Smart (200A)",
+  "voltage": 48,
+  "amp_hours": 100,
+  "watt_hours": 5120,
+  "price": 1097.99,
+  "price_date": "11 Dec 2026",
+  "price_source": "LiTime",
+  "url": "https://www.amazon.com/s?k=LiTime+48V+100Ah+ComFlex+Smart+%28200A%29+LiFePO4+battery"
  },
  {
   "brand": "Renogy",
-  "name": "12V 100Ah Core",
+  "name": "Mini 12.8V 100Ah",
   "voltage": 12,
   "amp_hours": 100,
   "watt_hours": 1280,
-  "url": "https://www.amazon.com/s?k=Renogy+12V+100Ah+Core+LiFePO4+battery"
+  "price": 307.99,
+  "price_date": "11 Dec 2026",
+  "price_source": "Renogy",
+  "url": "https://www.amazon.com/s?k=Renogy+Mini+12.8V+100Ah+LiFePO4+battery",
+  "note": "'From' price"
  },
  {
   "brand": "Renogy",
-  "name": "Core Mini 12.8V 100Ah",
+  "name": "12V 100Ah Trolling Motor Core",
   "voltage": 12,
   "amp_hours": 100,
   "watt_hours": 1280,
-  "url": "https://www.amazon.com/s?k=Renogy+Core+Mini+12.8V+100Ah+LiFePO4+battery"
+  "price": 318.99,
+  "price_date": "11 Dec 2026",
+  "price_source": "Renogy",
+  "url": "https://www.amazon.com/s?k=Renogy+12V+100Ah+Trolling+Motor+Core+LiFePO4+battery",
+  "note": "'From' price"
+ },
+ {
+  "brand": "Renogy",
+  "name": "Mini 12V 100Ah DuoHeat Group 22NF",
+  "voltage": 12,
+  "amp_hours": 100,
+  "watt_hours": 1280,
+  "price": 356.99,
+  "price_date": "11 Dec 2026",
+  "price_source": "Renogy",
+  "url": "https://www.amazon.com/s?k=Renogy+Mini+12V+100Ah+DuoHeat+Group+22NF+LiFePO4+battery",
+  "note": "'From' price"
+ },
+ {
+  "brand": "Renogy",
+  "name": "Reserve Mini Smart 12V 100Ah",
+  "voltage": 12,
+  "amp_hours": 100,
+  "watt_hours": 1280,
+  "price": 399.99,
+  "price_date": "11 Dec 2026",
+  "price_source": "Renogy",
+  "url": "https://www.amazon.com/s?k=Renogy+Reserve+Mini+Smart+12V+100Ah+LiFePO4+battery",
+  "note": "'From' price"
+ },
+ {
+  "brand": "Renogy",
+  "name": "Mini 12V 200Ah",
+  "voltage": 12,
+  "amp_hours": 200,
+  "watt_hours": 2560,
+  "price": 653.99,
+  "price_date": "11 Dec 2026",
+  "price_source": "Renogy",
+  "url": "https://www.amazon.com/s?k=Renogy+Mini+12V+200Ah+LiFePO4+battery",
+  "note": "'From' price"
+ },
+ {
+  "brand": "Renogy",
+  "name": "12V 200Ah with Bluetooth",
+  "voltage": 12,
+  "amp_hours": 200,
+  "watt_hours": 2560,
+  "price": 769.99,
+  "price_date": "11 Dec 2026",
+  "price_source": "Renogy",
+  "url": "https://www.amazon.com/s?k=Renogy+12V+200Ah+with+Bluetooth+LiFePO4+battery",
+  "note": "'From' price"
+ },
+ {
+  "brand": "Renogy",
+  "name": "12V 50Ah Core",
+  "voltage": 12,
+  "amp_hours": 50,
+  "watt_hours": 640,
+  "price": 196.99,
+  "price_date": "11 Dec 2026",
+  "price_source": "Renogy",
+  "url": "https://www.amazon.com/s?k=Renogy+12V+50Ah+Core+LiFePO4+battery"
  },
  {
   "brand": "Battle Born",
@@ -37,46 +209,131 @@
   "voltage": 12,
   "amp_hours": 100,
   "watt_hours": 1280,
+  "price": 799,
+  "price_date": "11 Dec 2026",
+  "price_source": "Battle Born",
   "url": "https://www.amazon.com/s?k=Battle+Born+12V+100Ah+LiFePO4+battery"
  },
  {
-  "brand": "LiTime",
+  "brand": "Battle Born",
+  "name": "12V 100Ah Smart",
+  "voltage": 12,
+  "amp_hours": 100,
+  "watt_hours": 1280,
+  "price": 949,
+  "price_date": "11 Dec 2026",
+  "price_source": "Battle Born",
+  "url": "https://www.amazon.com/s?k=Battle+Born+12V+100Ah+Smart+LiFePO4+battery"
+ },
+ {
+  "brand": "Battle Born",
+  "name": "12V 75Ah Group 24",
+  "voltage": 12,
+  "amp_hours": 75,
+  "watt_hours": 960,
+  "price": 699,
+  "price_date": "11 Dec 2026",
+  "price_source": "Battle Born",
+  "url": "https://www.amazon.com/s?k=Battle+Born+12V+75Ah+Group+24+LiFePO4+battery"
+ },
+ {
+  "brand": "Battle Born",
+  "name": "24V 50Ah",
+  "voltage": 24,
+  "amp_hours": 50,
+  "watt_hours": 1280,
+  "price": 879,
+  "price_date": "11 Dec 2026",
+  "price_source": "Battle Born",
+  "url": "https://www.amazon.com/s?k=Battle+Born+24V+50Ah+LiFePO4+battery"
+ },
+ {
+  "brand": "Redodo",
+  "name": "12V 100Ah Ultra-Mini",
+  "voltage": 12,
+  "amp_hours": 100,
+  "watt_hours": 1280,
+  "price": 269.99,
+  "price_date": "11 Dec 2026",
+  "price_source": "Redodo",
+  "url": "https://www.amazon.com/s?k=Redodo+12V+100Ah+Ultra-Mini+LiFePO4+battery"
+ },
+ {
+  "brand": "Redodo",
+  "name": "12V 100Ah Group 24 Bluetooth",
+  "voltage": 12,
+  "amp_hours": 100,
+  "watt_hours": 1280,
+  "price": 259.99,
+  "price_date": "11 Dec 2026",
+  "price_source": "Redodo",
+  "url": "https://www.amazon.com/s?k=Redodo+12V+100Ah+Group+24+Bluetooth+LiFePO4+battery"
+ },
+ {
+  "brand": "Redodo",
+  "name": "12V 165Ah Group 31 Bluetooth",
+  "voltage": 12,
+  "amp_hours": 165,
+  "watt_hours": 2112,
+  "price": 386.99,
+  "price_date": "11 Dec 2026",
+  "price_source": "Redodo",
+  "url": "https://www.amazon.com/s?k=Redodo+12V+165Ah+Group+31+Bluetooth+LiFePO4+battery"
+ },
+ {
+  "brand": "Redodo",
   "name": "24V 100Ah",
   "voltage": 24,
   "amp_hours": 100,
   "watt_hours": 2560,
-  "url": "https://www.amazon.com/s?k=LiTime+24V+100Ah+LiFePO4+battery"
+  "price": 422.99,
+  "price_date": "11 Dec 2026",
+  "price_source": "Redodo",
+  "url": "https://www.amazon.com/s?k=Redodo+24V+100Ah+LiFePO4+battery"
  },
  {
-  "brand": "Renogy",
-  "name": "24V 100Ah Core",
+  "brand": "Redodo",
+  "name": "24V 200Ah",
   "voltage": 24,
-  "amp_hours": 100,
-  "watt_hours": 2560,
-  "url": "https://www.amazon.com/s?k=Renogy+24V+100Ah+Core+LiFePO4+battery"
- },
- {
-  "brand": "Power Queen",
-  "name": "24V 100Ah",
-  "voltage": 24,
-  "amp_hours": 100,
-  "watt_hours": 2560,
-  "url": "https://www.amazon.com/s?k=Power+Queen+24V+100Ah+LiFePO4+battery"
- },
- {
-  "brand": "LiTime",
-  "name": "48V 100Ah",
-  "voltage": 48,
-  "amp_hours": 100,
+  "amp_hours": 200,
   "watt_hours": 5120,
-  "url": "https://www.amazon.com/s?k=LiTime+48V+100Ah+LiFePO4+battery"
+  "price": 859.99,
+  "price_date": "11 Dec 2026",
+  "price_source": "Redodo",
+  "url": "https://www.amazon.com/s?k=Redodo+24V+200Ah+LiFePO4+battery"
  },
  {
-  "brand": "LiTime",
-  "name": "48V 100Ah Smart ComFlex",
-  "voltage": 48,
+  "brand": "Epoch",
+  "name": "12V 100Ah Eco Series",
+  "voltage": 12,
   "amp_hours": 100,
-  "watt_hours": 5120,
-  "url": "https://www.amazon.com/s?k=LiTime+48V+100Ah+Smart+ComFlex+LiFePO4+battery"
+  "watt_hours": 1280,
+  "price": 325,
+  "price_date": "11 Dec 2026",
+  "price_source": "Epoch",
+  "url": "https://www.amazon.com/s?k=Epoch+12V+100Ah+Eco+Series+LiFePO4+battery",
+  "note": "Pre-order"
+ },
+ {
+  "brand": "Epoch",
+  "name": "12V 314Ah Eco Series",
+  "voltage": 12,
+  "amp_hours": 314,
+  "watt_hours": 4020,
+  "price": 849,
+  "price_date": "11 Dec 2026",
+  "price_source": "Epoch",
+  "url": "https://www.amazon.com/s?k=Epoch+12V+314Ah+Eco+Series+LiFePO4+battery"
+ },
+ {
+  "brand": "Epoch",
+  "name": "48V 125Ah Essential Series",
+  "voltage": 48,
+  "amp_hours": 125,
+  "watt_hours": 6400,
+  "price": 2199,
+  "price_date": "11 Dec 2026",
+  "price_source": "Epoch",
+  "url": "https://www.amazon.com/s?k=Epoch+48V+125Ah+Essential+Series+LiFePO4+battery"
  }
 ]

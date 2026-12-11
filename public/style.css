@@ -22,3 +22,5 @@ button{cursor:pointer}button[aria-pressed=true]{background:var(--tag);color:#142
 .unit{grid-row:span 2;background:var(--tag);color:#14213d;padding:.5rem .8rem;text-align:center;min-width:7.5rem}
 .unit b{display:block;font-size:1.5rem;font-weight:900}
 footer{color:var(--mute);font-size:.85rem;border-top:1px solid var(--line);margin-top:3rem}
+
+small.checked{display:block;margin-top:2px;opacity:.75}

@@ -1,72 +1,309 @@
 [
  {
   "brand": "Jackery",
-  "name": "Explorer 300 Plus",
+  "name": "Explorer 300",
+  "watt_hours": 292,
+  "output_watts": 300,
+  "price": 289,
+  "price_date": "11 Dec 2026",
+  "price_source": "Jackery",
+  "url": "https://www.amazon.com/s?k=Jackery+Explorer+300+portable+power+station"
+ },
+ {
+  "brand": "Jackery",
+  "name": "Explorer 300D",
+  "watt_hours": 288,
+  "output_watts": 140,
+  "price": 249,
+  "price_date": "11 Dec 2026",
+  "price_source": "Jackery",
+  "url": "https://www.amazon.com/s?k=Jackery+Explorer+300D+portable+power+station"
+ },
+ {
+  "brand": "Jackery",
+  "name": "Explorer 300 v2",
   "watt_hours": 288,
   "output_watts": 300,
-  "url": "https://www.amazon.com/s?k=Jackery+Explorer+300+Plus+portable+power+station"
+  "price": 299,
+  "price_date": "11 Dec 2026",
+  "price_source": "Jackery",
+  "url": "https://www.amazon.com/s?k=Jackery+Explorer+300+v2+portable+power+station",
+  "note": "Sold out at check"
  },
  {
-  "brand": "EcoFlow",
-  "name": "RIVER 3",
-  "watt_hours": 245,
-  "output_watts": 300,
-  "url": "https://www.amazon.com/s?k=EcoFlow+RIVER+3+portable+power+station"
- },
- {
-  "brand": "Anker SOLIX",
-  "name": "C300 (AC and DC)",
-  "watt_hours": 288,
-  "output_watts": 300,
-  "url": "https://www.amazon.com/s?k=Anker+SOLIX+C300+%28AC+and+DC%29+portable+power+station"
- },
- {
-  "brand": "Anker SOLIX",
-  "name": "C1000 Gen 2",
+  "brand": "Jackery",
+  "name": "HomePower 1000 Plus v2",
   "watt_hours": 1024,
-  "output_watts": 2000,
-  "url": "https://www.amazon.com/s?k=Anker+SOLIX+C1000+Gen+2+portable+power+station"
+  "output_watts": 1800,
+  "price": 779,
+  "price_date": "11 Dec 2026",
+  "price_source": "Jackery",
+  "url": "https://www.amazon.com/s?k=Jackery+HomePower+1000+Plus+v2+portable+power+station"
  },
  {
   "brand": "Jackery",
   "name": "Explorer 1000 v2",
   "watt_hours": 1070,
   "output_watts": 1500,
-  "url": "https://www.amazon.com/s?k=Jackery+Explorer+1000+v2+portable+power+station"
+  "price": 559,
+  "price_date": "11 Dec 2026",
+  "price_source": "Jackery",
+  "url": "https://www.amazon.com/s?k=Jackery+Explorer+1000+v2+portable+power+station",
+  "note": "Pre-order, ships Dec 22"
  },
  {
-  "brand": "EcoFlow",
-  "name": "DELTA 3 Plus",
-  "watt_hours": 1024,
-  "output_watts": 1800,
-  "url": "https://www.amazon.com/s?k=EcoFlow+DELTA+3+Plus+portable+power+station"
+  "brand": "Jackery",
+  "name": "Explorer 1500 v2",
+  "watt_hours": 1536,
+  "output_watts": 2000,
+  "price": 949,
+  "price_date": "11 Dec 2026",
+  "price_source": "Jackery",
+  "url": "https://www.amazon.com/s?k=Jackery+Explorer+1500+v2+portable+power+station"
  },
  {
-  "brand": "Bluetti",
-  "name": "AC180",
-  "watt_hours": 1152,
+  "brand": "Jackery",
+  "name": "Explorer 1500 Ultra",
+  "watt_hours": 1536,
   "output_watts": 1800,
-  "url": "https://www.amazon.com/s?k=Bluetti+AC180+portable+power+station"
+  "price": 1199,
+  "price_date": "11 Dec 2026",
+  "price_source": "Jackery",
+  "url": "https://www.amazon.com/s?k=Jackery+Explorer+1500+Ultra+portable+power+station"
  },
  {
   "brand": "Jackery",
   "name": "Explorer 2000 v2",
   "watt_hours": 2042,
   "output_watts": 2200,
+  "price": 999,
+  "price_date": "11 Dec 2026",
+  "price_source": "Jackery",
   "url": "https://www.amazon.com/s?k=Jackery+Explorer+2000+v2+portable+power+station"
  },
  {
-  "brand": "Bluetti",
-  "name": "Elite 200 V2",
-  "watt_hours": 2073.6,
-  "output_watts": 2600,
-  "url": "https://www.amazon.com/s?k=Bluetti+Elite+200+V2+portable+power+station"
+  "brand": "Jackery",
+  "name": "HomePower 2000 Plus v2",
+  "watt_hours": 2048,
+  "output_watts": 2400,
+  "price": 1889,
+  "price_date": "11 Dec 2026",
+  "price_source": "Jackery",
+  "url": "https://www.amazon.com/s?k=Jackery+HomePower+2000+Plus+v2+portable+power+station"
+ },
+ {
+  "brand": "Jackery",
+  "name": "HomePower 3600 Plus",
+  "watt_hours": 3584,
+  "output_watts": 3600,
+  "price": 2549,
+  "price_date": "11 Dec 2026",
+  "price_source": "Jackery",
+  "url": "https://www.amazon.com/s?k=Jackery+HomePower+3600+Plus+portable+power+station"
+ },
+ {
+  "brand": "Jackery",
+  "name": "Explorer 5000 Plus",
+  "watt_hours": 5040,
+  "output_watts": 7200,
+  "price": 5159,
+  "price_date": "11 Dec 2026",
+  "price_source": "Jackery",
+  "url": "https://www.amazon.com/s?k=Jackery+Explorer+5000+Plus+portable+power+station"
+ },
+ {
+  "brand": "EcoFlow",
+  "name": "RIVER 520 Gen4",
+  "watt_hours": 512,
+  "output_watts": 500,
+  "price": 309,
+  "price_date": "11 Dec 2026",
+  "price_source": "EcoFlow",
+  "url": "https://www.amazon.com/s?k=EcoFlow+RIVER+520+Gen4+portable+power+station",
+  "note": "Pre-order"
+ },
+ {
+  "brand": "EcoFlow",
+  "name": "RIVER 260 Gen4",
+  "watt_hours": 256,
+  "output_watts": 300,
+  "price": 229,
+  "price_date": "11 Dec 2026",
+  "price_source": "EcoFlow",
+  "url": "https://www.amazon.com/s?k=EcoFlow+RIVER+260+Gen4+portable+power+station",
+  "note": "Pre-order"
+ },
+ {
+  "brand": "EcoFlow",
+  "name": "DELTA 3 Classic",
+  "watt_hours": 1024,
+  "output_watts": 1800,
+  "price": 529,
+  "price_date": "11 Dec 2026",
+  "price_source": "EcoFlow",
+  "url": "https://www.amazon.com/s?k=EcoFlow+DELTA+3+Classic+portable+power+station"
+ },
+ {
+  "brand": "EcoFlow",
+  "name": "DELTA 3 Plus",
+  "watt_hours": 1024,
+  "output_watts": 1800,
+  "price": 719,
+  "price_date": "11 Dec 2026",
+  "price_source": "EcoFlow",
+  "url": "https://www.amazon.com/s?k=EcoFlow+DELTA+3+Plus+portable+power+station"
+ },
+ {
+  "brand": "EcoFlow",
+  "name": "DELTA 3 Max",
+  "watt_hours": 2048,
+  "output_watts": 2400,
+  "price": 899,
+  "price_date": "11 Dec 2026",
+  "price_source": "EcoFlow",
+  "url": "https://www.amazon.com/s?k=EcoFlow+DELTA+3+Max+portable+power+station"
  },
  {
   "brand": "EcoFlow",
   "name": "DELTA 3 Max Plus",
   "watt_hours": 2048,
   "output_watts": 3000,
-  "url": "https://www.amazon.com/s?k=EcoFlow+DELTA+3+Max+Plus+portable+power+station"
+  "price": 1199,
+  "price_date": "11 Dec 2026",
+  "price_source": "EcoFlow",
+  "url": "https://www.amazon.com/s?k=EcoFlow+DELTA+3+Max+Plus+portable+power+station",
+  "note": "Sold out at check"
+ },
+ {
+  "brand": "EcoFlow",
+  "name": "DELTA 3000 Gen4",
+  "watt_hours": 3072,
+  "output_watts": 3600,
+  "price": 1499,
+  "price_date": "11 Dec 2026",
+  "price_source": "EcoFlow",
+  "url": "https://www.amazon.com/s?k=EcoFlow+DELTA+3000+Gen4+portable+power+station",
+  "note": "Pre-order"
+ },
+ {
+  "brand": "EcoFlow",
+  "name": "DELTA 3 Ultra",
+  "watt_hours": 3072,
+  "output_watts": 3600,
+  "price": 2099,
+  "price_date": "11 Dec 2026",
+  "price_source": "EcoFlow",
+  "url": "https://www.amazon.com/s?k=EcoFlow+DELTA+3+Ultra+portable+power+station",
+  "note": "Pre-order"
+ },
+ {
+  "brand": "Bluetti",
+  "name": "Elite 100 mini",
+  "watt_hours": 1004.8,
+  "output_watts": 700,
+  "price": 399,
+  "price_date": "11 Dec 2026",
+  "price_source": "Bluetti",
+  "url": "https://www.amazon.com/s?k=Bluetti+Elite+100+mini+portable+power+station"
+ },
+ {
+  "brand": "Bluetti",
+  "name": "Elite 100 V2",
+  "watt_hours": 1024,
+  "output_watts": 1800,
+  "price": 549,
+  "price_date": "11 Dec 2026",
+  "price_source": "Bluetti",
+  "url": "https://www.amazon.com/s?k=Bluetti+Elite+100+V2+portable+power+station"
+ },
+ {
+  "brand": "Bluetti",
+  "name": "AC180",
+  "watt_hours": 1152,
+  "output_watts": 1800,
+  "price": 499,
+  "price_date": "11 Dec 2026",
+  "price_source": "Bluetti",
+  "url": "https://www.amazon.com/s?k=Bluetti+AC180+portable+power+station"
+ },
+ {
+  "brand": "Bluetti",
+  "name": "FridgePower",
+  "watt_hours": 2016,
+  "output_watts": 1800,
+  "price": 949,
+  "price_date": "11 Dec 2026",
+  "price_source": "Bluetti",
+  "url": "https://www.amazon.com/s?k=Bluetti+FridgePower+portable+power+station"
+ },
+ {
+  "brand": "Bluetti",
+  "name": "Elite 200 V2",
+  "watt_hours": 2073.6,
+  "output_watts": 2600,
+  "price": 949,
+  "price_date": "11 Dec 2026",
+  "price_source": "Bluetti",
+  "url": "https://www.amazon.com/s?k=Bluetti+Elite+200+V2+portable+power+station"
+ },
+ {
+  "brand": "Bluetti",
+  "name": "Apex 200",
+  "watt_hours": 2560,
+  "output_watts": 3600,
+  "price": 1399,
+  "price_date": "11 Dec 2026",
+  "price_source": "Bluetti",
+  "url": "https://www.amazon.com/s?k=Bluetti+Apex+200+portable+power+station"
+ },
+ {
+  "brand": "Bluetti",
+  "name": "Elite 300",
+  "watt_hours": 3014,
+  "output_watts": 2400,
+  "price": 1299,
+  "price_date": "11 Dec 2026",
+  "price_source": "Bluetti",
+  "url": "https://www.amazon.com/s?k=Bluetti+Elite+300+portable+power+station"
+ },
+ {
+  "brand": "Bluetti",
+  "name": "Elite 400",
+  "watt_hours": 3840,
+  "output_watts": 2600,
+  "price": 1499,
+  "price_date": "11 Dec 2026",
+  "price_source": "Bluetti",
+  "url": "https://www.amazon.com/s?k=Bluetti+Elite+400+portable+power+station"
+ },
+ {
+  "brand": "Bluetti",
+  "name": "Apex 300 + B300K",
+  "watt_hours": 5529.6,
+  "output_watts": 3840,
+  "price": 2799,
+  "price_date": "11 Dec 2026",
+  "price_source": "Bluetti",
+  "url": "https://www.amazon.com/s?k=Bluetti+Apex+300+%2B+B300K+portable+power+station"
+ },
+ {
+  "brand": "Anker",
+  "name": "SOLIX C1000 Gen 2",
+  "watt_hours": 1024,
+  "output_watts": 2000,
+  "price": 699.99,
+  "price_date": "11 Dec 2026",
+  "price_source": "Anker SOLIX",
+  "url": "https://www.amazon.com/s?k=Anker+SOLIX+C1000+Gen+2+portable+power+station"
+ },
+ {
+  "brand": "Anker",
+  "name": "SOLIX C2000 Gen 2",
+  "watt_hours": 2048,
+  "output_watts": 2400,
+  "price": 1199.99,
+  "price_date": "11 Dec 2026",
+  "price_source": "Anker SOLIX",
+  "url": "https://www.amazon.com/s?k=Anker+SOLIX+C2000+Gen+2+portable+power+station"
  }
 ]

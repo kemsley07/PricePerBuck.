@@ -17,7 +17,11 @@
   "serving_g": 31,
   "protein_per_serving_g": 24,
   "servings": 29,
-  "url": "https://www.amazon.com/s?k=Optimum+Nutrition+Gold+Standard+100%25+Whey+2+lb"
+  "url": "https://www.amazon.com/s?k=Optimum+Nutrition+Gold+Standard+100%25+Whey+2+lb",
+  "price": 74.49,
+  "price_date": "11 Dec 2026",
+  "price_source": "Optimum Nutrition",
+  "note": ""
  },
  {
   "brand": "Dymatize",
@@ -47,7 +51,11 @@
   "serving_g": 30,
   "protein_per_serving_g": 25,
   "servings": 76,
-  "url": "https://www.amazon.com/s?k=Naked+Whey+5+lb+grass+fed"
+  "url": "https://www.amazon.com/s?k=Naked+Whey+5+lb+grass+fed",
+  "price": 139.84,
+  "price_date": "11 Dec 2026",
+  "price_source": "Naked Nutrition",
+  "note": "Calculated from the site's $1.84 per serving x 76"
  },
  {
   "brand": "Naked Nutrition",
@@ -57,7 +65,11 @@
   "serving_g": 30,
   "protein_per_serving_g": 25,
   "servings": 30,
-  "url": "https://www.amazon.com/s?k=Naked+Whey+2+lb+grass+fed"
+  "url": "https://www.amazon.com/s?k=Naked+Whey+2+lb+grass+fed",
+  "price": 62.7,
+  "price_date": "11 Dec 2026",
+  "price_source": "Naked Nutrition",
+  "note": "Calculated from the site's $2.09 per serving x 30"
  },
  {
   "brand": "Optimum Nutrition",
@@ -98,5 +110,47 @@
   "protein_per_serving_g": 21,
   "servings": 20,
   "url": "https://www.amazon.com/s?k=Orgain+Organic+Protein+plant+based+powder+2.03+lb"
+ },
+ {
+  "brand": "Naked Nutrition",
+  "name": "Naked Whey 1 lb",
+  "type": "Concentrate",
+  "size_g": 454,
+  "serving_g": 30,
+  "protein_per_serving_g": 25,
+  "servings": 15,
+  "price": 37.95,
+  "price_date": "11 Dec 2026",
+  "price_source": "Naked Nutrition",
+  "url": "https://www.amazon.com/s?k=Naked+Whey+1+lb+grass+fed",
+  "note": "Calculated from the site's $2.53 per serving x 15"
+ },
+ {
+  "brand": "Transparent Labs",
+  "name": "Whey Protein Isolate 2 lb",
+  "type": "Isolate",
+  "size_g": 989,
+  "serving_g": 33,
+  "protein_per_serving_g": 28,
+  "servings": 30,
+  "price": 64.99,
+  "price_date": "11 Dec 2026",
+  "price_source": "Transparent Labs",
+  "url": "https://www.amazon.com/s?k=Transparent+Labs+Whey+Protein+Isolate+2+lb",
+  "note": "Serving size worked out from 989 g / 30 scoops"
+ },
+ {
+  "brand": "Sunwarrior",
+  "name": "Active Protein 1 kg",
+  "type": "Vegan",
+  "size_g": 1000,
+  "serving_g": 50,
+  "protein_per_serving_g": 30,
+  "servings": 20,
+  "price": 49.97,
+  "price_date": "11 Dec 2026",
+  "price_source": "Sunwarrior",
+  "url": "https://www.amazon.com/s?k=Sunwarrior+Active+Protein+1kg",
+  "note": "Out of stock at check; serving size worked out from 1000 g / 20"
  }
 ]
