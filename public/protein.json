@@ -1,6 +1,102 @@
 [
- {"brand":"SAMPLE","name":"Whey Isolate","type":"Isolate","size_g":900,"serving_g":30,"protein_per_serving_g":25,"servings":30,"url":""},
- {"brand":"SAMPLE","name":"Whey Concentrate","type":"Concentrate","size_g":2000,"serving_g":33,"protein_per_serving_g":24,"servings":60,"url":""},
- {"brand":"SAMPLE","name":"Plant Blend","type":"Vegan","size_g":900,"serving_g":35,"protein_per_serving_g":22,"servings":25,"url":""},
- {"brand":"SAMPLE","name":"Micellar Casein","type":"Casein","size_g":900,"serving_g":33,"protein_per_serving_g":24,"servings":27,"url":""}
+ {
+  "brand": "Optimum Nutrition",
+  "name": "Gold Standard 100% Whey 5 lb (isolate-led blend)",
+  "type": "Isolate",
+  "size_g": 2270,
+  "serving_g": 31,
+  "protein_per_serving_g": 24,
+  "servings": 73,
+  "url": "https://www.amazon.com/s?k=Optimum+Nutrition+Gold+Standard+100%25+Whey+5+lb"
+ },
+ {
+  "brand": "Optimum Nutrition",
+  "name": "Gold Standard 100% Whey 2 lb (isolate-led blend)",
+  "type": "Isolate",
+  "size_g": 907,
+  "serving_g": 31,
+  "protein_per_serving_g": 24,
+  "servings": 29,
+  "url": "https://www.amazon.com/s?k=Optimum+Nutrition+Gold+Standard+100%25+Whey+2+lb"
+ },
+ {
+  "brand": "Dymatize",
+  "name": "ISO100 Hydrolyzed Whey Isolate 5 lb",
+  "type": "Isolate",
+  "size_g": 2270,
+  "serving_g": 30,
+  "protein_per_serving_g": 25,
+  "servings": 76,
+  "url": "https://www.amazon.com/s?k=Dymatize+ISO100+5+lb"
+ },
+ {
+  "brand": "Isopure",
+  "name": "Zero Carb Whey Isolate 3 lb",
+  "type": "Isolate",
+  "size_g": 1360,
+  "serving_g": 31,
+  "protein_per_serving_g": 25,
+  "servings": 44,
+  "url": "https://www.amazon.com/s?k=Isopure+Zero+Carb+3+lb"
+ },
+ {
+  "brand": "Naked Nutrition",
+  "name": "Naked Whey 5 lb",
+  "type": "Concentrate",
+  "size_g": 2268,
+  "serving_g": 30,
+  "protein_per_serving_g": 25,
+  "servings": 76,
+  "url": "https://www.amazon.com/s?k=Naked+Whey+5+lb+grass+fed"
+ },
+ {
+  "brand": "Naked Nutrition",
+  "name": "Naked Whey 2 lb",
+  "type": "Concentrate",
+  "size_g": 907,
+  "serving_g": 30,
+  "protein_per_serving_g": 25,
+  "servings": 30,
+  "url": "https://www.amazon.com/s?k=Naked+Whey+2+lb+grass+fed"
+ },
+ {
+  "brand": "Optimum Nutrition",
+  "name": "Gold Standard 100% Casein 4 lb",
+  "type": "Casein",
+  "size_g": 1818,
+  "serving_g": 34,
+  "protein_per_serving_g": 24,
+  "servings": 53,
+  "url": "https://www.amazon.com/s?k=Optimum+Nutrition+Gold+Standard+100%25+Casein+4+lb"
+ },
+ {
+  "brand": "Naked Nutrition",
+  "name": "Naked Pea 5 lb unflavored",
+  "type": "Vegan",
+  "size_g": 2268,
+  "serving_g": 30,
+  "protein_per_serving_g": 27,
+  "servings": 76,
+  "url": "https://www.amazon.com/s?k=Naked+Pea+protein+5+lb+unflavored"
+ },
+ {
+  "brand": "Naked Nutrition",
+  "name": "Naked Pea 5 lb vanilla",
+  "type": "Vegan",
+  "size_g": 2268,
+  "serving_g": 37,
+  "protein_per_serving_g": 25,
+  "servings": 61,
+  "url": "https://www.amazon.com/s?k=Naked+Pea+protein+5+lb+vanilla"
+ },
+ {
+  "brand": "Orgain",
+  "name": "Organic Plant Based Protein 2.03 lb",
+  "type": "Vegan",
+  "size_g": 920,
+  "serving_g": 46,
+  "protein_per_serving_g": 21,
+  "servings": 20,
+  "url": "https://www.amazon.com/s?k=Orgain+Organic+Protein+plant+based+powder+2.03+lb"
+ }
 ]

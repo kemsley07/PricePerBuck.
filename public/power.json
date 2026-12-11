@@ -1,5 +1,72 @@
 [
- {"brand":"SAMPLE","name":"Compact 300","watt_hours":288,"output_watts":300,"url":""},
- {"brand":"SAMPLE","name":"Mid 1000","watt_hours":1024,"output_watts":1800,"url":""},
- {"brand":"SAMPLE","name":"Large 2000","watt_hours":2048,"output_watts":2400,"url":""}
+ {
+  "brand": "Jackery",
+  "name": "Explorer 300 Plus",
+  "watt_hours": 288,
+  "output_watts": 300,
+  "url": "https://www.amazon.com/s?k=Jackery+Explorer+300+Plus+portable+power+station"
+ },
+ {
+  "brand": "EcoFlow",
+  "name": "RIVER 3",
+  "watt_hours": 245,
+  "output_watts": 300,
+  "url": "https://www.amazon.com/s?k=EcoFlow+RIVER+3+portable+power+station"
+ },
+ {
+  "brand": "Anker SOLIX",
+  "name": "C300 (AC and DC)",
+  "watt_hours": 288,
+  "output_watts": 300,
+  "url": "https://www.amazon.com/s?k=Anker+SOLIX+C300+%28AC+and+DC%29+portable+power+station"
+ },
+ {
+  "brand": "Anker SOLIX",
+  "name": "C1000 Gen 2",
+  "watt_hours": 1024,
+  "output_watts": 2000,
+  "url": "https://www.amazon.com/s?k=Anker+SOLIX+C1000+Gen+2+portable+power+station"
+ },
+ {
+  "brand": "Jackery",
+  "name": "Explorer 1000 v2",
+  "watt_hours": 1070,
+  "output_watts": 1500,
+  "url": "https://www.amazon.com/s?k=Jackery+Explorer+1000+v2+portable+power+station"
+ },
+ {
+  "brand": "EcoFlow",
+  "name": "DELTA 3 Plus",
+  "watt_hours": 1024,
+  "output_watts": 1800,
+  "url": "https://www.amazon.com/s?k=EcoFlow+DELTA+3+Plus+portable+power+station"
+ },
+ {
+  "brand": "Bluetti",
+  "name": "AC180",
+  "watt_hours": 1152,
+  "output_watts": 1800,
+  "url": "https://www.amazon.com/s?k=Bluetti+AC180+portable+power+station"
+ },
+ {
+  "brand": "Jackery",
+  "name": "Explorer 2000 v2",
+  "watt_hours": 2042,
+  "output_watts": 2200,
+  "url": "https://www.amazon.com/s?k=Jackery+Explorer+2000+v2+portable+power+station"
+ },
+ {
+  "brand": "Bluetti",
+  "name": "Elite 200 V2",
+  "watt_hours": 2073.6,
+  "output_watts": 2600,
+  "url": "https://www.amazon.com/s?k=Bluetti+Elite+200+V2+portable+power+station"
+ },
+ {
+  "brand": "EcoFlow",
+  "name": "DELTA 3 Max Plus",
+  "watt_hours": 2048,
+  "output_watts": 3000,
+  "url": "https://www.amazon.com/s?k=EcoFlow+DELTA+3+Max+Plus+portable+power+station"
+ }
 ]

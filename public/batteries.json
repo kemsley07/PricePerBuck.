@@ -1,5 +1,82 @@
 [
- {"brand":"SAMPLE","name":"100Ah","voltage":12,"amp_hours":100,"watt_hours":1280,"url":""},
- {"brand":"SAMPLE","name":"100Ah","voltage":24,"amp_hours":100,"watt_hours":2560,"url":""},
- {"brand":"SAMPLE","name":"100Ah","voltage":48,"amp_hours":100,"watt_hours":5120,"url":""}
+ {
+  "brand": "LiTime",
+  "name": "12V 100Ah",
+  "voltage": 12,
+  "amp_hours": 100,
+  "watt_hours": 1280,
+  "url": "https://www.amazon.com/s?k=LiTime+12V+100Ah+LiFePO4+battery"
+ },
+ {
+  "brand": "LiTime",
+  "name": "12V 100Ah Max",
+  "voltage": 12,
+  "amp_hours": 100,
+  "watt_hours": 1280,
+  "url": "https://www.amazon.com/s?k=LiTime+12V+100Ah+Max+LiFePO4+battery"
+ },
+ {
+  "brand": "Renogy",
+  "name": "12V 100Ah Core",
+  "voltage": 12,
+  "amp_hours": 100,
+  "watt_hours": 1280,
+  "url": "https://www.amazon.com/s?k=Renogy+12V+100Ah+Core+LiFePO4+battery"
+ },
+ {
+  "brand": "Renogy",
+  "name": "Core Mini 12.8V 100Ah",
+  "voltage": 12,
+  "amp_hours": 100,
+  "watt_hours": 1280,
+  "url": "https://www.amazon.com/s?k=Renogy+Core+Mini+12.8V+100Ah+LiFePO4+battery"
+ },
+ {
+  "brand": "Battle Born",
+  "name": "12V 100Ah",
+  "voltage": 12,
+  "amp_hours": 100,
+  "watt_hours": 1280,
+  "url": "https://www.amazon.com/s?k=Battle+Born+12V+100Ah+LiFePO4+battery"
+ },
+ {
+  "brand": "LiTime",
+  "name": "24V 100Ah",
+  "voltage": 24,
+  "amp_hours": 100,
+  "watt_hours": 2560,
+  "url": "https://www.amazon.com/s?k=LiTime+24V+100Ah+LiFePO4+battery"
+ },
+ {
+  "brand": "Renogy",
+  "name": "24V 100Ah Core",
+  "voltage": 24,
+  "amp_hours": 100,
+  "watt_hours": 2560,
+  "url": "https://www.amazon.com/s?k=Renogy+24V+100Ah+Core+LiFePO4+battery"
+ },
+ {
+  "brand": "Power Queen",
+  "name": "24V 100Ah",
+  "voltage": 24,
+  "amp_hours": 100,
+  "watt_hours": 2560,
+  "url": "https://www.amazon.com/s?k=Power+Queen+24V+100Ah+LiFePO4+battery"
+ },
+ {
+  "brand": "LiTime",
+  "name": "48V 100Ah",
+  "voltage": 48,
+  "amp_hours": 100,
+  "watt_hours": 5120,
+  "url": "https://www.amazon.com/s?k=LiTime+48V+100Ah+LiFePO4+battery"
+ },
+ {
+  "brand": "LiTime",
+  "name": "48V 100Ah Smart ComFlex",
+  "voltage": 48,
+  "amp_hours": 100,
+  "watt_hours": 5120,
+  "url": "https://www.amazon.com/s?k=LiTime+48V+100Ah+Smart+ComFlex+LiFePO4+battery"
+ }
 ]

@@ -16,7 +16,7 @@ const el = (tag, text, cls) => {
 };
 function show(r) {
   const c = cost(r);
-  r.out.textContent = c === null ? '–' : '$' + c.toFixed(protein ? 3 : 2);
+  r.out.textContent = c === null ? '–' : '$' + c.toFixed(3);
 }
 function render() {
   const val = r => {
