@@ -99,7 +99,7 @@ function render() {
   }
 }
 
-fetch(KIND + '.json').then(r => r.json()).then(data => {
+fetch('/' + KIND + '.json').then(r => r.json()).then(data => {
   rows = data.map(p => {
     const li = el('li'), info = el('div'), unit = el('div', '', 'unit'), label = el('label', 'Price $ ');
     const name = el(p.url ? 'a' : 'strong', p.brand + ' ' + p.name);
