@@ -24,3 +24,15 @@ button{cursor:pointer}button[aria-pressed=true]{background:var(--tag);color:#142
 footer{color:var(--mute);font-size:.85rem;border-top:1px solid var(--line);margin-top:3rem}
 
 small.checked{display:block;margin-top:2px;opacity:.75}
+#more{border:1px solid var(--line);background:var(--card);padding:.6rem .9rem .3rem;margin:0 0 1rem}
+#more legend{font-weight:800;padding:0 .3rem}
+.checks,.fit{display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center;margin-bottom:.5rem}
+.checks label{display:flex;gap:.35rem;align-items:center}
+.checks input{width:auto;padding:0}
+.fit input{width:5rem}
+.note{color:var(--mute);font-size:.85rem;margin:.2rem 0}
+.chips{list-style:none;padding:0;margin:.35rem 0 .2rem;display:flex;flex-wrap:wrap;gap:.3rem}
+#list .chips li{display:inline-block;background:var(--bg);border:1px solid var(--line);padding:.05rem .45rem;margin:0;font-size:.8rem;border-radius:3px}
+#list .chips li.warn{background:#fff1c2;color:#5c4400;border-color:#e0c060}
+small.lead{font-size:.8rem}
+.src{color:var(--mute);font-size:.85rem}

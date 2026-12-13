@@ -7,7 +7,15 @@
   "price": 289,
   "price_date": "11 Dec 2026",
   "price_source": "Jackery",
-  "url": "https://www.amazon.com/s?k=Jackery+Explorer+300+portable+power+station"
+  "url": "https://www.amazon.com/s?k=Jackery+Explorer+300+portable+power+station",
+  "weight_lb": 7.1,
+  "dims_in": [
+   9.06,
+   5.24,
+   7.83
+  ],
+  "chemistry": "NMC",
+  "availability": "in"
  },
  {
   "brand": "Jackery",
@@ -17,7 +25,12 @@
   "price": 249,
   "price_date": "11 Dec 2026",
   "price_source": "Jackery",
-  "url": "https://www.amazon.com/s?k=Jackery+Explorer+300D+portable+power+station"
+  "url": "https://www.amazon.com/s?k=Jackery+Explorer+300D+portable+power+station",
+  "weight_lb": 5.5,
+  "chemistry": "LiFePO4",
+  "warranty_years": 5,
+  "warranty_note": "3 + 2 with registration",
+  "availability": "in"
  },
  {
   "brand": "Jackery",
@@ -28,7 +41,17 @@
   "price_date": "11 Dec 2026",
   "price_source": "Jackery",
   "url": "https://www.amazon.com/s?k=Jackery+Explorer+300+v2+portable+power+station",
-  "note": "Sold out at check"
+  "note": "Sold out at check",
+  "weight_lb": 8.16,
+  "dims_in": [
+   9.1,
+   6.0,
+   6.6
+  ],
+  "chemistry": "LiFePO4",
+  "warranty_years": 5,
+  "warranty_note": "3 + 2 with registration",
+  "availability": "out"
  },
  {
   "brand": "Jackery",
@@ -38,7 +61,10 @@
   "price": 779,
   "price_date": "11 Dec 2026",
   "price_source": "Jackery",
-  "url": "https://www.amazon.com/s?k=Jackery+HomePower+1000+Plus+v2+portable+power+station"
+  "url": "https://www.amazon.com/s?k=Jackery+HomePower+1000+Plus+v2+portable+power+station",
+  "weight_lb": 23.8,
+  "warranty_years": 5,
+  "availability": "in"
  },
  {
   "brand": "Jackery",
@@ -49,7 +75,18 @@
   "price_date": "11 Dec 2026",
   "price_source": "Jackery",
   "url": "https://www.amazon.com/s?k=Jackery+Explorer+1000+v2+portable+power+station",
-  "note": "Pre-order, ships Dec 22"
+  "note": "Pre-order, ships Dec 22",
+  "weight_lb": 24.4,
+  "dims_in": [
+   12.87,
+   8.82,
+   9.72
+  ],
+  "chemistry": "LiFePO4",
+  "app": true,
+  "warranty_years": 5,
+  "warranty_note": "3 + 2 with registration",
+  "availability": "preorder"
  },
  {
   "brand": "Jackery",
@@ -59,7 +96,10 @@
   "price": 949,
   "price_date": "11 Dec 2026",
   "price_source": "Jackery",
-  "url": "https://www.amazon.com/s?k=Jackery+Explorer+1500+v2+portable+power+station"
+  "url": "https://www.amazon.com/s?k=Jackery+Explorer+1500+v2+portable+power+station",
+  "warranty_years": 5,
+  "warranty_note": "3 + 2 with registration",
+  "availability": "in"
  },
  {
   "brand": "Jackery",
@@ -69,7 +109,12 @@
   "price": 1199,
   "price_date": "11 Dec 2026",
   "price_source": "Jackery",
-  "url": "https://www.amazon.com/s?k=Jackery+Explorer+1500+Ultra+portable+power+station"
+  "url": "https://www.amazon.com/s?k=Jackery+Explorer+1500+Ultra+portable+power+station",
+  "weight_lb": 38.6,
+  "ip": "IP65",
+  "warranty_years": 5,
+  "warranty_note": "3 + 2 with registration",
+  "availability": "in"
  },
  {
   "brand": "Jackery",
@@ -79,7 +124,12 @@
   "price": 999,
   "price_date": "11 Dec 2026",
   "price_source": "Jackery",
-  "url": "https://www.amazon.com/s?k=Jackery+Explorer+2000+v2+portable+power+station"
+  "url": "https://www.amazon.com/s?k=Jackery+Explorer+2000+v2+portable+power+station",
+  "weight_lb": 39.5,
+  "chemistry": "LiFePO4",
+  "warranty_years": 5,
+  "warranty_note": "3 + 2 with registration",
+  "availability": "in"
  },
  {
   "brand": "Jackery",
@@ -89,7 +139,11 @@
   "price": 1889,
   "price_date": "11 Dec 2026",
   "price_source": "Jackery",
-  "url": "https://www.amazon.com/s?k=Jackery+HomePower+2000+Plus+v2+portable+power+station"
+  "url": "https://www.amazon.com/s?k=Jackery+HomePower+2000+Plus+v2+portable+power+station",
+  "chemistry": "LiFePO4",
+  "warranty_years": 5,
+  "warranty_note": "3 + 2 with registration",
+  "availability": "in"
  },
  {
   "brand": "Jackery",
@@ -99,7 +153,8 @@
   "price": 2549,
   "price_date": "11 Dec 2026",
   "price_source": "Jackery",
-  "url": "https://www.amazon.com/s?k=Jackery+HomePower+3600+Plus+portable+power+station"
+  "url": "https://www.amazon.com/s?k=Jackery+HomePower+3600+Plus+portable+power+station",
+  "availability": "in"
  },
  {
   "brand": "Jackery",
@@ -109,7 +164,8 @@
   "price": 5159,
   "price_date": "11 Dec 2026",
   "price_source": "Jackery",
-  "url": "https://www.amazon.com/s?k=Jackery+Explorer+5000+Plus+portable+power+station"
+  "url": "https://www.amazon.com/s?k=Jackery+Explorer+5000+Plus+portable+power+station",
+  "availability": "in"
  },
  {
   "brand": "EcoFlow",
@@ -120,7 +176,10 @@
   "price_date": "11 Dec 2026",
   "price_source": "EcoFlow",
   "url": "https://www.amazon.com/s?k=EcoFlow+RIVER+520+Gen4+portable+power+station",
-  "note": "Pre-order"
+  "note": "Pre-order",
+  "weight_lb": 10.1,
+  "chemistry": "LiFePO4",
+  "availability": "preorder"
  },
  {
   "brand": "EcoFlow",
@@ -131,7 +190,9 @@
   "price_date": "11 Dec 2026",
   "price_source": "EcoFlow",
   "url": "https://www.amazon.com/s?k=EcoFlow+RIVER+260+Gen4+portable+power+station",
-  "note": "Pre-order"
+  "note": "Pre-order",
+  "weight_lb": 6.6,
+  "availability": "preorder"
  },
  {
   "brand": "EcoFlow",
@@ -141,7 +202,18 @@
   "price": 529,
   "price_date": "11 Dec 2026",
   "price_source": "EcoFlow",
-  "url": "https://www.amazon.com/s?k=EcoFlow+DELTA+3+Classic+portable+power+station"
+  "url": "https://www.amazon.com/s?k=EcoFlow+DELTA+3+Classic+portable+power+station",
+  "weight_lb": 26.7,
+  "dims_in": [
+   7.87,
+   11.14,
+   15.67
+  ],
+  "chemistry": "LiFePO4",
+  "app": true,
+  "warranty_years": 5,
+  "warranty_note": "3 + 2 with registration",
+  "availability": "in"
  },
  {
   "brand": "EcoFlow",
@@ -151,7 +223,17 @@
   "price": 719,
   "price_date": "11 Dec 2026",
   "price_source": "EcoFlow",
-  "url": "https://www.amazon.com/s?k=EcoFlow+DELTA+3+Plus+portable+power+station"
+  "url": "https://www.amazon.com/s?k=EcoFlow+DELTA+3+Plus+portable+power+station",
+  "weight_lb": 27.6,
+  "dims_in": [
+   15.7,
+   8.0,
+   11.2
+  ],
+  "chemistry": "LiFePO4",
+  "app": true,
+  "warranty_years": 5,
+  "availability": "in"
  },
  {
   "brand": "EcoFlow",
@@ -161,7 +243,16 @@
   "price": 899,
   "price_date": "11 Dec 2026",
   "price_source": "EcoFlow",
-  "url": "https://www.amazon.com/s?k=EcoFlow+DELTA+3+Max+portable+power+station"
+  "url": "https://www.amazon.com/s?k=EcoFlow+DELTA+3+Max+portable+power+station",
+  "weight_lb": 44.8,
+  "dims_in": [
+   9.4,
+   12,
+   19.5
+  ],
+  "warranty_years": 5,
+  "warranty_note": "3 + 2 with registration",
+  "availability": "in"
  },
  {
   "brand": "EcoFlow",
@@ -172,7 +263,18 @@
   "price_date": "11 Dec 2026",
   "price_source": "EcoFlow",
   "url": "https://www.amazon.com/s?k=EcoFlow+DELTA+3+Max+Plus+portable+power+station",
-  "note": "Sold out at check"
+  "note": "Sold out at check",
+  "weight_lb": 48.7,
+  "dims_in": [
+   9.5,
+   12,
+   19.4
+  ],
+  "app": true,
+  "chemistry": "LiFePO4",
+  "warranty_years": 5,
+  "warranty_note": "3 + 2 with registration",
+  "availability": "out"
  },
  {
   "brand": "EcoFlow",
@@ -183,7 +285,11 @@
   "price_date": "11 Dec 2026",
   "price_source": "EcoFlow",
   "url": "https://www.amazon.com/s?k=EcoFlow+DELTA+3000+Gen4+portable+power+station",
-  "note": "Pre-order"
+  "note": "Pre-order",
+  "weight_lb": 57.3,
+  "warranty_years": 5,
+  "warranty_note": "3 + 2 with registration",
+  "availability": "preorder"
  },
  {
   "brand": "EcoFlow",
@@ -194,7 +300,10 @@
   "price_date": "11 Dec 2026",
   "price_source": "EcoFlow",
   "url": "https://www.amazon.com/s?k=EcoFlow+DELTA+3+Ultra+portable+power+station",
-  "note": "Pre-order"
+  "note": "Pre-order",
+  "warranty_years": 5,
+  "warranty_note": "3 + 2 with registration",
+  "availability": "preorder"
  },
  {
   "brand": "Bluetti",
@@ -204,7 +313,8 @@
   "price": 399,
   "price_date": "11 Dec 2026",
   "price_source": "Bluetti",
-  "url": "https://www.amazon.com/s?k=Bluetti+Elite+100+mini+portable+power+station"
+  "url": "https://www.amazon.com/s?k=Bluetti+Elite+100+mini+portable+power+station",
+  "availability": "in"
  },
  {
   "brand": "Bluetti",
@@ -214,7 +324,16 @@
   "price": 549,
   "price_date": "11 Dec 2026",
   "price_source": "Bluetti",
-  "url": "https://www.amazon.com/s?k=Bluetti+Elite+100+V2+portable+power+station"
+  "url": "https://www.amazon.com/s?k=Bluetti+Elite+100+V2+portable+power+station",
+  "weight_lb": 25,
+  "dims_in": [
+   12.6,
+   8.5,
+   9.8
+  ],
+  "chemistry": "LiFePO4",
+  "app": true,
+  "availability": "in"
  },
  {
   "brand": "Bluetti",
@@ -224,7 +343,16 @@
   "price": 499,
   "price_date": "11 Dec 2026",
   "price_source": "Bluetti",
-  "url": "https://www.amazon.com/s?k=Bluetti+AC180+portable+power+station"
+  "url": "https://www.amazon.com/s?k=Bluetti+AC180+portable+power+station",
+  "weight_lb": 37,
+  "dims_in": [
+   13.4,
+   9.7,
+   12.5
+  ],
+  "chemistry": "LiFePO4",
+  "app": true,
+  "availability": "in"
  },
  {
   "brand": "Bluetti",
@@ -234,7 +362,8 @@
   "price": 949,
   "price_date": "11 Dec 2026",
   "price_source": "Bluetti",
-  "url": "https://www.amazon.com/s?k=Bluetti+FridgePower+portable+power+station"
+  "url": "https://www.amazon.com/s?k=Bluetti+FridgePower+portable+power+station",
+  "availability": "in"
  },
  {
   "brand": "Bluetti",
@@ -244,7 +373,17 @@
   "price": 949,
   "price_date": "11 Dec 2026",
   "price_source": "Bluetti",
-  "url": "https://www.amazon.com/s?k=Bluetti+Elite+200+V2+portable+power+station"
+  "url": "https://www.amazon.com/s?k=Bluetti+Elite+200+V2+portable+power+station",
+  "weight_lb": 53.4,
+  "dims_in": [
+   13.78,
+   9.84,
+   12.6
+  ],
+  "chemistry": "LiFePO4",
+  "app": true,
+  "warranty_years": 5,
+  "availability": "in"
  },
  {
   "brand": "Bluetti",
@@ -254,7 +393,8 @@
   "price": 1399,
   "price_date": "11 Dec 2026",
   "price_source": "Bluetti",
-  "url": "https://www.amazon.com/s?k=Bluetti+Apex+200+portable+power+station"
+  "url": "https://www.amazon.com/s?k=Bluetti+Apex+200+portable+power+station",
+  "availability": "in"
  },
  {
   "brand": "Bluetti",
@@ -264,7 +404,8 @@
   "price": 1299,
   "price_date": "11 Dec 2026",
   "price_source": "Bluetti",
-  "url": "https://www.amazon.com/s?k=Bluetti+Elite+300+portable+power+station"
+  "url": "https://www.amazon.com/s?k=Bluetti+Elite+300+portable+power+station",
+  "availability": "in"
  },
  {
   "brand": "Bluetti",
@@ -274,7 +415,8 @@
   "price": 1499,
   "price_date": "11 Dec 2026",
   "price_source": "Bluetti",
-  "url": "https://www.amazon.com/s?k=Bluetti+Elite+400+portable+power+station"
+  "url": "https://www.amazon.com/s?k=Bluetti+Elite+400+portable+power+station",
+  "availability": "in"
  },
  {
   "brand": "Bluetti",
@@ -284,7 +426,8 @@
   "price": 2799,
   "price_date": "11 Dec 2026",
   "price_source": "Bluetti",
-  "url": "https://www.amazon.com/s?k=Bluetti+Apex+300+%2B+B300K+portable+power+station"
+  "url": "https://www.amazon.com/s?k=Bluetti+Apex+300+%2B+B300K+portable+power+station",
+  "availability": "in"
  },
  {
   "brand": "Anker",
@@ -294,7 +437,11 @@
   "price": 699.99,
   "price_date": "11 Dec 2026",
   "price_source": "Anker SOLIX",
-  "url": "https://www.amazon.com/s?k=Anker+SOLIX+C1000+Gen+2+portable+power+station"
+  "url": "https://www.amazon.com/s?k=Anker+SOLIX+C1000+Gen+2+portable+power+station",
+  "chemistry": "LiFePO4",
+  "app": true,
+  "warranty_years": 5,
+  "availability": "in"
  },
  {
   "brand": "Anker",
@@ -304,6 +451,16 @@
   "price": 1199.99,
   "price_date": "11 Dec 2026",
   "price_source": "Anker SOLIX",
-  "url": "https://www.amazon.com/s?k=Anker+SOLIX+C2000+Gen+2+portable+power+station"
+  "url": "https://www.amazon.com/s?k=Anker+SOLIX+C2000+Gen+2+portable+power+station",
+  "weight_lb": 41.7,
+  "dims_in": [
+   18.1,
+   9.8,
+   10.1
+  ],
+  "chemistry": "LiFePO4",
+  "app": true,
+  "warranty_years": 5,
+  "availability": "in"
  }
 ]
