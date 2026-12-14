@@ -2,7 +2,7 @@
 
 Run:  python3 build_guides.py
 Writes public/guides/*.html, public/guides/index.html and public/sitemap.xml.
-Re-run after updating batteries.json or power.json so the guides match the tool pages.
+Re-run after updating protein.json, batteries.json or power.json so the guides match the tool pages.
 """
 import json, html, pathlib, datetime
 
@@ -15,6 +15,14 @@ bat = json.loads((PUB / "batteries.json").read_text())
 pwr = json.loads((PUB / "power.json").read_text())
 for x in bat + pwr:
     x["per_wh"] = x["price"] / x["watt_hours"]
+
+# Protein: only products with a checked price can be ranked.
+pro = [x for x in json.loads((PUB / "protein.json").read_text()) if x.get("price")]
+for x in pro:
+    x["grams"] = x["protein_per_serving_g"] * x["servings"]
+    x["per_g"] = x["price"] / x["grams"]
+    x["per_25g"] = x["per_g"] * 25
+    x["pct"] = 100 * x["protein_per_serving_g"] / x["serving_g"]
 
 AVAIL = {"in": "In stock", "out": "Sold out", "preorder": "Pre-order"}
 e = html.escape
@@ -106,6 +114,45 @@ GUIDES = []
 
 def guide(slug, title, h1, desc, items, kind, intro, extra=""):
     GUIDES.append(dict(slug=slug, title=title, h1=h1, desc=desc, items=items, kind=kind, intro=intro, extra=extra))
+
+
+def brand_summary_pro(items):
+    by = {}
+    for x in items:
+        by.setdefault(x["brand"], []).append(x)
+    rows = []
+    for b, xs in sorted(by.items(), key=lambda kv: min(x["per_g"] for x in kv[1])):
+        lo = min(xs, key=lambda x: x["per_g"])
+        avg = sum(x["per_g"] for x in xs) / len(xs)
+        rows.append(f'<tr><td>{e(b)}</td><td>{len(xs)}</td><td>${lo["per_g"]:.3f} <small>{e(lo["name"])}</small></td>'
+                    f'<td>${avg:.3f}</td></tr>')
+    return ('<h2>By brand</h2><div class="tbl"><table><thead><tr><th>Brand</th><th>Products</th><th>Lowest $/g</th>'
+            '<th>Average $/g</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table></div>")
+
+
+def pro_table(items):
+    rows = []
+    for i, x in enumerate(sorted(items, key=lambda x: x["per_g"]), 1):
+        spec = f'{x["type"]}, {x["protein_per_serving_g"]} g protein per {x["serving_g"]} g scoop ({x["pct"]:.0f}%), {x["servings"]} servings'
+        rows.append(
+            f'<tr><td>{i}</td><td><a href="{e(x["url"])}" rel="nofollow sponsored">{e(x["brand"])} {e(x["name"])}</a>'
+            f'<small>{e(spec)}</small></td><td>{x["grams"]:,}</td><td>{money(x["price"])}</td>'
+            f'<td><b>${x["per_g"]:.3f}</b></td><td>${x["per_25g"]:.2f}</td></tr>')
+    return ('<div class="tbl"><table><thead><tr><th>#</th><th>Product</th><th>Protein (g)</th><th>Price</th>'
+            '<th>$/g</th><th>Per 25 g</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table></div>")
+
+
+def pro_pick(items):
+    if not items:
+        return ""
+    r = sorted(items, key=lambda x: x["per_g"])
+    lo, hi = r[0], r[-1]
+    out = (f'<p class="pick">Lowest cost per gram of protein: <b>{e(lo["brand"])} {e(lo["name"])}</b> at '
+           f'<b>${lo["per_g"]:.3f}/g</b>, about ${lo["per_25g"]:.2f} for a 25 g serving of protein.</p>')
+    if len(r) > 1:
+        out += (f'<p>Across these products, one gram of protein costs from <b>${lo["per_g"]:.3f}</b> to <b>${hi["per_g"]:.3f}</b> '
+                f'({e(hi["brand"])} {e(hi["name"])}), so the priciest is {hi["per_g"] / lo["per_g"]:.1f}× the cheapest for the same protein.</p>')
+    return out
 
 
 def brand_summary(items):
@@ -214,12 +261,48 @@ guide("best-value-2000wh-power-station",
       "<p>Big power stations for home backup and longer off-grid stays. Every model of 2,000 Wh or more, ranked by cost per watt-hour.</p>")
 
 
+# ---- protein guides ----
+guide("cheapest-protein-powder-per-gram",
+      "Cheapest protein powder per gram of protein (ranked)",
+      "Cheapest protein powder per gram of protein",
+      "Whey, casein and vegan protein powders ranked by what one gram of protein actually costs.",
+      pro, "pro",
+      "<p>Tub prices don't compare: sizes, scoop weights and protein per scoop all differ. "
+      "This ranks every powder we track by price divided by total grams of protein in the tub.</p>")
+
+guide("cheapest-whey-protein-per-gram",
+      "Cheapest whey protein per gram: isolate vs concentrate",
+      "Cheapest whey protein per gram",
+      "Whey isolate and whey concentrate powders ranked by cost per gram of protein.",
+      [x for x in pro if x["type"] in ("Isolate", "Concentrate")], "pro",
+      "<p>Isolate is filtered further than concentrate, so it carries more protein per scoop and usually costs more per tub. "
+      "This ranks both on the same scale: cost per gram of protein.</p>")
+
+guide("cheapest-vegan-protein-powder-per-gram",
+      "Cheapest vegan protein powder per gram (pea and plant blends)",
+      "Cheapest vegan protein powder per gram",
+      "Pea and plant-based protein powders ranked by cost per gram of protein.",
+      [x for x in pro if x["type"] == "Vegan"], "pro",
+      "<p>Plant proteins range from plain pea isolate to organic multi-source blends. "
+      "Here they are ranked by what one gram of protein costs.</p>")
+
+guide("naked-nutrition-vs-optimum-nutrition-vs-transparent-labs",
+      "Naked Nutrition vs Optimum Nutrition vs Transparent Labs: cost per gram",
+      "Naked Nutrition vs Optimum Nutrition vs Transparent Labs",
+      "Three popular protein brands compared on price per gram of protein, product by product.",
+      [x for x in pro if x["brand"] in ("Naked Nutrition", "Optimum Nutrition", "Transparent Labs")], "pro",
+      "<p>Each brand's cheapest and average cost per gram of protein, then every product ranked together.</p>",
+      brand_summary_pro([x for x in pro if x["brand"] in ("Naked Nutrition", "Optimum Nutrition", "Transparent Labs")]))
+
+
 HEAD = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} | PricePerBuck</title><meta name="description" content="{desc}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=optional" rel="stylesheet">
 <link rel="canonical" href="{canon}">
+<meta property="og:type" content="article"><meta property="og:site_name" content="PricePerBuck"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{canon}"><meta name="twitter:card" content="summary">
+{ld}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"></head><body>
 <header><a class="logo" href="/"><img src="/logo.svg" width="28" height="28" alt="">PricePerBuck</a><nav><a href="/protein">Protein</a><a href="/batteries">Batteries</a><a href="/power">Power stations</a><a href="/guides">Guides</a><a href="/about">About</a></nav></header>
 <main>"""
@@ -235,29 +318,57 @@ def related(cur):
 
 
 OUT.mkdir(exist_ok=True)
+def ld_json(g, items, key):
+    """ItemList + breadcrumb structured data. No prices or ratings, so nothing can go stale or mislead."""
+    order = sorted(items, key=lambda x: x[key])
+    data = [
+        {"@context": "https://schema.org", "@type": "ItemList", "name": g["h1"], "itemListOrder": "https://schema.org/ItemListOrderAscending",
+         "numberOfItems": len(order),
+         "itemListElement": [{"@type": "ListItem", "position": i, "name": f'{x["brand"]} {x["name"]}'} for i, x in enumerate(order, 1)]},
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Guides", "item": f"{SITE}/guides"},
+            {"@type": "ListItem", "position": 2, "name": g["h1"], "item": f'{SITE}/guides/{g["slug"]}'}]},
+    ]
+    return "".join('<script type="application/ld+json">' + json.dumps(d).replace("</", "<\\/") + "</script>" for d in data)
+
+
+TOOLS = {"bat": ("/batteries", "battery"), "pwr": ("/power", "power station"), "pro": ("/protein", "protein")}
+OUT.mkdir(exist_ok=True)
 for g in GUIDES:
     items = g["items"]
-    tool = "/batteries" if g["kind"] == "bat" else "/power"
-    tool_name = "battery" if g["kind"] == "bat" else "power station"
-    method = ("Cost per Wh = price ÷ (nominal voltage × amp-hours)." if g["kind"] == "bat"
-              else "Cost per Wh = price ÷ rated battery capacity. Usable energy is lower than the rating.")
-    body = (f'<h1>{e(g["h1"])}</h1>{g["intro"]}{pick_line(items)}{spread(items)}{g["extra"]}'
-            f'<h2>Ranked by cost per watt-hour</h2>{table(items, bat_spec if g["kind"] == "bat" else pwr_spec)}'
-            f'<p class="src">Prices checked {e(checked_dates(items))} on each brand\'s own site; Amazon and sale prices may differ, so check before you buy. '
-            f'{method} Specs come from brand spec sheets; anything a brand doesn\'t publish is left out. '
-            f'<a href="/about">How we calculate</a>.</p>'
-            f'<p><a class="cta" href="{tool}">Open the {tool_name} comparison tool</a> to filter by size, features and your own prices.</p>'
-            f'{related(g)}')
-    page = HEAD.format(title=e(g["title"]), desc=e(g["desc"]), canon=f'{SITE}/guides/{g["slug"]}') + body + FOOT
+    tool, tool_name = TOOLS[g["kind"]]
+    if g["kind"] == "pro":
+        body = (f'<h1>{e(g["h1"])}</h1>{g["intro"]}{pro_pick(items)}{g["extra"]}'
+                f'<h2>Ranked by cost per gram of protein</h2>{pro_table(items)}'
+                f'<p class="src">Prices checked {e(checked_dates(items))} on each brand\'s own site; Amazon and sale prices may differ, so check before you buy. '
+                f'Cost per gram = price ÷ (protein per serving × servings), using the brand\'s nutrition label. '
+                f'<a href="/about">How we calculate</a>.</p>'
+                f'<p><a class="cta" href="{tool}">Open the protein comparison tool</a> to enter your own prices.</p>'
+                f'{related(g)}')
+        key = "per_g"
+    else:
+        method = ("Cost per Wh = price ÷ (nominal voltage × amp-hours)." if g["kind"] == "bat"
+                  else "Cost per Wh = price ÷ rated battery capacity. Usable energy is lower than the rating.")
+        body = (f'<h1>{e(g["h1"])}</h1>{g["intro"]}{pick_line(items)}{spread(items)}{g["extra"]}'
+                f'<h2>Ranked by cost per watt-hour</h2>{table(items, bat_spec if g["kind"] == "bat" else pwr_spec)}'
+                f'<p class="src">Prices checked {e(checked_dates(items))} on each brand\'s own site; Amazon and sale prices may differ, so check before you buy. '
+                f'{method} Specs come from brand spec sheets; anything a brand doesn\'t publish is left out. '
+                f'<a href="/about">How we calculate</a>.</p>'
+                f'<p><a class="cta" href="{tool}">Open the {tool_name} comparison tool</a> to filter by size, features and your own prices.</p>'
+                f'{related(g)}')
+        key = "per_wh"
+    page = HEAD.format(title=e(g["title"]), desc=e(g["desc"]), canon=f'{SITE}/guides/{g["slug"]}', ld=ld_json(g, items, key)) + body + FOOT
     (OUT / f'{g["slug"]}.html').write_text(page)
 
-idx = ('<h1>Cost per watt-hour guides</h1><p>Ranked comparisons built from the same data as our comparison tools.</p>'
-       '<h2>LiFePO4 batteries</h2><ul class="rel">' +
+idx = ('<h1>Cost-per-unit guides</h1><p>Ranked comparisons built from the same data as our comparison tools.</p>'
+       '<h2>Protein powder</h2><ul class="rel">' +
+       "".join(f'<li><a href="/guides/{g["slug"]}">{e(g["h1"])}</a></li>' for g in GUIDES if g["kind"] == "pro") +
+       '</ul><h2>LiFePO4 batteries</h2><ul class="rel">' +
        "".join(f'<li><a href="/guides/{g["slug"]}">{e(g["h1"])}</a></li>' for g in GUIDES if g["kind"] == "bat") +
        '</ul><h2>Portable power stations</h2><ul class="rel">' +
        "".join(f'<li><a href="/guides/{g["slug"]}">{e(g["h1"])}</a></li>' for g in GUIDES if g["kind"] == "pwr") + "</ul>")
-(OUT / "index.html").write_text(HEAD.format(title="Cost per watt-hour guides", desc="Ranked cost-per-watt-hour comparisons of LiFePO4 batteries and portable power stations.",
-                                            canon=f"{SITE}/guides") + idx + FOOT)
+(OUT / "index.html").write_text(HEAD.format(title="Cost-per-unit guides", desc="Ranked cost-per-gram and cost-per-watt-hour comparisons of protein powder, LiFePO4 batteries and portable power stations.",
+                                            canon=f"{SITE}/guides", ld="") + idx + FOOT)
 
 today = datetime.date.today().isoformat()
 paths = ["", "protein", "batteries", "power", "guides"] + [f'guides/{g["slug"]}' for g in GUIDES] + ["about", "privacy"]
