@@ -65,7 +65,7 @@ def bat_spec(x):
 def pwr_spec(x):
     bits = []
     if x.get("output_watts"):
-        bits.append(f'{x["output_watts"]:,}W output')
+        bits.append(f'{x["output_watts"]:,}W output' + (f' ({x["surge_watts"]:,}W surge)' if x.get("surge_watts") else ''))
     if x.get("chemistry"):
         bits.append(x["chemistry"])
     if x.get("weight_lb"):

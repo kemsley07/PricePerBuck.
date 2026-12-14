@@ -1,5 +1,6 @@
 const list = document.getElementById('list');
 const sort = document.getElementById('sort');
+const brandSel = document.getElementById('brand');
 const note = document.getElementById('note');
 const protein = KIND === 'protein';
 const $ = id => document.getElementById(id);
@@ -61,6 +62,7 @@ function render() {
     if (sort.value === 'weight') return r.p.weight_lb ?? Infinity;
     if (sort.value === 'whlb') return r.p.weight_lb ? -r.p.watt_hours / r.p.weight_lb : Infinity;
     if (sort.value === 'amps') return -(r.p.bms_a ?? 0);
+    if (sort.value === 'warranty') return -(r.p.warranty_years ?? 0);
     return -r.p.amp_hours;
   };
   const group = p => {
@@ -72,6 +74,7 @@ function render() {
   let unknownSize = 0, unknownAmps = 0;
   const shown = rows.filter(({ p }) => {
     if (filter !== 'all' && group(p) !== filter) return false;
+    if (brandSel && brandSel.value && p.brand !== brandSel.value) return false;
     if (on('instock') && p.availability && p.availability !== 'in') return false;
     if (on('fBt') && !(p.bluetooth || p.app)) return false;
     if (on('fHeat') && !p.heated) return false;
@@ -99,7 +102,17 @@ function render() {
   }
 }
 
-fetch('/' + KIND + '.json').then(r => r.json()).then(data => {
+// 30-day low: only shown once weekly checks cover at least 3 weeks, so it means something.
+let history = {};
+const low30 = p => {
+  const h = history[KIND + ':' + p.brand + ':' + p.name];
+  if (!h || h.length < 2) return null;
+  const cutoff = Date.now() - 30 * 864e5;
+  const recent = h.filter(([d]) => Date.parse(d) >= cutoff);
+  if (!recent.length || Date.parse(h[h.length - 1][0]) - Date.parse(recent[0][0]) < 21 * 864e5) return null;
+  return Math.min(...recent.map(([, v]) => v));
+};
+fetch('/price_history.json').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(h => { history = h; return fetch('/' + KIND + '.json'); }).then(r => r.json()).then(data => {
   rows = data.map(p => {
     const li = el('li'), info = el('div'), unit = el('div', '', 'unit'), label = el('label', 'Price $ ');
     const name = el(p.url ? 'a' : 'strong', p.brand + ' ' + p.name);
@@ -108,7 +121,7 @@ fetch('/' + KIND + '.json').then(r => r.json()).then(data => {
       ? `${p.type}, ${(100 * p.protein_per_serving_g / p.serving_g).toFixed(0)}% protein, ${p.protein_per_serving_g} g × ${p.servings} servings`
       : KIND === 'batteries'
         ? `${p.voltage}V, ${p.amp_hours} Ah, ${p.watt_hours} Wh`
-        : `${p.watt_hours} Wh, ${p.output_watts} W output`;
+        : `${p.watt_hours} Wh, ${p.output_watts} W output${p.surge_watts ? ` (${p.surge_watts} W surge)` : ''}`;
     info.append(name, el('small', specs));
     if (!protein) {
       const ul = el('ul', '', 'chips');
@@ -130,7 +143,7 @@ fetch('/' + KIND + '.json').then(r => r.json()).then(data => {
     const r = { p, li, input, out };
     if (p.price) {
       input.value = p.price;
-      info.append(el('small', `Price checked ${p.price_date} on ${p.price_source} site${p.note ? ' (' + p.note + ')' : ''}.${p.url && p.url.includes('amazon.') ? ' Amazon price may differ.' : ''}`, 'checked'));
+      info.append(el('small', `Price checked ${p.price_date} on ${p.price_source} site${p.note ? ' (' + p.note + ')' : ''}.${p.url && p.url.includes('amazon.') ? ' Amazon price may differ.' : ''}${(() => { const l = low30(p); return l === null ? '' : l < p.price ? ` 30-day low $${l}.` : ' Lowest price in the last 30 days.'; })()}`, 'checked'));
       show(r);
     }
     if (p.also && p.also.length) {
@@ -146,6 +159,7 @@ fetch('/' + KIND + '.json').then(r => r.json()).then(data => {
     input.addEventListener('input', () => show(r));
     return r;
   });
+  if (brandSel) for (const b of [...new Set(data.map(p => p.brand))].sort()) brandSel.append(new Option(b, b));
   render();
 }).catch(() => list.append(el('li', 'Products did not load. Refresh the page.')));
 
@@ -156,6 +170,7 @@ document.getElementById('filters').addEventListener('click', e => {
   render();
 });
 sort.addEventListener('change', render);
+if (brandSel) brandSel.addEventListener('change', render);
 document.getElementById('resort').addEventListener('click', render);
 const more = document.getElementById('more');
 if (more) {

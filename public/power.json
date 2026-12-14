@@ -15,7 +15,11 @@
    7.83
   ],
   "chemistry": "NMC",
-  "availability": "in"
+  "availability": "in",
+  "check": {
+   "url": "https://www.jackery.com/products/explorer-300-portable-power-station",
+   "variant": "Explorer 300 Portable Power Station"
+  }
  },
  {
   "brand": "Jackery",
@@ -51,7 +55,12 @@
   "chemistry": "LiFePO4",
   "warranty_years": 5,
   "warranty_note": "3 + 2 with registration",
-  "availability": "out"
+  "availability": "out",
+  "surge_watts": 600,
+  "check": {
+   "url": "https://www.jackery.com/products/jackery-explorer-300-v2-portable-power-station",
+   "variant": "Explorer 300 v2 Portable Power Station"
+  }
  },
  {
   "brand": "Jackery",
@@ -64,7 +73,12 @@
   "url": "https://www.amazon.com/s?k=Jackery+HomePower+1000+Plus+v2+portable+power+station",
   "weight_lb": 23.8,
   "warranty_years": 5,
-  "availability": "in"
+  "availability": "in",
+  "surge_watts": 3600,
+  "check": {
+   "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+   "variant": "White / HomePower 1000 Plus v2"
+  }
  },
  {
   "brand": "Jackery",
@@ -86,7 +100,12 @@
   "app": true,
   "warranty_years": 5,
   "warranty_note": "3 + 2 with registration",
-  "availability": "preorder"
+  "availability": "preorder",
+  "surge_watts": 3000,
+  "check": {
+   "url": "https://www.jackery.com/products/jackery-explorer-1000-v2",
+   "variant": "Black / Explorer 1000 v2 Portable Power Station"
+  }
  },
  {
   "brand": "Jackery",
@@ -99,7 +118,12 @@
   "url": "https://www.amazon.com/s?k=Jackery+Explorer+1500+v2+portable+power+station",
   "warranty_years": 5,
   "warranty_note": "3 + 2 with registration",
-  "availability": "in"
+  "availability": "in",
+  "surge_watts": 4000,
+  "check": {
+   "url": "https://www.jackery.com/products/jackery-explorer-1500-v2-portable-power-station",
+   "variant": "Explorer 1500 v2 Portable Power Station"
+  }
  },
  {
   "brand": "Jackery",
@@ -114,7 +138,12 @@
   "ip": "IP65",
   "warranty_years": 5,
   "warranty_note": "3 + 2 with registration",
-  "availability": "in"
+  "availability": "in",
+  "surge_watts": 3600,
+  "check": {
+   "url": "https://www.jackery.com/products/jackery-explorer-1500-ultra-portable-power-station",
+   "variant": "Explorer 1500 Ultra Portable Power Station"
+  }
  },
  {
   "brand": "Jackery",
@@ -143,7 +172,11 @@
   "chemistry": "LiFePO4",
   "warranty_years": 5,
   "warranty_note": "3 + 2 with registration",
-  "availability": "in"
+  "availability": "in",
+  "check": {
+   "url": "https://www.jackery.com/products/jackery-homepower-2000-plus-v2",
+   "variant": "HomePower 2000 Plus v2"
+  }
  },
  {
   "brand": "Jackery",
@@ -154,7 +187,11 @@
   "price_date": "11 Dec 2026",
   "price_source": "Jackery",
   "url": "https://www.amazon.com/s?k=Jackery+HomePower+3600+Plus+portable+power+station",
-  "availability": "in"
+  "availability": "in",
+  "check": {
+   "url": "https://www.jackery.com/products/jackery-homepower-3600-plus",
+   "variant": "HomePower 3600 Plus"
+  }
  },
  {
   "brand": "Jackery",
@@ -165,7 +202,12 @@
   "price_date": "11 Dec 2026",
   "price_source": "Jackery",
   "url": "https://www.amazon.com/s?k=Jackery+Explorer+5000+Plus+portable+power+station",
-  "availability": "in"
+  "availability": "in",
+  "surge_watts": 14400,
+  "check": {
+   "url": "https://www.jackery.com/products/jackery-explorer-5000-plus-series",
+   "variant": "Explorer 5000 Plus"
+  }
  },
  {
   "brand": "EcoFlow",
@@ -179,7 +221,12 @@
   "note": "Pre-order",
   "weight_lb": 10.1,
   "chemistry": "LiFePO4",
-  "availability": "preorder"
+  "availability": "preorder",
+  "surge_watts": 1000,
+  "check": {
+   "url": "https://us.ecoflow.com/products/river-520-gen-4",
+   "variant": "RIVER 520 Gen4 Portable Power Station"
+  }
  },
  {
   "brand": "EcoFlow",
@@ -192,7 +239,12 @@
   "url": "https://www.awin1.com/cread.php?awinmid=59181&awinaffid=3187066&ued=https%3A%2F%2Fus.ecoflow.com%2Fproducts%2Friver-260-gen-4",
   "note": "Pre-order",
   "weight_lb": 6.6,
-  "availability": "preorder"
+  "availability": "preorder",
+  "surge_watts": 600,
+  "check": {
+   "url": "https://us.ecoflow.com/products/river-260-gen-4",
+   "variant": "RIVER 260 Gen4"
+  }
  },
  {
   "brand": "EcoFlow",
@@ -203,7 +255,12 @@
   "price_date": "11 Dec 2026",
   "price_source": "EcoFlow",
   "url": "https://www.awin1.com/cread.php?awinmid=59181&awinaffid=3187066&ued=https%3A%2F%2Fus.ecoflow.com%2Fproducts%2Fdelta-3-classic-portable-power-station",
-  "also": [{"store": "Walmart", "url": "https://sovrn.co/19wxaq9"}],
+  "also": [
+   {
+    "store": "Walmart",
+    "url": "https://sovrn.co/19wxaq9"
+   }
+  ],
   "weight_lb": 26.7,
   "dims_in": [
    7.87,
@@ -214,7 +271,12 @@
   "app": true,
   "warranty_years": 5,
   "warranty_note": "3 + 2 with registration",
-  "availability": "in"
+  "availability": "in",
+  "surge_watts": 3600,
+  "check": {
+   "url": "https://us.ecoflow.com/products/delta-3-classic-portable-power-station",
+   "variant": "DELTA 3 Classic (1024Wh)"
+  }
  },
  {
   "brand": "EcoFlow",
@@ -234,7 +296,12 @@
   "chemistry": "LiFePO4",
   "app": true,
   "warranty_years": 5,
-  "availability": "in"
+  "availability": "in",
+  "surge_watts": 3600,
+  "check": {
+   "url": "https://us.ecoflow.com/products/delta-3-plus-portable-power-station",
+   "variant": "DELTA 3 Plus"
+  }
  },
  {
   "brand": "EcoFlow",
@@ -253,7 +320,12 @@
   ],
   "warranty_years": 5,
   "warranty_note": "3 + 2 with registration",
-  "availability": "in"
+  "availability": "in",
+  "surge_watts": 4800,
+  "check": {
+   "url": "https://us.ecoflow.com/products/ecoflow-delta-3-max-portable-power-station-2048wh",
+   "variant": "DELTA 3 Max Portable Power Station (2048Wh)"
+  }
  },
  {
   "brand": "EcoFlow",
@@ -275,7 +347,12 @@
   "chemistry": "LiFePO4",
   "warranty_years": 5,
   "warranty_note": "3 + 2 with registration",
-  "availability": "out"
+  "availability": "out",
+  "surge_watts": 6000,
+  "check": {
+   "url": "https://us.ecoflow.com/products/ecoflow-delta-3-max-plus-portable-power-station-2048wh",
+   "variant": "DELTA 3 Max Plus Portable Power Station (2048Wh)"
+  }
  },
  {
   "brand": "EcoFlow",
@@ -290,21 +367,31 @@
   "weight_lb": 57.3,
   "warranty_years": 5,
   "warranty_note": "3 + 2 with registration",
-  "availability": "preorder"
+  "availability": "preorder",
+  "surge_watts": 7200,
+  "check": {
+   "url": "https://us.ecoflow.com/products/delta-3000-gen4",
+   "variant": "DELTA 3000 Gen4"
+  }
  },
  {
   "brand": "EcoFlow",
   "name": "DELTA 3 Ultra",
   "watt_hours": 3072,
   "output_watts": 3600,
-  "price": 2099,
-  "price_date": "11 Dec 2026",
+  "price": 1499,
+  "price_date": "14 Dec 2026",
   "price_source": "EcoFlow",
   "url": "https://www.awin1.com/cread.php?awinmid=59181&awinaffid=3187066&ued=https%3A%2F%2Fus.ecoflow.com%2Fproducts%2Fecoflow-delta-3-ultra-portable-power-station-3072wh",
   "note": "Pre-order",
   "warranty_years": 5,
   "warranty_note": "3 + 2 with registration",
-  "availability": "preorder"
+  "availability": "preorder",
+  "surge_watts": 7200,
+  "check": {
+   "url": "https://us.ecoflow.com/products/ecoflow-delta-3-ultra-portable-power-station-3072wh",
+   "variant": "DELTA 3 Ultra Portable Power Station (3072Wh)"
+  }
  },
  {
   "brand": "Bluetti",
@@ -315,7 +402,11 @@
   "price_date": "11 Dec 2026",
   "price_source": "Bluetti",
   "url": "https://www.awin1.com/cread.php?awinmid=59271&awinaffid=3187066&ued=https%3A%2F%2Fwww.bluettipower.com%2Fproducts%2Felite-100-mini-portable-power-station",
-  "availability": "in"
+  "availability": "in",
+  "check": {
+   "url": "https://www.bluettipower.com/products/elite-100-mini-portable-power-station",
+   "variant": "Elite 100 mini"
+  }
  },
  {
   "brand": "Bluetti",
@@ -334,7 +425,12 @@
   ],
   "chemistry": "LiFePO4",
   "app": true,
-  "availability": "in"
+  "availability": "in",
+  "surge_watts": 2700,
+  "check": {
+   "url": "https://www.bluettipower.com/products/elite-100-v2-portable-power-station",
+   "variant": "Elite 100 V2"
+  }
  },
  {
   "brand": "Bluetti",
@@ -345,7 +441,7 @@
   "price_date": "11 Dec 2026",
   "price_source": "Bluetti",
   "url": "https://www.awin1.com/cread.php?awinmid=59271&awinaffid=3187066&ued=https%3A%2F%2Fwww.bluettipower.com%2Fproducts%2Fac180",
-  "weight_lb": 37,
+  "weight_lb": 35.3,
   "dims_in": [
    13.4,
    9.7,
@@ -353,7 +449,12 @@
   ],
   "chemistry": "LiFePO4",
   "app": true,
-  "availability": "in"
+  "availability": "in",
+  "surge_watts": 2700,
+  "check": {
+   "url": "https://www.bluettipower.com/products/ac180",
+   "variant": "AC180 | "
+  }
  },
  {
   "brand": "Bluetti",
@@ -364,7 +465,12 @@
   "price_date": "11 Dec 2026",
   "price_source": "Bluetti",
   "url": "https://www.awin1.com/cread.php?awinmid=59271&awinaffid=3187066&ued=https%3A%2F%2Fwww.bluettipower.com%2Fproducts%2Ffridgepower-battery-backup",
-  "availability": "in"
+  "availability": "in",
+  "surge_watts": 3600,
+  "check": {
+   "url": "https://www.bluettipower.com/products/fridgepower-battery-backup",
+   "variant": "FridgePower"
+  }
  },
  {
   "brand": "Bluetti",
@@ -384,7 +490,11 @@
   "chemistry": "LiFePO4",
   "app": true,
   "warranty_years": 5,
-  "availability": "in"
+  "availability": "in",
+  "check": {
+   "url": "https://www.bluettipower.com/products/elite-200-v2-portable-power-station",
+   "variant": "Default Title"
+  }
  },
  {
   "brand": "Bluetti",
@@ -395,7 +505,11 @@
   "price_date": "11 Dec 2026",
   "price_source": "Bluetti",
   "url": "https://www.awin1.com/cread.php?awinmid=59271&awinaffid=3187066&ued=https%3A%2F%2Fwww.bluettipower.com%2Fproducts%2Fapex-200-expandable-power-station",
-  "availability": "in"
+  "availability": "in",
+  "check": {
+   "url": "https://www.bluettipower.com/products/apex-200-expandable-power-station",
+   "variant": "Apex 200"
+  }
  },
  {
   "brand": "Bluetti",
@@ -406,7 +520,11 @@
   "price_date": "11 Dec 2026",
   "price_source": "Bluetti",
   "url": "https://www.awin1.com/cread.php?awinmid=59271&awinaffid=3187066&ued=https%3A%2F%2Fwww.bluettipower.com%2Fproducts%2Felite-300-portable-power-station",
-  "availability": "in"
+  "availability": "in",
+  "check": {
+   "url": "https://www.bluettipower.com/products/elite-300-portable-power-station",
+   "variant": "Elite 300"
+  }
  },
  {
   "brand": "Bluetti",
@@ -417,7 +535,11 @@
   "price_date": "11 Dec 2026",
   "price_source": "Bluetti",
   "url": "https://www.awin1.com/cread.php?awinmid=59271&awinaffid=3187066&ued=https%3A%2F%2Fwww.bluettipower.com%2Fproducts%2Felite-400-portable-power-station",
-  "availability": "in"
+  "availability": "in",
+  "check": {
+   "url": "https://www.bluettipower.com/products/elite-400-portable-power-station",
+   "variant": "Elite 400"
+  }
  },
  {
   "brand": "Bluetti",
@@ -442,7 +564,9 @@
   "chemistry": "LiFePO4",
   "app": true,
   "warranty_years": 5,
-  "availability": "in"
+  "availability": "in",
+  "surge_watts": 3000,
+  "weight_lb": 24.9
  },
  {
   "brand": "Anker",
@@ -462,6 +586,7 @@
   "chemistry": "LiFePO4",
   "app": true,
   "warranty_years": 5,
-  "availability": "in"
+  "availability": "in",
+  "surge_watts": 4000
  }
 ]

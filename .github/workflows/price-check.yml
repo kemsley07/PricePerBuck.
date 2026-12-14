@@ -1,0 +1,23 @@
+name: Weekly price check
+on:
+  schedule:
+    - cron: "17 6 * * 1"   # Mondays 06:17 UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 scripts/price_check.py
+      - run: python3 build_guides.py
+      - name: Commit if anything changed
+        run: |
+          git config user.name "ppb-price-bot"
+          git config user.email "ppb-price-bot@users.noreply.github.com"
+          git add -A public
+          git diff --cached --quiet || (git commit -m "Weekly price check $(date -u +%F)" && git push)
