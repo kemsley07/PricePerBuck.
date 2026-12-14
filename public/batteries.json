@@ -8,7 +8,7 @@
   "price": 319.99,
   "price_date": "11 Dec 2026",
   "price_source": "LiTime",
-  "url": "https://www.amazon.com/s?k=LiTime+12V+100Ah+Group24+LiFePO4+battery",
+  "url": "https://www.litime.com/products/12v-100ah-group-24-lithium-battery",
   "dims_in": [
    10.23,
    6.61,
@@ -20,7 +20,11 @@
   "low_temp_cutoff": false,
   "heated": false,
   "warranty_years": 5,
-  "availability": "in"
+  "availability": "in",
+  "check": {
+   "url": "https://www.litime.com/products/12v-100ah-group-24-lithium-battery",
+   "variant": "1 PACK"
+  }
  },
  {
   "brand": "LiTime",
@@ -31,7 +35,7 @@
   "price": 365.99,
   "price_date": "11 Dec 2026",
   "price_source": "LiTime",
-  "url": "https://www.amazon.com/s?k=LiTime+12V+100Ah+Group24+Smart+LiFePO4+battery",
+  "url": "https://www.litime.com/products/12v-100ah-group-24-smart-bluetooth",
   "dims_in": [
    10.24,
    6.61,
@@ -44,7 +48,11 @@
   "heated": false,
   "ip": "IP65",
   "warranty_years": 5,
-  "availability": "in"
+  "availability": "in",
+  "check": {
+   "url": "https://www.litime.com/products/12v-100ah-group-24-smart-bluetooth",
+   "variant": "1 PACK"
+  }
  },
  {
   "brand": "LiTime",
@@ -55,7 +63,7 @@
   "price": 369.99,
   "price_date": "11 Dec 2026",
   "price_source": "LiTime",
-  "url": "https://www.amazon.com/s?k=LiTime+12V+100Ah+ComFlex+Smart+LiFePO4+battery",
+  "url": "https://www.litime.com/products/12v-100ah-smart-comflex-battery",
   "dims_in": [
    13,
    6.77,
@@ -67,7 +75,11 @@
   "ip": "IP65",
   "comms": "Victron CAN / RS485",
   "warranty_years": 5,
-  "availability": "in"
+  "availability": "in",
+  "check": {
+   "url": "https://www.litime.com/products/12v-100ah-smart-comflex-battery",
+   "variant": "1 Pack"
+  }
  },
  {
   "brand": "LiTime",
@@ -78,7 +90,7 @@
   "price": 209.99,
   "price_date": "11 Dec 2026",
   "price_source": "LiTime",
-  "url": "https://www.amazon.com/s?k=LiTime+12V+50Ah+LiFePO4+battery",
+  "url": "https://www.litime.com/products/litime-12v-50ah-lifepo4-lithium-ion-battery",
   "dims_in": [
    7.68,
    6.54,
@@ -88,7 +100,11 @@
   "bms_a": 50,
   "ip": "IP65",
   "warranty_years": 5,
-  "availability": "in"
+  "availability": "in",
+  "check": {
+   "url": "https://www.litime.com/products/litime-12v-50ah-lifepo4-lithium-ion-battery",
+   "variant": "1 Pack 12V 50Ah"
+  }
  },
  {
   "brand": "LiTime",
@@ -99,7 +115,7 @@
   "price": 519.99,
   "price_date": "11 Dec 2026",
   "price_source": "LiTime",
-  "url": "https://www.amazon.com/s?k=LiTime+12V+200Ah+Smart+LiFePO4+battery",
+  "url": "https://www.litime.com/products/12v-200ah-bluetooth-lithium-battery",
   "dims_in": [
    20.95,
    8.15,
@@ -110,7 +126,11 @@
   "bluetooth": true,
   "low_temp_cutoff": true,
   "warranty_years": 5,
-  "availability": "in"
+  "availability": "in",
+  "check": {
+   "url": "https://www.litime.com/products/12v-200ah-bluetooth-lithium-battery",
+   "variant": "1 Pack"
+  }
  },
  {
   "brand": "LiTime",
@@ -121,7 +141,7 @@
   "price": 589.99,
   "price_date": "11 Dec 2026",
   "price_source": "LiTime",
-  "url": "https://www.amazon.com/s?k=LiTime+12V+230Ah+Smart+LiFePO4+battery",
+  "url": "https://www.litime.com/products/12v-230ah-bluetooth-lithium-rv-battery",
   "dims_in": [
    19,
    6.7,
@@ -132,7 +152,11 @@
   "bluetooth": true,
   "low_temp_cutoff": true,
   "warranty_years": 5,
-  "availability": "in"
+  "availability": "in",
+  "check": {
+   "url": "https://www.litime.com/products/12v-230ah-bluetooth-lithium-rv-battery",
+   "variant": "1 Pack"
+  }
  },
  {
   "brand": "LiTime",
@@ -143,7 +167,7 @@
   "price": 519.99,
   "price_date": "11 Dec 2026",
   "price_source": "LiTime",
-  "url": "https://www.amazon.com/s?k=LiTime+24V+100Ah+LiFePO4+battery",
+  "url": "https://www.litime.com/products/litime-24v-100ah-lifepo4-lithium-battery",
   "dims_in": [
    20.95,
    8.15,
@@ -152,7 +176,11 @@
   "weight_lb": 43.16,
   "bms_a": 100,
   "warranty_years": 5,
-  "availability": "in"
+  "availability": "in",
+  "check": {
+   "url": "https://www.litime.com/products/litime-24v-100ah-lifepo4-lithium-battery",
+   "variant": "1 Pack 24V 100Ah"
+  }
  },
  {
   "brand": "LiTime",
@@ -163,12 +191,16 @@
   "price": 539.99,
   "price_date": "11 Dec 2026",
   "price_source": "LiTime",
-  "url": "https://www.amazon.com/s?k=LiTime+24V+100Ah+Smart+LiFePO4+battery",
+  "url": "https://www.litime.com/products/litime-24v-100ah-lifepo4-rv-marine-battery-with-bluetooth",
   "bms_a": 100,
   "bluetooth": true,
   "low_temp_cutoff": true,
   "warranty_years": 5,
-  "availability": "in"
+  "availability": "in",
+  "check": {
+   "url": "https://www.litime.com/products/litime-24v-100ah-lifepo4-rv-marine-battery-with-bluetooth",
+   "variant": "1 Pack 24V 100Ah Bluetooth"
+  }
  },
  {
   "brand": "LiTime",
@@ -179,7 +211,7 @@
   "price": 559.99,
   "price_date": "11 Dec 2026",
   "price_source": "LiTime",
-  "url": "https://www.amazon.com/s?k=LiTime+24V+100Ah+Smart+ComFlex+LiFePO4+battery",
+  "url": "https://www.litime.com/products/24v-100ah-smart-lifepo4-battery-victron-compatible",
   "dims_in": [
    20.95,
    8.15,
@@ -189,7 +221,11 @@
   "low_temp_cutoff": true,
   "comms": "Victron CAN / RS485",
   "warranty_years": 5,
-  "availability": "in"
+  "availability": "in",
+  "check": {
+   "url": "https://www.litime.com/products/24v-100ah-smart-lifepo4-battery-victron-compatible",
+   "variant": "1 Pack"
+  }
  },
  {
   "brand": "LiTime",
@@ -200,7 +236,7 @@
   "price": 999.99,
   "price_date": "11 Dec 2026",
   "price_source": "LiTime",
-  "url": "https://www.amazon.com/s?k=LiTime+48V+100Ah+GC+Smart+LiFePO4+battery",
+  "url": "https://www.litime.com/products/48v-100ah-lithium-golf-cart-bluetooth-battery",
   "dims_in": [
    19.88,
    12.32,
@@ -210,7 +246,11 @@
   "bluetooth": true,
   "low_temp_cutoff": true,
   "warranty_years": 5,
-  "availability": "in"
+  "availability": "in",
+  "check": {
+   "url": "https://www.litime.com/products/48v-100ah-lithium-golf-cart-bluetooth-battery",
+   "variant": "1 Pack 51.2V 100Ah"
+  }
  },
  {
   "brand": "LiTime",
@@ -221,12 +261,16 @@
   "price": 1097.99,
   "price_date": "11 Dec 2026",
   "price_source": "LiTime",
-  "url": "https://www.amazon.com/s?k=LiTime+48V+100Ah+ComFlex+Smart+%28200A%29+LiFePO4+battery",
+  "url": "https://www.litime.com/products/litime-48v-100ah-smart-comflex-lithium-battery",
   "bms_a": 200,
   "bluetooth": true,
   "comms": "Victron CAN / RS485",
   "warranty_years": 5,
-  "availability": "in"
+  "availability": "in",
+  "check": {
+   "url": "https://www.litime.com/products/litime-48v-100ah-smart-comflex-lithium-battery",
+   "variant": "1 Pack 51.2V 100 COM"
+  }
  },
  {
   "brand": "Renogy",
@@ -237,7 +281,7 @@
   "price": 307.99,
   "price_date": "11 Dec 2026",
   "price_source": "Renogy",
-  "url": "https://www.amazon.com/s?k=Renogy+Mini+12.8V+100Ah+LiFePO4+battery",
+  "url": "https://www.renogy.com/products/core-mini-12-8v-100ah-lithium-iron-phosphate-battery",
   "note": "'From' price",
   "dims_in": [
    9.02,
@@ -250,7 +294,11 @@
   "bluetooth": false,
   "ip": "IP65",
   "warranty_years": 5,
-  "availability": "in"
+  "availability": "in",
+  "check": {
+   "url": "https://www.renogy.com/products/core-mini-12-8v-100ah-lithium-iron-phosphate-battery",
+   "variant": "1.2 kWh"
+  }
  },
  {
   "brand": "Renogy",
@@ -261,7 +309,7 @@
   "price": 318.99,
   "price_date": "11 Dec 2026",
   "price_source": "Renogy",
-  "url": "https://www.amazon.com/s?k=Renogy+12V+100Ah+Trolling+Motor+Core+LiFePO4+battery",
+  "url": "https://www.renogy.com/products/12v-100ah-trolling-motor-lithium-iron-phosphate-battery-with-bluetooth",
   "note": "'From' price",
   "dims_in": [
    10.24,
@@ -274,7 +322,11 @@
   "low_temp_cutoff": true,
   "ip": "IP67",
   "warranty_years": 5,
-  "availability": "in"
+  "availability": "in",
+  "check": {
+   "url": "https://www.renogy.com/products/12v-100ah-trolling-motor-lithium-iron-phosphate-battery-with-bluetooth",
+   "variant": "1.2 kWh"
+  }
  },
  {
   "brand": "Renogy",
@@ -285,7 +337,7 @@
   "price": 356.99,
   "price_date": "11 Dec 2026",
   "price_source": "Renogy",
-  "url": "https://www.amazon.com/s?k=Renogy+Mini+12V+100Ah+DuoHeat+Group+22NF+LiFePO4+battery",
+  "url": "https://www.renogy.com/products/duoheat-tech-core-mini-12v-100ah-lithium-iron-phosphate-battery",
   "note": "'From' price",
   "dims_in": [
    9.02,
@@ -297,7 +349,11 @@
   "heated": true,
   "ip": "IP65",
   "warranty_years": 5,
-  "availability": "in"
+  "availability": "in",
+  "check": {
+   "url": "https://www.renogy.com/products/duoheat-tech-core-mini-12v-100ah-lithium-iron-phosphate-battery",
+   "variant": "1.2 kWh"
+  }
  },
  {
   "brand": "Renogy",
@@ -308,7 +364,7 @@
   "price": 399.99,
   "price_date": "11 Dec 2026",
   "price_source": "Renogy",
-  "url": "https://www.amazon.com/s?k=Renogy+Reserve+Mini+Smart+12V+100Ah+LiFePO4+battery",
+  "url": "https://www.renogy.com/products/reserve-mini-smart-12v-100ah-lifepo4-battery",
   "note": "'From' price",
   "dims_in": [
    9.0,
@@ -321,7 +377,11 @@
   "bluetooth": true,
   "low_temp_cutoff": true,
   "warranty_years": 5,
-  "availability": "in"
+  "availability": "in",
+  "check": {
+   "url": "https://www.renogy.com/products/reserve-mini-smart-12v-100ah-lifepo4-battery",
+   "variant": "1 Pack"
+  }
  },
  {
   "brand": "Renogy",
@@ -332,7 +392,7 @@
   "price": 653.99,
   "price_date": "11 Dec 2026",
   "price_source": "Renogy",
-  "url": "https://www.amazon.com/s?k=Renogy+Mini+12V+200Ah+LiFePO4+battery",
+  "url": "https://www.renogy.com/products/core-mini-12-8v-200ah-lifepo4-battery-w-low-temperature-protection",
   "note": "'From' price",
   "dims_in": [
    15.12,
@@ -345,7 +405,11 @@
   "low_temp_cutoff": true,
   "ip": "IP65",
   "warranty_years": 5,
-  "availability": "in"
+  "availability": "in",
+  "check": {
+   "url": "https://www.renogy.com/products/core-mini-12-8v-200ah-lifepo4-battery-w-low-temperature-protection",
+   "variant": "2.4 kWh"
+  }
  },
  {
   "brand": "Renogy",
@@ -356,12 +420,16 @@
   "price": 769.99,
   "price_date": "11 Dec 2026",
   "price_source": "Renogy",
-  "url": "https://www.amazon.com/s?k=Renogy+12V+200Ah+with+Bluetooth+LiFePO4+battery",
+  "url": "https://www.renogy.com/products/core-12v-200ah-lithium-iron-phosphate-battery-w-bluetooth",
   "note": "'From' price",
   "bluetooth": true,
   "heated": true,
   "warranty_years": 5,
-  "availability": "in"
+  "availability": "in",
+  "check": {
+   "url": "https://www.renogy.com/products/core-12v-200ah-lithium-iron-phosphate-battery-w-bluetooth",
+   "variant": "2.4 kWh"
+  }
  },
  {
   "brand": "Renogy",
@@ -372,7 +440,7 @@
   "price": 196.99,
   "price_date": "11 Dec 2026",
   "price_source": "Renogy",
-  "url": "https://www.amazon.com/s?k=Renogy+12V+50Ah+Core+LiFePO4+battery",
+  "url": "https://www.renogy.com/products/12v-50ah-core-series-deep-cycle-lithium-iron-phosphate-battery",
   "dims_in": [
    7.8,
    6.5,
@@ -381,7 +449,11 @@
   "weight_lb": 11.77,
   "ip": "IP65",
   "warranty_years": 5,
-  "availability": "in"
+  "availability": "in",
+  "check": {
+   "url": "https://www.renogy.com/products/12v-50ah-core-series-deep-cycle-lithium-iron-phosphate-battery",
+   "variant": "Default Title"
+  }
  },
  {
   "brand": "Battle Born",
@@ -392,7 +464,7 @@
   "price": 799,
   "price_date": "11 Dec 2026",
   "price_source": "Battle Born",
-  "url": "https://www.amazon.com/s?k=Battle+Born+12V+100Ah+LiFePO4+battery",
+  "url": "https://battlebornbatteries.com/products/100ah-12v-lifepo4-deep-cycle-battery",
   "dims_in": [
    12.76,
    6.86,
@@ -404,7 +476,11 @@
   "heated": false,
   "low_temp_cutoff": true,
   "warranty_years": 10,
-  "availability": "in"
+  "availability": "in",
+  "check": {
+   "url": "https://battlebornbatteries.com/products/100ah-12v-lifepo4-deep-cycle-battery",
+   "variant": "Non-Heated / Standard"
+  }
  },
  {
   "brand": "Battle Born",
@@ -415,11 +491,15 @@
   "price": 949,
   "price_date": "11 Dec 2026",
   "price_source": "Battle Born",
-  "url": "https://www.amazon.com/s?k=Battle+Born+12V+100Ah+Smart+LiFePO4+battery",
+  "url": "https://battlebornbatteries.com/products/100ah-12v-smart-lifepo4-deep-cycle-battery",
   "weight_lb": 31,
   "bluetooth": true,
   "warranty_years": 10,
-  "availability": "in"
+  "availability": "in",
+  "check": {
+   "url": "https://battlebornbatteries.com/products/100ah-12v-smart-lifepo4-deep-cycle-battery",
+   "variant": "Non-Heated / Smart"
+  }
  },
  {
   "brand": "Battle Born",
@@ -430,7 +510,7 @@
   "price": 699,
   "price_date": "11 Dec 2026",
   "price_source": "Battle Born",
-  "url": "https://www.amazon.com/s?k=Battle+Born+12V+75Ah+Group+24+LiFePO4+battery",
+  "url": "https://battlebornbatteries.com/products/75ah-12v-group-24-lifepo4-deep-cycle-battery",
   "dims_in": [
    10.49,
    7.11,
@@ -439,7 +519,11 @@
   "weight_lb": 27,
   "low_temp_cutoff": true,
   "warranty_years": 10,
-  "availability": "in"
+  "availability": "in",
+  "check": {
+   "url": "https://battlebornbatteries.com/products/75ah-12v-group-24-lifepo4-deep-cycle-battery",
+   "variant": "Non-Heated"
+  }
  },
  {
   "brand": "Battle Born",
@@ -450,7 +534,7 @@
   "price": 879,
   "price_date": "11 Dec 2026",
   "price_source": "Battle Born",
-  "url": "https://www.amazon.com/s?k=Battle+Born+24V+50Ah+LiFePO4+battery",
+  "url": "https://battlebornbatteries.com/products/50ah-24v-lifepo4-deep-cycle-battery",
   "dims_in": [
    12.76,
    6.86,
@@ -458,7 +542,11 @@
   ],
   "weight_lb": 31,
   "warranty_years": 10,
-  "availability": "in"
+  "availability": "in",
+  "check": {
+   "url": "https://battlebornbatteries.com/products/50ah-24v-lifepo4-deep-cycle-battery",
+   "variant": "Non-Heated"
+  }
  },
  {
   "brand": "Redodo",
@@ -469,12 +557,16 @@
   "price": 269.99,
   "price_date": "11 Dec 2026",
   "price_source": "Redodo",
-  "url": "https://www.amazon.com/s?k=Redodo+12V+100Ah+Ultra-Mini+LiFePO4+battery",
+  "url": "https://www.redodopower.com/products/redodo-ultra-mini-12v-100ah-bluetooth-small-lithium-battery-group-22nf-size",
   "bluetooth": true,
   "low_temp_cutoff": true,
   "ip": "IP65",
   "warranty_years": 5,
-  "availability": "in"
+  "availability": "in",
+  "check": {
+   "url": "https://www.redodopower.com/products/redodo-ultra-mini-12v-100ah-bluetooth-small-lithium-battery-group-22nf-size",
+   "variant": "1 pack"
+  }
  },
  {
   "brand": "Redodo",
@@ -485,7 +577,7 @@
   "price": 259.99,
   "price_date": "11 Dec 2026",
   "price_source": "Redodo",
-  "url": "https://www.amazon.com/s?k=Redodo+12V+100Ah+Group+24+Bluetooth+LiFePO4+battery",
+  "url": "https://www.redodopower.com/products/12v-100ah-group-24-battery-with-bluetooth",
   "dims_in": [
    10.24,
    6.61,
@@ -493,7 +585,11 @@
   ],
   "bluetooth": true,
   "warranty_years": 5,
-  "availability": "in"
+  "availability": "in",
+  "check": {
+   "url": "https://www.redodopower.com/products/12v-100ah-group-24-battery-with-bluetooth",
+   "variant": "1 Pack"
+  }
  },
  {
   "brand": "Redodo",
@@ -504,7 +600,7 @@
   "price": 386.99,
   "price_date": "11 Dec 2026",
   "price_source": "Redodo",
-  "url": "https://www.amazon.com/s?k=Redodo+12V+165Ah+Group+31+Bluetooth+LiFePO4+battery",
+  "url": "https://www.redodopower.com/products/redodo-12v-165ah-group-31-bluetooth-lithium-battery",
   "dims_in": [
    13,
    6.77,
@@ -514,7 +610,11 @@
   "bluetooth": true,
   "low_temp_cutoff": true,
   "warranty_years": 5,
-  "availability": "in"
+  "availability": "in",
+  "check": {
+   "url": "https://www.redodopower.com/products/redodo-12v-165ah-group-31-bluetooth-lithium-battery",
+   "variant": "1 Pack"
+  }
  },
  {
   "brand": "Redodo",
@@ -525,7 +625,7 @@
   "price": 422.99,
   "price_date": "11 Dec 2026",
   "price_source": "Redodo",
-  "url": "https://www.amazon.com/s?k=Redodo+24V+100Ah+LiFePO4+battery",
+  "url": "https://www.redodopower.com/products/24v-100ah-lifepo4-battery",
   "dims_in": [
    20.98,
    8.19,
@@ -535,7 +635,11 @@
   "bms_a": 100,
   "ip": "IP65",
   "warranty_years": 5,
-  "availability": "in"
+  "availability": "in",
+  "check": {
+   "url": "https://www.redodopower.com/products/24v-100ah-lifepo4-battery",
+   "variant": "1 Pack"
+  }
  },
  {
   "brand": "Redodo",
@@ -546,11 +650,15 @@
   "price": 859.99,
   "price_date": "11 Dec 2026",
   "price_source": "Redodo",
-  "url": "https://www.amazon.com/s?k=Redodo+24V+200Ah+LiFePO4+battery",
+  "url": "https://www.redodopower.com/products/redodo-24v-200ah-lifepo4-battery-5-12kwh-5-12kw",
   "weight_lb": 82.01,
   "bms_a": 200,
   "warranty_years": 5,
-  "availability": "in"
+  "availability": "in",
+  "check": {
+   "url": "https://www.redodopower.com/products/redodo-24v-200ah-lifepo4-battery-5-12kwh-5-12kw",
+   "variant": "1 Pack"
+  }
  },
  {
   "brand": "Epoch",
