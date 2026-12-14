@@ -265,7 +265,7 @@ guide("best-value-2000wh-power-station",
 guide("cheapest-protein-powder-per-gram",
       "Cheapest protein powder per gram of protein (ranked)",
       "Cheapest protein powder per gram of protein",
-      "Whey, casein and vegan protein powders ranked by what one gram of protein actually costs.",
+      "Whey, casein, egg, beef and vegan protein powders ranked by what one gram of protein actually costs.",
       pro, "pro",
       "<p>Tub prices don't compare: sizes, scoop weights and protein per scoop all differ. "
       "This ranks every powder we track by price divided by total grams of protein in the tub.</p>")
