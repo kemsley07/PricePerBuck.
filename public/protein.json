@@ -7,7 +7,11 @@
   "serving_g": 31,
   "protein_per_serving_g": 24,
   "servings": 73,
-  "url": "https://www.amazon.com/s?k=Optimum+Nutrition+Gold+Standard+100%25+Whey+5+lb"
+  "url": "https://www.amazon.com/s?k=Optimum+Nutrition+Gold+Standard+100%25+Whey+5+lb",
+  "price": 131.99,
+  "price_date": "14 Dec 2026",
+  "price_source": "Optimum Nutrition",
+  "note": ""
  },
  {
   "brand": "Optimum Nutrition",
@@ -105,7 +109,10 @@
   "serving_g": 37,
   "protein_per_serving_g": 25,
   "servings": 61,
-  "url": "https://www.amazon.com/s?k=Naked+Pea+protein+5+lb+vanilla"
+  "url": "https://www.amazon.com/s?k=Naked+Pea+protein+5+lb+vanilla",
+  "price": 57.99,
+  "price_date": "14 Dec 2026",
+  "price_source": "Naked Nutrition"
  },
  {
   "brand": "Orgain",
