@@ -130,7 +130,7 @@ fetch('/' + KIND + '.json').then(r => r.json()).then(data => {
     const r = { p, li, input, out };
     if (p.price) {
       input.value = p.price;
-      info.append(el('small', `Price checked ${p.price_date} on ${p.price_source} site${p.note ? ' (' + p.note + ')' : ''}. Amazon price may differ.`, 'checked'));
+      info.append(el('small', `Price checked ${p.price_date} on ${p.price_source} site${p.note ? ' (' + p.note + ')' : ''}.${p.url && p.url.includes('amazon.') ? ' Amazon price may differ.' : ''}`, 'checked'));
       show(r);
     }
     input.addEventListener('input', () => show(r));
