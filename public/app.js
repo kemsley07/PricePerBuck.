@@ -133,6 +133,16 @@ fetch('/' + KIND + '.json').then(r => r.json()).then(data => {
       info.append(el('small', `Price checked ${p.price_date} on ${p.price_source} site${p.note ? ' (' + p.note + ')' : ''}.${p.url && p.url.includes('amazon.') ? ' Amazon price may differ.' : ''}`, 'checked'));
       show(r);
     }
+    if (p.also && p.also.length) {
+      const also = el('small', 'Also at: ', 'checked also');
+      p.also.forEach((o, i) => {
+        const a = el('a', o.store);
+        a.href = o.url; a.rel = 'sponsored nofollow noopener'; a.target = '_blank';
+        if (i) also.append(', ');
+        also.append(a);
+      });
+      info.append(also);
+    }
     input.addEventListener('input', () => show(r));
     return r;
   });

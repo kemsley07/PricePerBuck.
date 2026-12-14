@@ -203,6 +203,7 @@
   "price_date": "11 Dec 2026",
   "price_source": "EcoFlow",
   "url": "https://www.awin1.com/cread.php?awinmid=59181&awinaffid=3187066&ued=https%3A%2F%2Fus.ecoflow.com%2Fproducts%2Fdelta-3-classic-portable-power-station",
+  "also": [{"store": "Walmart", "url": "https://sovrn.co/19wxaq9"}],
   "weight_lb": 26.7,
   "dims_in": [
    7.87,
