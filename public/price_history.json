@@ -1,1 +1,290 @@
-{}
+{
+ "power:Bluetti:AC180": [
+  [
+   "2026-12-14",
+   499.0
+  ]
+ ],
+ "power:Bluetti:Apex 200": [
+  [
+   "2026-12-14",
+   1399.0
+  ]
+ ],
+ "power:Bluetti:Elite 100 V2": [
+  [
+   "2026-12-14",
+   549.0
+  ]
+ ],
+ "power:Bluetti:Elite 100 mini": [
+  [
+   "2026-12-14",
+   399.0
+  ]
+ ],
+ "power:Bluetti:Elite 200 V2": [
+  [
+   "2026-12-14",
+   949.0
+  ]
+ ],
+ "power:Bluetti:Elite 300": [
+  [
+   "2026-12-14",
+   1299.0
+  ]
+ ],
+ "power:Bluetti:Elite 400": [
+  [
+   "2026-12-14",
+   1499.0
+  ]
+ ],
+ "power:Bluetti:FridgePower": [
+  [
+   "2026-12-14",
+   949.0
+  ]
+ ],
+ "power:EcoFlow:DELTA 3 Classic": [
+  [
+   "2026-12-14",
+   529.0
+  ]
+ ],
+ "power:EcoFlow:DELTA 3 Max": [
+  [
+   "2026-12-14",
+   899.0
+  ]
+ ],
+ "power:EcoFlow:DELTA 3 Max Plus": [
+  [
+   "2026-12-14",
+   1199.0
+  ]
+ ],
+ "power:EcoFlow:DELTA 3 Plus": [
+  [
+   "2026-12-14",
+   719.0
+  ]
+ ],
+ "power:EcoFlow:DELTA 3 Ultra": [
+  [
+   "2026-12-14",
+   1499.0
+  ]
+ ],
+ "power:EcoFlow:DELTA 3000 Gen4": [
+  [
+   "2026-12-14",
+   1499.0
+  ]
+ ],
+ "power:EcoFlow:RIVER 260 Gen4": [
+  [
+   "2026-12-14",
+   229.0
+  ]
+ ],
+ "power:EcoFlow:RIVER 520 Gen4": [
+  [
+   "2026-12-14",
+   309.0
+  ]
+ ],
+ "power:Jackery:Explorer 1000 v2": [
+  [
+   "2026-12-14",
+   559.0
+  ]
+ ],
+ "power:Jackery:Explorer 1500 Ultra": [
+  [
+   "2026-12-14",
+   1199.0
+  ]
+ ],
+ "power:Jackery:Explorer 1500 v2": [
+  [
+   "2026-12-14",
+   949.0
+  ]
+ ],
+ "power:Jackery:Explorer 300": [
+  [
+   "2026-12-14",
+   289.0
+  ]
+ ],
+ "power:Jackery:Explorer 300 v2": [
+  [
+   "2026-12-14",
+   299.0
+  ]
+ ],
+ "power:Jackery:Explorer 5000 Plus": [
+  [
+   "2026-12-14",
+   3499.0
+  ]
+ ],
+ "power:Jackery:HomePower 1000 Plus v2": [
+  [
+   "2026-12-14",
+   779.0
+  ]
+ ],
+ "power:Jackery:HomePower 2000 Plus v2": [
+  [
+   "2026-12-14",
+   1199.0
+  ]
+ ],
+ "power:Jackery:HomePower 3600 Plus": [
+  [
+   "2026-12-14",
+   1899.0
+  ]
+ ],
+ "protein:Naked Nutrition:Naked Beef Protein Isolate 1 lb unflavored": [
+  [
+   "2026-12-14",
+   44.99
+  ]
+ ],
+ "protein:Naked Nutrition:Naked Casein 2 lb vanilla": [
+  [
+   "2026-12-14",
+   49.99
+  ]
+ ],
+ "protein:Naked Nutrition:Naked Casein 5 lb vanilla": [
+  [
+   "2026-12-14",
+   109.99
+  ]
+ ],
+ "protein:Naked Nutrition:Naked Egg White Protein 3 lb": [
+  [
+   "2026-12-14",
+   79.99
+  ]
+ ],
+ "protein:Naked Nutrition:Naked Goat Whey 2 lb vanilla": [
+  [
+   "2026-12-14",
+   74.99
+  ]
+ ],
+ "protein:Naked Nutrition:Naked Pea 1 lb unflavored": [
+  [
+   "2026-12-14",
+   19.99
+  ]
+ ],
+ "protein:Naked Nutrition:Naked Pea 1 lb vanilla": [
+  [
+   "2026-12-14",
+   19.99
+  ]
+ ],
+ "protein:Naked Nutrition:Naked Pea 2 lb unflavored": [
+  [
+   "2026-12-14",
+   34.99
+  ]
+ ],
+ "protein:Naked Nutrition:Naked Pea 2 lb vanilla": [
+  [
+   "2026-12-14",
+   34.99
+  ]
+ ],
+ "protein:Naked Nutrition:Naked Pea 5 lb unflavored": [
+  [
+   "2026-12-14",
+   57.99
+  ]
+ ],
+ "protein:Naked Nutrition:Naked Pea 5 lb vanilla": [
+  [
+   "2026-12-14",
+   57.99
+  ]
+ ],
+ "protein:Naked Nutrition:Naked Protein (whey, casein, egg blend) 1 lb": [
+  [
+   "2026-12-14",
+   34.99
+  ]
+ ],
+ "protein:Naked Nutrition:Naked Whey 1 lb": [
+  [
+   "2026-12-14",
+   37.99
+  ]
+ ],
+ "protein:Naked Nutrition:Naked Whey 2 lb": [
+  [
+   "2026-12-14",
+   62.99
+  ]
+ ],
+ "protein:Naked Nutrition:Naked Whey 5 lb": [
+  [
+   "2026-12-14",
+   139.99
+  ]
+ ],
+ "protein:Naked Nutrition:Naked Whey Isolate 2 lb unflavored": [
+  [
+   "2026-12-14",
+   74.99
+  ]
+ ],
+ "protein:Orgain:Grass Fed Whey Protein 24 oz unflavored": [
+  [
+   "2026-12-14",
+   49.99
+  ]
+ ],
+ "protein:Orgain:Organic Plant Based Protein 1.02 lb vanilla": [
+  [
+   "2026-12-14",
+   25.99
+  ]
+ ],
+ "protein:Orgain:Organic Plant Based Protein 2.03 lb": [
+  [
+   "2026-12-14",
+   37.99
+  ]
+ ],
+ "protein:Orgain:Simple Organic Plant Protein 1.25 lb vanilla": [
+  [
+   "2026-12-14",
+   37.99
+  ]
+ ],
+ "protein:Transparent Labs:Grass-Fed Casein 30 servings vanilla": [
+  [
+   "2026-12-14",
+   59.99
+  ]
+ ],
+ "protein:Transparent Labs:Organic Vegan Protein 30 servings chocolate": [
+  [
+   "2026-12-14",
+   49.99
+  ]
+ ],
+ "protein:Transparent Labs:Whey Protein Isolate 2 lb": [
+  [
+   "2026-12-14",
+   64.99
+  ]
+ ]
+}
