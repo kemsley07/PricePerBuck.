@@ -303,12 +303,12 @@ HEAD = """<!DOCTYPE html>
 <link rel="canonical" href="{canon}">
 <meta property="og:type" content="article"><meta property="og:site_name" content="PricePerBuck"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{canon}"><meta name="twitter:card" content="summary">
 {ld}
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"></head><body>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"></head><body class="nooptimize">
 <header><a class="logo" href="/"><img src="/logo.svg" width="28" height="28" alt="">PricePerBuck</a><nav><a href="/protein">Protein</a><a href="/batteries">Batteries</a><a href="/power">Power stations</a><a href="/guides">Guides</a><a href="/about">About</a></nav></header>
 <main>"""
 FOOT = """</main>
 <footer><p>PricePerBuck may earn a commission from some links, at no extra cost to you.</p><p><a href="/privacy">Privacy</a></p></footer>
-</body></html>"""
+<script>var vglnk={key:"73596690dd324bb75ec37dd99642105f"};(function(d,t){var s=d.createElement(t);s.async=true;s.src="https://cdn.viglink.com/api/vglnk.js";var r=d.getElementsByTagName(t)[0];r.parentNode.insertBefore(s,r);}(document,"script"));</script></body></html>"""
 
 
 def related(cur):

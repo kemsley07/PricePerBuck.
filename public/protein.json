@@ -7,7 +7,7 @@
   "serving_g": 31,
   "protein_per_serving_g": 24,
   "servings": 73,
-  "url": "https://www.amazon.com/s?k=Optimum+Nutrition+Gold+Standard+100%25+Whey+5+lb",
+  "url": "https://www.optimumnutrition.com/en-us/products/gold-standard-100-whey-protein-powder",
   "price": 131.99,
   "price_date": "14 Dec 2026",
   "price_source": "Optimum Nutrition",
@@ -25,7 +25,7 @@
   "serving_g": 31,
   "protein_per_serving_g": 24,
   "servings": 29,
-  "url": "https://www.amazon.com/s?k=Optimum+Nutrition+Gold+Standard+100%25+Whey+2+lb",
+  "url": "https://www.optimumnutrition.com/en-us/products/gold-standard-100-whey-protein-powder",
   "price": 74.49,
   "price_date": "11 Dec 2026",
   "price_source": "Optimum Nutrition",
@@ -43,7 +43,7 @@
   "serving_g": 30,
   "protein_per_serving_g": 25,
   "servings": 76,
-  "url": "https://www.amazon.com/s?k=Dymatize+ISO100+5+lb"
+  "url": "https://dymatize.com/iso100"
  },
  {
   "brand": "Isopure",
@@ -63,7 +63,7 @@
   "serving_g": 30,
   "protein_per_serving_g": 25,
   "servings": 76,
-  "url": "https://www.amazon.com/s?k=Naked+Whey+5+lb+grass+fed",
+  "url": "https://nakednutrition.com/products/grass-fed-whey-protein-powder",
   "price": 139.99,
   "price_date": "14 Dec 2026",
   "price_source": "Naked Nutrition",
@@ -80,7 +80,7 @@
   "serving_g": 30,
   "protein_per_serving_g": 25,
   "servings": 30,
-  "url": "https://www.amazon.com/s?k=Naked+Whey+2+lb+grass+fed",
+  "url": "https://nakednutrition.com/products/grass-fed-whey-protein-powder",
   "price": 62.99,
   "price_date": "14 Dec 2026",
   "price_source": "Naked Nutrition",
@@ -97,7 +97,7 @@
   "serving_g": 34,
   "protein_per_serving_g": 24,
   "servings": 53,
-  "url": "https://www.amazon.com/s?k=Optimum+Nutrition+Gold+Standard+100%25+Casein+4+lb",
+  "url": "https://www.optimumnutrition.com/en-us/products/gold-standard-100-casein-protein-powder",
   "price": 97.49,
   "price_date": "11 Dec 2026",
   "price_source": "Optimum Nutrition"
@@ -110,7 +110,7 @@
   "serving_g": 30,
   "protein_per_serving_g": 27,
   "servings": 76,
-  "url": "https://www.amazon.com/s?k=Naked+Pea+protein+5+lb+unflavored",
+  "url": "https://nakednutrition.com/products/pea-protein-powder",
   "price": 57.99,
   "price_date": "14 Dec 2026",
   "price_source": "Naked Nutrition",
@@ -127,7 +127,7 @@
   "serving_g": 37,
   "protein_per_serving_g": 25,
   "servings": 61,
-  "url": "https://www.amazon.com/s?k=Naked+Pea+protein+5+lb+vanilla",
+  "url": "https://nakednutrition.com/products/vanilla-pea-protein-powder",
   "price": 57.99,
   "price_date": "14 Dec 2026",
   "price_source": "Naked Nutrition",
@@ -144,7 +144,7 @@
   "serving_g": 46,
   "protein_per_serving_g": 21,
   "servings": 20,
-  "url": "https://www.amazon.com/s?k=Orgain+Organic+Protein+plant+based+powder+2.03+lb",
+  "url": "https://orgain.com/products/organic-protein-plant-based-protein-powder-vanilla-bean",
   "price": 37.99,
   "price_date": "14 Dec 2026",
   "price_source": "Orgain",
@@ -165,7 +165,7 @@
   "price": 37.99,
   "price_date": "14 Dec 2026",
   "price_source": "Naked Nutrition",
-  "url": "https://www.amazon.com/s?k=Naked+Whey+1+lb+grass+fed",
+  "url": "https://nakednutrition.com/products/grass-fed-whey-protein-powder",
   "check": {
    "url": "https://nakednutrition.com/products/grass-fed-whey-protein-powder",
    "variant": "1LB"
@@ -182,7 +182,7 @@
   "price": 64.99,
   "price_date": "14 Dec 2026",
   "price_source": "Transparent Labs",
-  "url": "https://www.amazon.com/s?k=Transparent+Labs+Whey+Protein+Isolate+2+lb",
+  "url": "https://www.transparentlabs.com/products/whey-protein-isolate",
   "note": "Serving size worked out from 989 g / 30 scoops",
   "check": {
    "url": "https://www.transparentlabs.com/products/whey-protein-isolate",
@@ -200,7 +200,7 @@
   "price": 49.97,
   "price_date": "11 Dec 2026",
   "price_source": "Sunwarrior",
-  "url": "https://www.amazon.com/s?k=Sunwarrior+Active+Protein+1kg",
+  "url": "https://sunwarrior.com/products/active-protein",
   "note": "Out of stock at check; serving size worked out from 1000 g / 20"
  },
  {
@@ -214,7 +214,7 @@
   "price": 34.99,
   "price_date": "14 Dec 2026",
   "price_source": "Naked Nutrition",
-  "url": "https://www.amazon.com/s?k=Naked+Pea+protein+2+lb+unflavored",
+  "url": "https://nakednutrition.com/products/pea-protein-powder",
   "check": {
    "url": "https://nakednutrition.com/products/pea-protein-powder",
    "variant": "2LB"
@@ -231,7 +231,7 @@
   "price": 19.99,
   "price_date": "14 Dec 2026",
   "price_source": "Naked Nutrition",
-  "url": "https://www.amazon.com/s?k=Naked+Pea+protein+1+lb+unflavored",
+  "url": "https://nakednutrition.com/products/pea-protein-powder",
   "check": {
    "url": "https://nakednutrition.com/products/pea-protein-powder",
    "variant": "1LB"
