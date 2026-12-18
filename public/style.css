@@ -44,6 +44,7 @@ small.lead{font-size:.8rem}
 .tbl td b{white-space:nowrap}
 .pick{background:var(--card);border-left:6px solid var(--tag);padding:.7rem 1rem}
 .rel{padding-left:1.1rem}.rel li{margin:.3rem 0}
+.faq h3{font-size:1rem;margin:1.1rem 0 .3rem}.faq p{margin:0 0 .6rem}
 .cta{display:inline-block;background:var(--tag);color:#14213d;font-weight:800;padding:.6rem 1rem;text-decoration:none;border-bottom:4px solid #14213d}
 
 .sortbar{position:sticky;top:0;z-index:5;display:flex;gap:.4rem;align-items:center;overflow-x:auto;scrollbar-width:thin;background:var(--bg);padding:.5rem 0;margin-bottom:.5rem;border-bottom:1px solid var(--line)}
