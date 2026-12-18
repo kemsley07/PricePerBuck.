@@ -1,39 +1,232 @@
-"""Build static guide pages from public/*.json.
+"""Build the static parts of the site from public/*.json.
 
 Run:  python3 build_guides.py
-Writes public/guides/*.html, public/guides/index.html and public/sitemap.xml.
-Re-run after updating protein.json, batteries.json or power.json so the guides match the tool pages.
+
+Writes:
+  - public/protein.html, batteries.html, power.html: the ranked product list, "prices checked" line,
+    structured data and head-to-head links between the <!--b:NAME--> ... <!--/b:NAME--> markers,
+    so search engines see every product without running JavaScript. app.js then adds sorting and filters.
+  - public/guides/*.html and public/guides/index.html
+  - public/compare/*.html and public/compare/index.html ("X vs Y" pages built from the same data)
+  - public/sitemap.xml, with each page's lastmod kept in lastmod.json (it only moves when the page changes)
+
+Re-run after updating protein.json, batteries.json or power.json so every page matches the data.
 """
-import json, html, pathlib, datetime
+import json, html, pathlib, datetime, re, hashlib, statistics, itertools
 
 ROOT = pathlib.Path(__file__).parent
 PUB = ROOT / "public"
 OUT = PUB / "guides"
+CMP = PUB / "compare"
 SITE = "https://priceperbuck.com"
+TODAY = datetime.date.today()
 
-bat = json.loads((PUB / "batteries.json").read_text())
-pwr = json.loads((PUB / "power.json").read_text())
-for x in bat + pwr:
-    x["per_wh"] = x["price"] / x["watt_hours"]
+# Real Cost Catch: flag a product whose cost per unit is at least this far below the median of comparable products.
+CATCH_BELOW = 0.25
+CATCH_MIN_GROUP = 4      # with fewer comparable products than this, compare with the whole section instead
+STALE_DAYS = 21          # a price older than this is called out
 
-# Protein: only products with a checked price can be ranked.
-pro = [x for x in json.loads((PUB / "protein.json").read_text()) if x.get("price")]
-for x in pro:
-    x["grams"] = x["protein_per_serving_g"] * x["servings"]
-    x["per_g"] = x["price"] / x["grams"]
-    x["per_25g"] = x["per_g"] * 25
-    x["pct"] = 100 * x["protein_per_serving_g"] / x["serving_g"]
-
-AVAIL = {"in": "In stock", "out": "Sold out", "preorder": "Pre-order"}
 e = html.escape
+AVAIL = {"in": "In stock", "out": "Sold out", "preorder": "Pre-order"}
+
+
+def slug(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def pid(x):
+    """Stable product id. app.js builds the same id with the same rule."""
+    return slug(f'{x["brand"]} {x["name"]}')
 
 
 def money(v):
     return f"${v:,.2f}" if v % 1 else f"${v:,.0f}"
 
 
+def plain_num(v):
+    return ("%.2f" % v).rstrip("0").rstrip(".")
+
+
+def pdate(s):
+    try:
+        return datetime.datetime.strptime(s, "%d %b %Y").date()
+    except (TypeError, ValueError):
+        return None
+
+
+def median(vals):
+    vals = [v for v in vals if v is not None]
+    return statistics.median(vals) if vals else None
+
+
+# ---------------------------------------------------------------- data
+
+DATA = {k: json.loads((PUB / f"{k}.json").read_text()) for k in ("protein", "batteries", "power")}
+KIND = {"protein": "pro", "batteries": "bat", "power": "pwr"}
+SECTION = {"pro": "protein", "bat": "batteries", "pwr": "power"}
+UNIT = {"pro": "g", "bat": "Wh", "pwr": "Wh"}
+UNIT_WORD = {"pro": "gram of protein", "bat": "watt-hour", "pwr": "watt-hour"}
+NOUN = {"pro": ("protein powder", "protein powders"), "bat": ("LiFePO4 battery", "LiFePO4 batteries"),
+        "pwr": ("power station", "power stations")}
+
+for sec, items in DATA.items():
+    k = KIND[sec]
+    for x in items:
+        x["id"] = pid(x)
+        x["kind"] = k
+        if k == "pro":
+            x["grams"] = x["protein_per_serving_g"] * x["servings"]
+            x["pct"] = 100 * x["protein_per_serving_g"] / x["serving_g"]
+            units = x["grams"]
+        else:
+            units = x["watt_hours"]
+        x["per"] = x["price"] / units if x.get("price") else None
+        if k == "pro":
+            if x["per"] is not None:
+                x["per_g"] = x["per"]
+                x["per_25g"] = x["per"] * 25
+        else:
+            x["per_wh"] = x["per"]
+
+bat = DATA["batteries"]
+pwr = DATA["power"]
+pro = [x for x in DATA["protein"] if x.get("price")]   # only priced protein can be ranked in guides
+
+HIST_FILE = PUB / "price_history.json"
+HIST = json.loads(HIST_FILE.read_text()) if HIST_FILE.exists() else {}
+
+
+def low30(sec, x):
+    """Only shown once weekly checks span at least 3 weeks, so it means something."""
+    h = HIST.get(f'{sec}:{x["brand"]}:{x["name"]}')
+    if not h or len(h) < 2:
+        return None
+    d = datetime.date.fromisoformat
+    cutoff = TODAY - datetime.timedelta(days=30)
+    recent = [(d(a), v) for a, v in h if d(a) >= cutoff]
+    if not recent or (d(h[-1][0]) - recent[0][0]).days < 21:
+        return None
+    return min(v for _, v in recent)
+
+
+# ---------------------------------------------------------------- Real Cost Catch
+
+def group_of(x):
+    k = x["kind"]
+    if k == "pro":
+        return x["type"], f'{x["type"].lower()} protein powders'
+    if k == "bat":
+        return str(x["voltage"]), f'{x["voltage"]}V batteries'
+    if x["watt_hours"] < 500:
+        return "small", "power stations under 500 Wh"
+    if x["watt_hours"] < 1500:
+        return "mid", "power stations from 500 to 1,499 Wh"
+    return "large", "power stations of 1,500 Wh and up"
+
+
+def catch_for(x, section_items):
+    """A short, plain note on why a deal that looks too good may not be, using only what the data holds."""
+    if x["per"] is None:
+        return None
+    k = x["kind"]
+    priced = [y for y in section_items if y["per"] is not None]
+    gkey, glabel = group_of(x)
+    group = [y for y in priced if group_of(y)[0] == gkey]
+    if len(group) < CATCH_MIN_GROUP:
+        group, glabel = priced, NOUN[k][1]
+    med = median(y["per"] for y in group)
+    if not med or x["per"] > med * (1 - CATCH_BELOW):
+        return None
+    pct = round(100 * (1 - x["per"] / med))
+    u = UNIT[k]
+    lines = [f'${x["per"]:.3f}/{u} is {pct}% below the median of the {glabel} we track (${med:.3f}/{u}).']
+    why = []
+    med_price = median(y["price"] for y in group)
+    if med_price and x["price"] > 1.3 * med_price:
+        size = f'{plain_num(round(x["size_g"] / 453.6, 1))} lb tub' if k == "pro" else f'{x["watt_hours"]:,.0f} Wh unit'
+        why.append(f'Part of the low unit cost comes from size: it is {money(x["price"])} up front for a {size}.')
+    if k == "bat":
+        if not x.get("bms_a"):
+            why.append("The brand doesn't publish a continuous amp (BMS) rating, so you can't check how much load it takes.")
+        if not x.get("heated") and not x.get("low_temp_cutoff"):
+            why.append("No low-temperature charge protection is listed. Charging LiFePO4 below freezing can damage it.")
+        if not x.get("dims_in"):
+            why.append("No dimensions are published, so check it fits before you buy.")
+    if k == "pwr":
+        chem = x.get("chemistry")
+        if not chem:
+            why.append("The spec we read doesn't state the cell chemistry. LiFePO4 usually lasts far more charge cycles than NMC.")
+        elif chem != "LiFePO4":
+            why.append(f"{chem} cells, not LiFePO4. {chem} is usually rated for far fewer charge cycles.")
+        if "+" in x["name"]:
+            why.append("The price is for a bundle (main unit plus extra battery).")
+    if k in ("bat", "pwr"):
+        ws = median(y.get("warranty_years") for y in group)
+        if not x.get("warranty_years"):
+            why.append("No warranty length is published.")
+        elif ws and x["warranty_years"] < ws:
+            why.append(f'{x["warranty_years"]}-year warranty, shorter than the {ws:g} years that is typical here.')
+    if k == "pro":
+        mp = median(y["pct"] for y in group)
+        if mp and x["pct"] < mp - 8:
+            why.append(f'Only {x["pct"]:.0f}% protein by weight against a typical {mp:.0f}% here, so more of each scoop is not protein.')
+    av = x.get("availability")
+    if av == "out":
+        why.append("It was sold out when we checked.")
+    elif av == "preorder":
+        why.append("It was on pre-order when we checked, so you wait for it.")
+    if x.get("note") and x["note"] not in ("Pre-order", "Sold out at check"):
+        why.append(f'From our price check: {x["note"]}.')
+    if "amazon." in x.get("url", ""):
+        why.append("This link goes to Amazon, where the seller can be a third party and the price can differ.")
+    d = pdate(x.get("price_date"))
+    if d and (TODAY - d).days > STALE_DAYS:
+        why.append(f'The price was last checked {x["price_date"]}, so it may have changed.')
+    if k == "pwr":
+        why.append("Cost per Wh uses rated capacity. Usable AC energy is lower after inverter losses, so the real cost per usable Wh is higher.")
+    if not why:
+        why.append("Nothing in our data explains the gap. It may be a sale, so check the price on the brand's site before you buy.")
+    return {"id": x["id"], "pct": pct, "lines": lines + why}
+
+
+CATCH = {}
+for sec, items in DATA.items():
+    for x in items:
+        c = catch_for(x, items)
+        if c:
+            x["catch"] = c
+            CATCH.setdefault(sec, {})[x["id"]] = c
+
+
+def catch_link(x):
+    if not x.get("catch"):
+        return ""
+    return f'<a class="rcc" href="/{SECTION[x["kind"]]}#catch-{x["id"]}">Real Cost Catch</a>'
+
+
+def share_btn(path, title, text="", label="Share", cls="share"):
+    t = f' data-text="{e(text)}"' if text else ""
+    return f'<button type="button" class="{cls}" data-share="{e(path)}" data-title="{e(title)}"{t}>{e(label)}</button>'
+
+
+def share_row(path, title):
+    return f'<p class="share-row">{share_btn(path, title, label="Share this page")}</p>'
+
+
+# ---------------------------------------------------------------- guide helpers
+
 def checked_dates(items):
     return ", ".join(sorted({x.get("price_date", "") for x in items if x.get("price_date")}))
+
+
+def latest_date(items):
+    ds = [pdate(x.get("price_date")) for x in items]
+    ds = [d for d in ds if d]
+    return max(ds) if ds else TODAY
+
+
+def month_of(items):
+    return latest_date(items).strftime("%b %Y")
 
 
 def ranked(items):
@@ -82,7 +275,7 @@ def table(items, spec):
         note = f' ({e(x["note"])})' if x.get("note") and x["note"] not in ("Pre-order", "Sold out at check") else ""
         rows.append(
             f'<tr><td>{i}</td><td><a href="{e(x["url"])}" rel="nofollow sponsored">{e(x["brand"])} {e(x["name"])}</a>'
-            f'<small>{e(spec(x))}</small></td><td>{x["watt_hours"]:,.0f}</td><td>{money(x["price"])}{note}</td>'
+            f'<small>{e(spec(x))}</small>{catch_link(x)}</td><td>{x["watt_hours"]:,.0f}</td><td>{money(x["price"])}{note}</td>'
             f'<td><b>${x["per_wh"]:.3f}</b></td><td>{av}</td></tr>'
         )
     return (
@@ -112,8 +305,8 @@ def pick_line(items):
 GUIDES = []
 
 
-def guide(slug, title, h1, desc, items, kind, intro, extra=""):
-    GUIDES.append(dict(slug=slug, title=title, h1=h1, desc=desc, items=items, kind=kind, intro=intro, extra=extra))
+def guide(slug_, title, h1, desc, items, kind, intro, extra=""):
+    GUIDES.append(dict(slug=slug_, title=title, h1=h1, desc=desc, items=items, kind=kind, intro=intro, extra=extra))
 
 
 def brand_summary_pro(items):
@@ -136,7 +329,7 @@ def pro_table(items):
         spec = f'{x["type"]}, {x["protein_per_serving_g"]} g protein per {x["serving_g"]} g scoop ({x["pct"]:.0f}%), {x["servings"]} servings'
         rows.append(
             f'<tr><td>{i}</td><td><a href="{e(x["url"])}" rel="nofollow sponsored">{e(x["brand"])} {e(x["name"])}</a>'
-            f'<small>{e(spec)}</small></td><td>{x["grams"]:,}</td><td>{money(x["price"])}</td>'
+            f'<small>{e(spec)}</small>{catch_link(x)}</td><td>{x["grams"]:,}</td><td>{money(x["price"])}</td>'
             f'<td><b>${x["per_g"]:.3f}</b></td><td>${x["per_25g"]:.2f}</td></tr>')
     return ('<div class="tbl"><table><thead><tr><th>#</th><th>Product</th><th>Protein (g)</th><th>Price</th>'
             '<th>$/g</th><th>Per 25 g</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table></div>")
@@ -179,6 +372,14 @@ guide("best-value-12v-100ah-lifepo4-battery",
       "<p>All of these store 1,280 Wh, so the cheapest per watt-hour is simply the cheapest battery. "
       "What changes between them is the BMS rating, cold-weather protection, Bluetooth and warranty, listed under each one.</p>")
 
+guide("best-value-12v-200ah-lifepo4-battery",
+      "Best value 12V 200Ah LiFePO4 battery (150Ah and up): cost per Wh",
+      "Best value 12V 200Ah LiFePO4 battery",
+      "Large 12V LiFePO4 batteries of 150Ah and up, ranked by price per watt-hour.",
+      [x for x in bat if x["voltage"] == 12 and x["amp_hours"] >= 150], "bat",
+      "<p>One big 12V battery is often simpler than two 100Ah units in parallel. These are the 12V models of 150Ah "
+      "and more that we track, ranked by what one watt-hour of storage costs.</p>")
+
 guide("cheapest-lifepo4-battery-per-wh",
       "Cheapest LiFePO4 battery per watt-hour (all sizes ranked)",
       "Cheapest LiFePO4 battery per watt-hour",
@@ -204,9 +405,9 @@ guide("best-value-48v-lifepo4-battery",
 
 cold = [x for x in bat if x.get("heated") or x.get("low_temp_cutoff")]
 guide("lifepo4-battery-for-cold-weather",
-      "Cheapest cold-weather LiFePO4 battery (self-heating or low-temp cutoff)",
-      "Cheapest LiFePO4 batteries for cold weather",
-      "LiFePO4 batteries with self-heating or low-temperature charge protection, ranked by price per watt-hour.",
+      "Cheapest self-heating and cold-weather LiFePO4 batteries",
+      "Cheapest self-heating and cold-weather LiFePO4 batteries",
+      "Self-heating LiFePO4 batteries and ones with low-temperature charge protection, ranked by price per watt-hour.",
       cold, "bat",
       "<p>Charging LiFePO4 below freezing can damage the cells. Batteries either block charging in the cold "
       "(low-temperature cutoff) or warm themselves first (self-heating). Every battery here has at least one of the two, as listed by the brand.</p>")
@@ -295,6 +496,8 @@ guide("naked-nutrition-vs-optimum-nutrition-vs-transparent-labs",
       brand_summary_pro([x for x in pro if x["brand"] in ("Naked Nutrition", "Optimum Nutrition", "Transparent Labs")]))
 
 
+# ---------------------------------------------------------------- page shell
+
 HEAD = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -308,7 +511,37 @@ HEAD = """<!DOCTYPE html>
 <main>"""
 FOOT = """</main>
 <footer><p>PricePerBuck may earn a commission from some links, at no extra cost to you.</p><p><a href="/privacy">Privacy</a></p></footer>
+<script src="/share.js" defer></script>
 <script>var vglnk={key:"73596690dd324bb75ec37dd99642105f"};(function(d,t){var s=d.createElement(t);s.async=true;s.src="https://cdn.viglink.com/api/vglnk.js";var r=d.getElementsByTagName(t)[0];r.parentNode.insertBefore(s,r);}(document,"script"));</script></body></html>"""
+
+
+def ld_tag(data):
+    return "".join('<script type="application/ld+json">' + json.dumps(d).replace("</", "<\\/") + "</script>" for d in data)
+
+
+def ld_json(name, path, crumbs, items, modified):
+    """WebPage date + ItemList + breadcrumb. No prices or ratings, so nothing in the markup can go stale or mislead."""
+    order = sorted(items, key=lambda x: (x["per"] is None, x["per"] or 0))
+    return ld_tag([
+        {"@context": "https://schema.org", "@type": "WebPage", "name": name, "url": f"{SITE}{path}",
+         "dateModified": modified.isoformat()},
+        {"@context": "https://schema.org", "@type": "ItemList", "name": name, "itemListOrder": "https://schema.org/ItemListOrderAscending",
+         "numberOfItems": len(order),
+         "itemListElement": [{"@type": "ListItem", "position": i, "name": f'{x["brand"]} {x["name"]}'} for i, x in enumerate(order, 1)]},
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": n, "item": f"{SITE}{p}"} for i, (n, p) in enumerate(crumbs, 1)]},
+    ])
+
+
+def top_pick_desc(items, kind):
+    if kind == "pro":
+        r = sorted([x for x in items if x["per"] is not None], key=lambda x: x["per"])
+    else:
+        r = [x for x in sorted(items, key=lambda x: x["per"]) if x.get("availability") == "in"]
+    if not r:
+        return ""
+    p = r[0]
+    return f' Lowest in {month_of(items)}: {p["brand"]} {p["name"]} at ${p["per"]:.3f}/{UNIT[kind]}.'
 
 
 def related(cur):
@@ -317,65 +550,450 @@ def related(cur):
             "".join(f'<li><a href="/guides/{g["slug"]}">{e(g["h1"])}</a></li>' for g in same) + "</ul>")
 
 
-OUT.mkdir(exist_ok=True)
-def ld_json(g, items, key):
-    """ItemList + breadcrumb structured data. No prices or ratings, so nothing can go stale or mislead."""
-    order = sorted(items, key=lambda x: x[key])
-    data = [
-        {"@context": "https://schema.org", "@type": "ItemList", "name": g["h1"], "itemListOrder": "https://schema.org/ItemListOrderAscending",
-         "numberOfItems": len(order),
-         "itemListElement": [{"@type": "ListItem", "position": i, "name": f'{x["brand"]} {x["name"]}'} for i, x in enumerate(order, 1)]},
-        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Guides", "item": f"{SITE}/guides"},
-            {"@type": "ListItem", "position": 2, "name": g["h1"], "item": f'{SITE}/guides/{g["slug"]}'}]},
-    ]
-    return "".join('<script type="application/ld+json">' + json.dumps(d).replace("</", "<\\/") + "</script>" for d in data)
+def write(path, text):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text)
 
+
+def method_note(kind):
+    m = {"pro": "Cost per gram = price ÷ (protein per serving × servings), from the brand's nutrition label.",
+         "bat": "Cost per Wh = price ÷ (nominal voltage × amp-hours).",
+         "pwr": "Cost per Wh = price ÷ rated battery capacity. Usable energy is lower than the rating."}[kind]
+    return (f'<p class="src">Prices are from each brand\'s own site; Amazon and sale prices may differ, so check before you buy. '
+            f'{m} <a href="/about">How we calculate</a>.</p>')
+
+
+# ---------------------------------------------------------------- head-to-head ("X vs Y") pages
+
+def size_classes(items, kind):
+    """Groups of products that are fair to compare head to head."""
+    priced = [x for x in items if x["per"] is not None]
+    if kind == "pro":
+        out = {}
+        for x in priced:
+            out.setdefault(x["type"], []).append(x)
+        return [(f"{t} protein", xs) for t, xs in out.items()]
+    if kind == "bat":
+        out = {}
+        for x in priced:
+            out.setdefault((x["voltage"], x["amp_hours"]), []).append(x)
+        return [(f"{v}V {ah:g}Ah", xs) for (v, ah), xs in sorted(out.items())]
+    # power stations: cluster by capacity, each cluster spanning at most 15%
+    out, cur = [], []
+    for x in sorted(priced, key=lambda x: x["watt_hours"]):
+        if cur and x["watt_hours"] > cur[0]["watt_hours"] * 1.15:
+            out.append(cur)
+            cur = []
+        cur.append(x)
+    if cur:
+        out.append(cur)
+
+    def label(xs):
+        lo, hi = xs[0]["watt_hours"], xs[-1]["watt_hours"]
+        return f"{lo:,.0f} Wh" if lo == hi else f"{lo:,.0f} to {hi:,.0f} Wh"
+    return [(label(xs), xs) for xs in out]
+
+
+def best_of(xs):
+    """Cheapest per unit, preferring something in stock."""
+    ins = [x for x in xs if x.get("availability", "in") == "in"]
+    return min(ins or xs, key=lambda x: x["per"])
+
+
+def unit_cost(x):
+    return f'${x["per"]:.3f}/{UNIT[x["kind"]]}'
+
+
+def cap(x):
+    if x["kind"] == "pro":
+        return f'{x["grams"]:,} g protein'
+    return f'{x["watt_hours"]:,.0f} Wh'
+
+
+def full_table(items, kind):
+    if kind == "pro":
+        return pro_table(items)
+    return table(items, bat_spec if kind == "bat" else pwr_spec)
+
+
+def pct_cheaper(lo, hi):
+    return round(100 * (1 - lo["per"] / hi["per"]))
+
+
+COMPARE = []
+
+for sec, items in DATA.items():
+    kind = KIND[sec]
+    classes = size_classes(items, kind)
+    # brand vs brand, only where both brands make at least one comparable size
+    brands = sorted({x["brand"] for x in items if x["per"] is not None})
+    for a, b in itertools.combinations(brands, 2):
+        shared = []
+        for label, xs in classes:
+            xa = [x for x in xs if x["brand"] == a]
+            xb = [x for x in xs if x["brand"] == b]
+            if xa and xb:
+                shared.append((label, best_of(xa), best_of(xb)))
+        if shared:
+            COMPARE.append(dict(type="brand", kind=kind, a=a, b=b, shared=shared,
+                                items=[x for x in items if x["brand"] in (a, b) and x["per"] is not None],
+                                slug=f"{slug(a)}-vs-{slug(b)}-{slug(NOUN[kind][1])}",
+                                h1=f"{a} vs {b} {NOUN[kind][1]}"))
+    # model vs model: each brand's best model in a size class, against every other brand's.
+    # Protein is left to brand pages: flavor and tub-size pairs would be near-duplicates.
+    if kind != "pro":
+        for label, xs in classes:
+            by = {}
+            for x in xs:
+                by.setdefault(x["brand"], []).append(x)
+            picks = sorted((best_of(v) for v in by.values()), key=lambda x: x["id"])
+            for x, y in itertools.combinations(picks, 2):
+                COMPARE.append(dict(type="model", kind=kind, x=x, y=y, label=label, slug=f'{x["id"]}-vs-{y["id"]}',
+                                    h1=f'{x["brand"]} {x["name"]} vs {y["brand"]} {y["name"]}'))
+
+
+def rel_list(title, comps):
+    if not comps:
+        return ""
+    return (f'<h2>{e(title)}</h2><ul class="rel">' +
+            "".join(f'<li><a href="/compare/{o["slug"]}">{e(o["h1"])}</a></li>' for o in comps) + "</ul>")
+
+
+def brand_page(c):
+    kind, a, b, items = c["kind"], c["a"], c["b"], c["items"]
+    one, many = NOUN[kind]
+    u, uw = UNIT[kind], UNIT_WORD[kind]
+    ba, bb = best_of([x for x in items if x["brand"] == a]), best_of([x for x in items if x["brand"] == b])
+    lo, hi = (ba, bb) if ba["per"] <= bb["per"] else (bb, ba)
+    title = f"{a} vs {b}: {many} compared by cost per {uw}"
+    desc = (f"{a} vs {b} {many}, size for size, on price per {uw} from each brand's own site. "
+            f"Best value in {month_of(items)}: {lo['brand']} {lo['name']} at {unit_cost(lo)}.")
+    path = f'/compare/{c["slug"]}'
+    rows, wins = [], {a: 0, b: 0}
+
+    def cell(x):
+        return (f'<a href="{e(x["url"])}" rel="nofollow sponsored">{e(x["name"])}</a>'
+                f'<small>{money(x["price"])}, {unit_cost(x)}</small>{catch_link(x)}')
+    for label, xa, xb in c["shared"]:
+        w, l = (xa, xb) if xa["per"] <= xb["per"] else (xb, xa)
+        wins[w["brand"]] += 1
+        verdict = "Same" if w["per"] == l["per"] else f'{e(w["brand"])}, {pct_cheaper(w, l)}% less'
+        rows.append(f"<tr><td>{e(label)}</td><td>{cell(xa)}</td><td>{cell(xb)}</td><td>{verdict}</td></tr>")
+    matched = (f'<h2>Size for size</h2><p>The cheapest model per {uw} from each brand, in every size both make.</p>'
+               f'<div class="tbl"><table><thead><tr><th>Size</th><th>{e(a)}</th><th>{e(b)}</th><th>Cheaper per {u}</th></tr></thead>'
+               f'<tbody>{"".join(rows)}</tbody></table></div>')
+    n = len(c["shared"])
+    tally = (f" {a} is cheaper per {uw} in {wins[a]} of the {n} sizes both brands make, {b} in {wins[b]}." if n > 1 else "")
+    pick = (f'<p class="pick">Best value of the two: <b>{e(lo["brand"])} {e(lo["name"])}</b> at <b>{unit_cost(lo)}</b>, '
+            f'{pct_cheaper(lo, hi)}% less per {uw} than {e(hi["brand"])}\'s best ({e(hi["name"])}, {unit_cost(hi)}).{e(tally)}</p>')
+    extra = ""
+    if kind != "pro":
+        wy = {br: median(x.get("warranty_years") for x in items if x["brand"] == br) for br in (a, b)}
+        if all(wy.values()):
+            extra = f'<p>Warranty: {e(a)} {wy[a]:g} years, {e(b)} {wy[b]:g} years (typical across the models we track).</p>'
+    others = [o for o in COMPARE if o is not c and o["kind"] == kind and
+              ((o["type"] == "brand" and {a, b} & {o["a"], o["b"]}) or
+               (o["type"] == "model" and {o["x"]["brand"], o["y"]["brand"]} == {a, b}))]
+    body = (f'<h1>{e(c["h1"])}</h1>{share_row(path, title)}'
+            f'<p>Every {e(a)} and {e(b)} {e(one)} we track, compared on price per {uw}. '
+            f'Prices checked {e(checked_dates(items))} on each brand\'s own site.</p>{pick}{matched}{extra}'
+            f'<h2>All {e(a)} and {e(b)} {e(many)}, ranked</h2>{full_table(items, kind)}'
+            f'{method_note(kind)}'
+            f'<p><a class="cta" href="/{SECTION[kind]}">Open the full {e(one)} comparison</a></p>'
+            + rel_list("More head-to-heads", others))
+    ld = ld_json(c["h1"], path, [("Compare", "/compare"), (c["h1"], path)], items, latest_date(items))
+    return HEAD.format(title=e(title), desc=e(desc), canon=SITE + path, ld=ld) + body + FOOT
+
+
+def spec_rows(x, y):
+    kind = x["kind"]
+    fields = [("Price", lambda p: money(p["price"])), ("Capacity", cap), ("Cost per " + UNIT[kind], unit_cost)]
+    if kind == "bat":
+        fields += [("Voltage", lambda p: f'{p["voltage"]}V'), ("Amp-hours", lambda p: f'{p["amp_hours"]:g}Ah'),
+                   ("Continuous amps (BMS)", lambda p: f'{p["bms_a"]}A' if p.get("bms_a") else None)]
+    else:
+        fields += [("Output", lambda p: f'{p["output_watts"]:,} W' if p.get("output_watts") else None),
+                   ("Surge", lambda p: f'{p["surge_watts"]:,} W' if p.get("surge_watts") else None),
+                   ("Chemistry", lambda p: p.get("chemistry"))]
+    fields += [("Weight", lambda p: f'{p["weight_lb"]:g} lb' if p.get("weight_lb") else None),
+               ("Size (in)", lambda p: " × ".join(f"{d:g}" for d in p["dims_in"]) if p.get("dims_in") else None),
+               ("Warranty", lambda p: f'{p["warranty_years"]} years' if p.get("warranty_years") else None)]
+    if kind == "bat":
+        fields += [("Cold charging", lambda p: "Self-heating" if p.get("heated") else "Low-temp cutoff" if p.get("low_temp_cutoff") else None),
+                   ("Bluetooth", lambda p: "Yes" if p.get("bluetooth") else None),
+                   ("Talks to inverter", lambda p: p.get("comms"))]
+    else:
+        fields += [("Phone app", lambda p: "Yes" if p.get("app") else None)]
+    fields += [("Water/dust rating", lambda p: p.get("ip")),
+               ("Stock at check", lambda p: AVAIL.get(p.get("availability"))),
+               ("Price checked", lambda p: p.get("price_date"))]
+    out = []
+    for name, f in fields:
+        va, vb = f(x), f(y)
+        if va is None and vb is None:
+            continue
+        out.append(f'<tr><th scope="row">{e(name)}</th><td>{e(va or "Not published")}</td><td>{e(vb or "Not published")}</td></tr>')
+    return "".join(out)
+
+
+def catch_box(p):
+    c = p["catch"]
+    name = f'{p["brand"]} {p["name"]}'
+    return (f'<div class="catch-box"><b>Real Cost Catch: {e(name)}</b>' + "".join(f"<p>{e(l)}</p>" for l in c["lines"])
+            + share_btn(f'/{SECTION[p["kind"]]}#catch-{p["id"]}', f"Real Cost Catch: {name}", c["lines"][0], "Share this catch")
+            + "</div>")
+
+
+def model_page(c):
+    x, y, kind = c["x"], c["y"], c["kind"]
+    one, many = NOUN[kind]
+    nx, ny = f'{x["brand"]} {x["name"]}', f'{y["brand"]} {y["name"]}'
+    lo, hi = (x, y) if x["per"] <= y["per"] else (y, x)
+    title = f"{nx} vs {ny}: cost per Wh and specs"
+    desc = (f"{nx} vs {ny} ({c['label']} {many}) compared on price per watt-hour and published specs. "
+            f"{lo['brand']} {lo['name']} costs {pct_cheaper(lo, hi)}% less per Wh ({month_of([x, y])}).")
+    path = f'/compare/{c["slug"]}'
+    gap = abs(x["price"] - y["price"])
+    upfront = (f' Up front it is {money(gap)} {"cheaper" if lo["price"] < hi["price"] else "dearer"}.' if gap else "")
+    verdict = (f'<p class="pick"><b>{e(lo["brand"])} {e(lo["name"])}</b> costs <b>{unit_cost(lo)}</b>, '
+               f'{pct_cheaper(lo, hi)}% less per watt-hour than the {e(hi["brand"])} {e(hi["name"])} ({unit_cost(hi)}).{upfront}</p>')
+    tbl = (f'<div class="tbl"><table class="vs"><thead><tr><th></th><th>{e(nx)}</th><th>{e(ny)}</th></tr></thead>'
+           f'<tbody>{spec_rows(x, y)}</tbody></table></div>')
+    buys = '<p class="buy">' + " ".join(
+        f'<a class="cta" href="{e(p["url"])}" rel="nofollow sponsored noopener" target="_blank">Check {e(p["brand"])} price</a>'
+        for p in (x, y)) + "</p>"
+    catches = "".join(catch_box(p) for p in (x, y) if p.get("catch"))
+    brand_pg = [o for o in COMPARE if o["type"] == "brand" and o["kind"] == kind and {o["a"], o["b"]} == {x["brand"], y["brand"]}]
+    same_class = [o for o in COMPARE if o is not c and o["type"] == "model" and o["kind"] == kind and o["label"] == c["label"]]
+    body = (f'<h1>{e(c["h1"])}</h1>{share_row(path, title)}'
+            f'<p>Both are {e(c["label"])} {e(many)}. Here is what each costs per watt-hour and what each brand publishes about it. '
+            f'Fields a brand doesn\'t publish are marked, not guessed.</p>{verdict}{tbl}{catches}{buys}'
+            f'{method_note(kind)}'
+            + rel_list("More comparisons", brand_pg + same_class)
+            + f'<p><a href="/{SECTION[kind]}">See every {e(one)} ranked</a></p>')
+    ld = ld_json(c["h1"], path, [("Compare", "/compare"), (c["h1"], path)], [x, y], latest_date([x, y]))
+    return HEAD.format(title=e(title), desc=e(desc), canon=SITE + path, ld=ld) + body + FOOT
+
+
+# ---------------------------------------------------------------- category pages (pre-rendered list)
+
+def chips(p):
+    c = []
+    if p.get("availability") == "preorder":
+        c.append(("Pre-order", "warn"))
+    if p.get("availability") == "out":
+        c.append(("Sold out at check", "warn"))
+    if p.get("bms_a"):
+        c.append((f'{p["bms_a"]}A continuous', ""))
+    if p.get("weight_lb"):
+        c.append((f'{plain_num(p["weight_lb"])} lb', ""))
+    if p.get("dims_in"):
+        c.append((" × ".join(plain_num(d) for d in p["dims_in"]) + " in", ""))
+    if p.get("chemistry"):
+        c.append((p["chemistry"], ""))
+    if p.get("bluetooth"):
+        c.append(("Bluetooth app", ""))
+    if p.get("app"):
+        c.append(("Phone app", ""))
+    if p.get("heated"):
+        c.append(("Self-heating", ""))
+    elif p.get("low_temp_cutoff"):
+        c.append(("Low-temp charge cutoff", ""))
+    if p.get("ip"):
+        c.append((p["ip"], ""))
+    if p.get("comms"):
+        c.append((p["comms"], ""))
+    if p.get("warranty_years"):
+        c.append((f'{p["warranty_years"]}-yr warranty' + (f' ({p["warranty_note"]})' if p.get("warranty_note") else ""), ""))
+    return c
+
+
+def product_li(sec, p):
+    kind = KIND[sec]
+    name = f'{p["brand"]} {p["name"]}'
+    pid_ = p["id"]
+    if p.get("url"):
+        title = f'<a href="{e(p["url"])}" rel="sponsored nofollow noopener" target="_blank">{e(name)}</a>'
+    else:
+        title = f"<strong>{e(name)}</strong>"
+    if kind == "pro":
+        specs = f'{p["type"]}, {p["pct"]:.0f}% protein, {plain_num(p["protein_per_serving_g"])} g × {p["servings"]} servings'
+    elif kind == "bat":
+        specs = f'{p["voltage"]}V, {plain_num(p["amp_hours"])} Ah, {plain_num(p["watt_hours"])} Wh'
+    else:
+        surge = f' ({plain_num(p["surge_watts"])} W surge)' if p.get("surge_watts") else ""
+        specs = f'{plain_num(p["watt_hours"])} Wh, {plain_num(p["output_watts"])} W output{surge}'
+    info = [f'<div class="nm">{title}{share_btn(f"/{sec}#p-{pid_}", name, label="Share", cls="share sm")}</div>',
+            f"<small>{e(specs)}</small>"]
+    if kind != "pro":
+        cs = chips(p)
+        if cs:
+            info.append('<ul class="chips">' + "".join(
+                (f'<li class="{c}">' if c else "<li>") + f"{e(t)}</li>" for t, c in cs) + "</ul>")
+    if kind == "bat":
+        info.append(f'<small class="lead">Same usable energy as about {p["watt_hours"] / 600:.1f} × 12V 100Ah lead-acid (run to 50%)</small>')
+    if p.get("price"):
+        t = f'Price checked {p["price_date"]} on {p["price_source"]} site' + (f' ({p["note"]})' if p.get("note") else "") + "."
+        if "amazon." in p.get("url", ""):
+            t += " Amazon price may differ."
+        lo = low30(sec, p)
+        if lo is not None:
+            t += f" 30-day low ${plain_num(lo)}." if lo < p["price"] else " Lowest price in the last 30 days."
+        info.append(f'<small class="checked">{e(t)}</small>')
+    if p.get("also"):
+        info.append('<small class="checked also">Also at: ' + ", ".join(
+            f'<a href="{e(o["url"])}" rel="sponsored nofollow noopener" target="_blank">{e(o["store"])}</a>' for o in p["also"]) + "</small>")
+    c = p.get("catch")
+    if c:
+        info.append(
+            f'<details class="catch" id="catch-{pid_}"><summary>Real Cost Catch: {c["pct"]}% below similar products</summary>'
+            + "".join(f"<p>{e(l)}</p>" for l in c["lines"])
+            + share_btn(f"/{sec}#catch-{pid_}", f"Real Cost Catch: {name}", c["lines"][0], "Share this catch")
+            + "</details>")
+    unit = "per gram" if kind == "pro" else "per Wh"
+    val = f'${p["per"]:.3f}' if p["per"] is not None else "–"
+    value = f' value="{plain_num(p["price"])}"' if p.get("price") else ""
+    inp = f'<input type="number" min="0" step="0.01" inputmode="decimal" aria-label="Price for {e(name)}"{value}>'
+    return (f'<li id="p-{pid_}" data-id="{pid_}"><div>{"".join(info)}</div>'
+            f'<div class="unit"><b>{val}</b><span>{unit}</span></div><label>Price $ {inp}</label></li>')
+
+
+def replace_block(text, name, content):
+    pat = re.compile(rf"(<!--b:{name}-->).*?(<!--/b:{name}-->)", re.S)
+    if not pat.search(text):
+        raise SystemExit(f"marker b:{name} missing")
+    return pat.sub(lambda m: m.group(1) + content + m.group(2), text)
+
+
+CAT_NAME = {"protein": "Protein powder ranked by cost per gram", "batteries": "LiFePO4 batteries ranked by cost per watt-hour",
+            "power": "Power stations ranked by cost per watt-hour"}
+
+
+def build_category(sec):
+    kind = KIND[sec]
+    items = DATA[sec]
+    path = PUB / f"{sec}.html"
+    text = path.read_text()
+    # same default order as the tool: in stock first, then cost per unit
+    order = sorted(items, key=lambda x: (x["per"] is None, x.get("availability", "in") != "in", x["per"] or 0))
+    text = replace_block(text, "list", "".join(product_li(sec, p) for p in order))
+    priced = [x for x in items if x.get("price")]
+    n_catch = len(CATCH.get(sec, {}))
+    meta = (f'<p class="meta">Prices checked {e(checked_dates(priced))} on each brand\'s own site. '
+            f'{len(items)} products{f", {n_catch} with a Real Cost Catch" if n_catch else ""}. '
+            + share_btn(f"/{sec}", f"{CAT_NAME[sec]} | PricePerBuck", label="Share this list") + "</p>")
+    text = replace_block(text, "meta", meta)
+    text = replace_block(text, "ld", ld_json(CAT_NAME[sec], f"/{sec}", [("Home", "/"), (CAT_NAME[sec], f"/{sec}")],
+                                               items, latest_date(priced)))
+    brand = [c for c in COMPARE if c["kind"] == kind and c["type"] == "brand"]
+    vs = ""
+    if brand:
+        vs = ('<h2>Head-to-head</h2><ul class="rel">' +
+              "".join(f'<li><a href="/compare/{c["slug"]}">{e(c["a"])} vs {e(c["b"])}</a></li>' for c in brand) +
+              '<li><a href="/compare">All comparisons</a></li></ul>')
+    text = replace_block(text, "vs", vs)
+    path.write_text(text)
+
+
+# ---------------------------------------------------------------- write everything
 
 TOOLS = {"bat": ("/batteries", "battery"), "pwr": ("/power", "power station"), "pro": ("/protein", "protein")}
 OUT.mkdir(exist_ok=True)
 for g in GUIDES:
     items = g["items"]
     tool, tool_name = TOOLS[g["kind"]]
+    gpath = f'/guides/{g["slug"]}'
     if g["kind"] == "pro":
-        body = (f'<h1>{e(g["h1"])}</h1>{g["intro"]}{pro_pick(items)}{g["extra"]}'
+        body = (f'<h1>{e(g["h1"])}</h1>{share_row(gpath, g["title"])}{g["intro"]}{pro_pick(items)}{g["extra"]}'
                 f'<h2>Ranked by cost per gram of protein</h2>{pro_table(items)}'
                 f'<p class="src">Prices checked {e(checked_dates(items))} on each brand\'s own site; Amazon and sale prices may differ, so check before you buy. '
                 f'Cost per gram = price ÷ (protein per serving × servings), using the brand\'s nutrition label. '
                 f'<a href="/about">How we calculate</a>.</p>'
                 f'<p><a class="cta" href="{tool}">Open the protein comparison tool</a> to enter your own prices.</p>'
                 f'{related(g)}')
-        key = "per_g"
     else:
         method = ("Cost per Wh = price ÷ (nominal voltage × amp-hours)." if g["kind"] == "bat"
                   else "Cost per Wh = price ÷ rated battery capacity. Usable energy is lower than the rating.")
-        body = (f'<h1>{e(g["h1"])}</h1>{g["intro"]}{pick_line(items)}{spread(items)}{g["extra"]}'
+        body = (f'<h1>{e(g["h1"])}</h1>{share_row(gpath, g["title"])}{g["intro"]}{pick_line(items)}{spread(items)}{g["extra"]}'
                 f'<h2>Ranked by cost per watt-hour</h2>{table(items, bat_spec if g["kind"] == "bat" else pwr_spec)}'
                 f'<p class="src">Prices checked {e(checked_dates(items))} on each brand\'s own site; Amazon and sale prices may differ, so check before you buy. '
                 f'{method} Specs come from brand spec sheets; anything a brand doesn\'t publish is left out. '
                 f'<a href="/about">How we calculate</a>.</p>'
                 f'<p><a class="cta" href="{tool}">Open the {tool_name} comparison tool</a> to filter by size, features and your own prices.</p>'
                 f'{related(g)}')
-        key = "per_wh"
-    page = HEAD.format(title=e(g["title"]), desc=e(g["desc"]), canon=f'{SITE}/guides/{g["slug"]}', ld=ld_json(g, items, key)) + body + FOOT
-    (OUT / f'{g["slug"]}.html').write_text(page)
+    desc = g["desc"] + top_pick_desc(items, g["kind"])
+    ld = ld_json(g["h1"], gpath, [("Guides", "/guides"), (g["h1"], gpath)], items, latest_date(items))
+    write(OUT / f'{g["slug"]}.html', HEAD.format(title=e(g["title"]), desc=e(desc), canon=SITE + gpath, ld=ld) + body + FOOT)
 
-idx = ('<h1>Cost-per-unit guides</h1><p>Ranked comparisons built from the same data as our comparison tools.</p>'
+idx = ('<h1>Cost-per-unit guides</h1><p>Ranked comparisons built from the same data as our comparison tools. '
+       'For brand against brand, see the <a href="/compare">head-to-head comparisons</a>.</p>'
        '<h2>Protein powder</h2><ul class="rel">' +
        "".join(f'<li><a href="/guides/{g["slug"]}">{e(g["h1"])}</a></li>' for g in GUIDES if g["kind"] == "pro") +
        '</ul><h2>LiFePO4 batteries</h2><ul class="rel">' +
        "".join(f'<li><a href="/guides/{g["slug"]}">{e(g["h1"])}</a></li>' for g in GUIDES if g["kind"] == "bat") +
        '</ul><h2>Portable power stations</h2><ul class="rel">' +
        "".join(f'<li><a href="/guides/{g["slug"]}">{e(g["h1"])}</a></li>' for g in GUIDES if g["kind"] == "pwr") + "</ul>")
-(OUT / "index.html").write_text(HEAD.format(title="Cost-per-unit guides", desc="Ranked cost-per-gram and cost-per-watt-hour comparisons of protein powder, LiFePO4 batteries and portable power stations.",
-                                            canon=f"{SITE}/guides", ld="") + idx + FOOT)
+write(OUT / "index.html", HEAD.format(title="Cost-per-unit guides", desc="Ranked cost-per-gram and cost-per-watt-hour comparisons of protein powder, LiFePO4 batteries and portable power stations.",
+                                      canon=f"{SITE}/guides", ld="") + idx + FOOT)
 
-today = datetime.date.today().isoformat()
-paths = ["", "protein", "batteries", "power", "guides"] + [f'guides/{g["slug"]}' for g in GUIDES] + ["about", "privacy"]
+# compare pages: clear old ones first, so a pair that no longer exists doesn't linger
+CMP.mkdir(exist_ok=True)
+for old_page in CMP.glob("*.html"):
+    old_page.unlink()
+for c in COMPARE:
+    write(CMP / f'{c["slug"]}.html', brand_page(c) if c["type"] == "brand" else model_page(c))
+
+cidx = ['<h1>Head-to-head comparisons</h1><p>Brand against brand and model against model, size for size, on what you pay per '
+        'gram of protein or per watt-hour. Built from the same checked prices as our comparison tools.</p>']
+for kind, head in (("bat", "LiFePO4 batteries"), ("pwr", "Portable power stations"), ("pro", "Protein powder")):
+    cs = [c for c in COMPARE if c["kind"] == kind]
+    if not cs:
+        continue
+    cidx.append(f"<h2>{head}</h2>")
+    for t, sub in (("brand", "Brand vs brand"), ("model", "Model vs model")):
+        sel = [c for c in cs if c["type"] == t]
+        if sel:
+            cidx.append(f'<h3>{sub}</h3><ul class="rel">' +
+                        "".join(f'<li><a href="/compare/{c["slug"]}">{e(c["h1"])}</a></li>' for c in sel) + "</ul>")
+write(CMP / "index.html", HEAD.format(title="Head-to-head comparisons: brand vs brand, model vs model",
+                                      desc="LiFePO4 battery, power station and protein powder brands and models compared head to head on cost per watt-hour or per gram of protein.",
+                                      canon=f"{SITE}/compare", ld="") + "".join(cidx) + FOOT)
+
+for sec in DATA:
+    build_category(sec)
+
+# ---------------------------------------------------------------- sitemap with real change dates
+
+paths = (["", "protein", "batteries", "power", "guides", "compare"] + [f'guides/{g["slug"]}' for g in GUIDES]
+         + [f'compare/{c["slug"]}' for c in COMPARE] + ["about", "privacy"])
+
+
+def file_for(p):
+    if p == "":
+        return PUB / "index.html"
+    f = PUB / f"{p}.html"
+    return f if f.exists() else PUB / p / "index.html"
+
+
+LM = ROOT / "lastmod.json"
+old = json.loads(LM.read_text()) if LM.exists() else {}
+new = {}
+for p in paths:
+    h = hashlib.sha256(file_for(p).read_bytes()).hexdigest()[:16]
+    prev = old.get(p)
+    new[p] = prev if prev and prev[0] == h else [h, TODAY.isoformat()]
+LM.write_text(json.dumps(new, indent=1, sort_keys=True) + "\n")
+
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-sm += "".join(f"  <url><loc>{SITE}/{p}</loc><lastmod>{today}</lastmod></url>\n" for p in paths)
+sm += "".join(f"  <url><loc>{SITE}/{p}</loc><lastmod>{new[p][1]}</lastmod></url>\n" for p in paths)
 sm += "</urlset>\n"
 (PUB / "sitemap.xml").write_text(sm)
-print(f"{len(GUIDES)} guides written; sitemap has {len(paths)} URLs")
+print(f"{len(GUIDES)} guides, {len(COMPARE)} comparisons, "
+      f"{sum(len(v) for v in CATCH.values())} Real Cost Catches; sitemap has {len(paths)} URLs")
 for g in GUIDES:
     print(f'  {len(g["items"]):2d} items  /guides/{g["slug"]}')
+for c in COMPARE:
+    print(f'  /compare/{c["slug"]}')
+for sec, cs in CATCH.items():
+    for i, c in cs.items():
+        print(f"  catch {sec}: {i} ({c['pct']}% below)")
