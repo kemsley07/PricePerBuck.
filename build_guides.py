@@ -540,6 +540,86 @@ guide("naked-nutrition-vs-optimum-nutrition-vs-transparent-labs",
       "<p>Each brand's cheapest and average cost per gram of protein, then every product ranked together.</p>",
       brand_summary_pro([x for x in pro if x["brand"] in ("Naked Nutrition", "Optimum Nutrition", "Transparent Labs")]))
 
+guide("cheapest-whey-isolate-per-gram",
+      "Cheapest whey protein isolate per gram of protein",
+      "Cheapest whey protein isolate per gram",
+      "Whey protein isolate powders ranked by what one gram of protein actually costs.",
+      [x for x in pro if x["type"] == "Isolate"], "pro",
+      "<p>Whey isolate is filtered to remove most of the fat and lactose, so it usually costs more per tub than concentrate. "
+      "These are the isolates we track, ranked by cost per gram of protein rather than by tub price.</p>")
+
+guide("cheapest-casein-protein-per-gram",
+      "Cheapest casein protein powder per gram of protein",
+      "Cheapest casein protein powder per gram",
+      "Casein protein powders ranked by cost per gram of protein.",
+      [x for x in pro if x["type"] == "Casein"], "pro",
+      "<p>Casein digests slowly, which is why many people take it before bed. "
+      "Here is every casein powder we track, ranked by what one gram of protein costs.</p>")
+
+guide("cheapest-pea-protein-powder-per-gram",
+      "Cheapest pea protein powder per gram of protein",
+      "Cheapest pea protein powder per gram",
+      "Pea protein powders ranked by cost per gram of protein.",
+      [x for x in pro if x["type"] == "Vegan" and "pea" in x["name"].lower()], "pro",
+      "<p>Pea protein is the most common single-source vegan protein. "
+      "These are the pea powders we track, plain and flavored, ranked by cost per gram of protein.</p>")
+
+guide("cheapest-unflavored-protein-powder-per-gram",
+      "Cheapest unflavored protein powder per gram of protein",
+      "Cheapest unflavored protein powder per gram",
+      "Unflavored whey, pea, beef and other protein powders ranked by cost per gram of protein.",
+      [x for x in pro if "unflavored" in x["name"].lower()], "pro",
+      "<p>Unflavored powders have no sweeteners or flavoring, so they mix into cooking and smoothies. "
+      "These are the unflavored powders we track, ranked by what one gram of protein costs.</p>")
+
+# ---- more battery and power station guides ----
+guide("cheapest-bluetooth-lifepo4-battery",
+      "Cheapest Bluetooth LiFePO4 battery per watt-hour",
+      "Cheapest Bluetooth LiFePO4 battery",
+      "LiFePO4 batteries with a Bluetooth app, ranked by price per watt-hour.",
+      [x for x in bat if x.get("bluetooth")], "bat",
+      "<p>A Bluetooth battery shows its charge, current and cell temperatures in a phone app, without a separate battery monitor. "
+      "These are the Bluetooth LiFePO4 batteries we track, ranked by cost per watt-hour.</p>")
+
+guide("best-value-12v-lifepo4-battery",
+      "Best value 12V LiFePO4 battery, all sizes: cost per Wh",
+      "Best value 12V LiFePO4 battery (all sizes)",
+      "Every 12V LiFePO4 battery we track, from 50Ah to over 300Ah, ranked by price per watt-hour.",
+      [x for x in bat if x["voltage"] == 12], "bat",
+      "<p>12V is the standard for RVs, vans, boats and trolling motors. Larger 12V batteries usually cost less per watt-hour, "
+      "so this ranks every size together on price divided by watt-hours.</p>")
+
+guide("best-value-lifepo4-power-station",
+      "Best value LiFePO4 power station: cost per Wh compared",
+      "Best value LiFePO4 power station",
+      "Portable power stations with LiFePO4 cells, ranked by price per watt-hour.",
+      [x for x in pwr if x.get("chemistry") == "LiFePO4"], "pwr",
+      "<p>LiFePO4 power stations last thousands more charge cycles than older NMC models. "
+      "These are the models whose brand lists LiFePO4 cells, ranked by cost per watt-hour.</p>")
+
+guide("best-value-small-power-station",
+      "Best value small power station under 600Wh for camping",
+      "Best value small power station (under 600Wh)",
+      "Small portable power stations under 600 Wh ranked by price per watt-hour.",
+      [x for x in pwr if x["watt_hours"] < 600], "pwr",
+      "<p>Small power stations charge phones, laptops, lights and fans on a camping trip, and many weigh under 10 lb. "
+      "These are the models under 600 Wh, ranked by cost per watt-hour.</p>")
+
+guide("best-value-power-station-under-1000",
+      "Best value power station under $1,000 (cost per Wh)",
+      "Best value power station under $1,000",
+      "Portable power stations priced at $1,000 or less, ranked by price per watt-hour.",
+      [x for x in pwr if x["price"] <= 1000], "pwr",
+      "<p>Every power station we track at $1,000 or less, ranked by how much battery you get per dollar.</p>")
+
+guide("best-value-3000wh-power-station",
+      "Best value 3000Wh+ power station for home backup: cost per Wh",
+      "Best value 3000Wh+ power station",
+      "Home backup power stations of 3,000 Wh and up, ranked by price per watt-hour.",
+      [x for x in pwr if x["watt_hours"] >= 3000], "pwr",
+      "<p>3 kWh and up is where power stations start to run a fridge and a few circuits through a power cut. "
+      "These are the models of 3,000 Wh or more, ranked by cost per watt-hour.</p>")
+
 
 # ---------------------------------------------------------------- page shell
 
@@ -944,6 +1024,45 @@ def build_category(sec):
     path.write_text(text)
 
 
+def faq(g):
+    """A short FAQ built only from the data on the page, shown on the page and marked up as FAQPage."""
+    items, kind, h1 = g["items"], g["kind"], g["h1"]
+    unit = "gram of protein" if kind == "pro" else "watt-hour"
+    sym = UNIT[kind]
+    if kind == "pro":
+        r = sorted([x for x in items if x["per"] is not None], key=lambda x: x["per"])
+    else:
+        r = [x for x in ranked(items) if x.get("availability") == "in"] or ranked(items)
+    if not r:
+        return "", ""
+    lo, hi = r[0], r[-1]
+    qa = []
+    if " vs " in h1:
+        brands = sorted({x["brand"] for x in items})
+        q1 = f'Which is cheaper per {unit}: {", ".join(brands[:-1])} or {brands[-1]}?'
+    else:
+        q1 = f'What is the {h1[0].lower() + h1[1:]}?'
+    extra = f' ({money(lo["price"])} for {cap(lo)})' if kind != "pro" else f', about ${lo["per_25g"]:.2f} per 25 g of protein'
+    stock = " among those in stock" if kind != "pro" else ""
+    qa.append((q1, f'In our {month_of(items)} check, the lowest cost per {unit}{stock} is the {lo["brand"]} {lo["name"]} '
+                   f'at ${lo["per"]:.3f}/{sym}{extra}.'))
+    if len(r) > 1 and hi["per"] > lo["per"]:
+        qa.append((f'How much do prices per {unit} vary here?',
+                   f'From ${lo["per"]:.3f}/{sym} ({lo["brand"]} {lo["name"]}) to ${hi["per"]:.3f}/{sym} ({hi["brand"]} {hi["name"]}). '
+                   f'The most expensive costs {hi["per"] / lo["per"]:.1f} times as much for the same amount.'))
+    method = {"pro": "Price divided by total grams of protein in the tub (protein per serving times servings, from the nutrition label).",
+              "bat": "Price divided by watt-hours, where watt-hours are nominal voltage times amp-hours.",
+              "pwr": "Price divided by the rated battery capacity in watt-hours. Usable energy is lower than the rating."}[kind]
+    qa.append((f'How is cost per {unit} calculated?', method))
+    qa.append(("Where do the prices come from?",
+               f"Each brand's own website, checked {checked_dates(items)}. Amazon and sale prices may differ, so check before you buy."))
+    html = ('<h2>Questions</h2><div class="faq">' +
+            "".join(f'<h3>{e(q)}</h3><p>{e(a)}</p>' for q, a in qa) + "</div>")
+    ld = ld_tag([{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}])
+    return html, ld
+
+
 # ---------------------------------------------------------------- write everything
 
 TOOLS = {"bat": ("/batteries", "battery"), "pwr": ("/power", "power station"), "pro": ("/protein", "protein")}
@@ -952,6 +1071,7 @@ for g in GUIDES:
     items = g["items"]
     tool, tool_name = TOOLS[g["kind"]]
     gpath = f'/guides/{g["slug"]}'
+    faq_html, faq_ld = faq(g)
     if g["kind"] == "pro":
         body = (f'<h1>{e(g["h1"])}</h1>{share_row(gpath, g["title"])}{g["intro"]}{pro_pick(items)}{g["extra"]}'
                 f'<h2>Ranked by cost per gram of protein</h2>{pro_table(items, gpath)}'
@@ -959,7 +1079,7 @@ for g in GUIDES:
                 f'Cost per gram = price ÷ (protein per serving × servings), using the brand\'s nutrition label. '
                 f'<a href="/about">How we calculate</a>.</p>'
                 f'<p><a class="cta" href="{tool}">Open the protein comparison tool</a> to enter your own prices.</p>'
-                f'{related(g)}')
+                f'{faq_html}{related(g)}')
     else:
         method = ("Cost per Wh = price ÷ (nominal voltage × amp-hours)." if g["kind"] == "bat"
                   else "Cost per Wh = price ÷ rated battery capacity. Usable energy is lower than the rating.")
@@ -969,9 +1089,9 @@ for g in GUIDES:
                 f'{method} Specs come from brand spec sheets; anything a brand doesn\'t publish is left out. '
                 f'<a href="/about">How we calculate</a>.</p>'
                 f'<p><a class="cta" href="{tool}">Open the {tool_name} comparison tool</a> to filter by size, features and your own prices.</p>'
-                f'{related(g)}')
+                f'{faq_html}{related(g)}')
     desc = g["desc"] + top_pick_desc(items, g["kind"])
-    ld = ld_json(g["h1"], gpath, [("Guides", "/guides"), (g["h1"], gpath)], items, latest_date(items))
+    ld = ld_json(g["h1"], gpath, [("Guides", "/guides"), (g["h1"], gpath)], items, latest_date(items)) + faq_ld
     write(OUT / f'{g["slug"]}.html', HEAD.format(title=e(g["title"]), desc=e(desc), canon=SITE + gpath, ld=ld) + body + FOOT)
 
 idx = ('<h1>Cost-per-unit guides</h1><p>Ranked comparisons built from the same data as our comparison tools. '
@@ -984,6 +1104,24 @@ idx = ('<h1>Cost-per-unit guides</h1><p>Ranked comparisons built from the same d
        "".join(f'<li><a href="/guides/{g["slug"]}">{e(g["h1"])}</a></li>' for g in GUIDES if g["kind"] == "pwr") + "</ul>")
 write(OUT / "index.html", HEAD.format(title="Cost-per-unit guides", desc="Ranked cost-per-gram and cost-per-watt-hour comparisons of protein powder, LiFePO4 batteries and portable power stations.",
                                       canon=f"{SITE}/guides", ld="") + idx + FOOT)
+
+
+# homepage: link every ranked guide and the brand head-to-heads, so each is one click from the most visited page
+home_kinds = (("bat", "LiFePO4 battery guides"), ("pwr", "Power station guides"), ("pro", "Protein powder guides"))
+home = ['<h2>Popular comparisons</h2><ul class="rel">' + "".join(
+    f'<li><a href="{h}">{e(t)}</a></li>' for h, t in (
+        ("/guides/best-value-12v-100ah-lifepo4-battery", "Best value 12V 100Ah LiFePO4 battery"),
+        ("/guides/cheapest-lifepo4-battery-per-wh", "Cheapest LiFePO4 battery per watt-hour"),
+        ("/guides/ecoflow-vs-bluetti-vs-jackery-vs-anker", "EcoFlow vs Bluetti vs Jackery vs Anker"),
+        ("/guides/cheapest-power-station-per-wh", "Cheapest power station per watt-hour"),
+        ("/guides/cheapest-protein-powder-per-gram", "Cheapest protein powder per gram"),
+        ("/compare/litime-vs-redodo-lifepo4-batteries", "LiTime vs Redodo"))) + "</ul>"]
+for kind, head in home_kinds:
+    home.append(f"<h2>{head}</h2><ul class=\"rel\">" +
+                "".join(f'<li><a href="/guides/{g["slug"]}">{e(g["h1"])}</a></li>' for g in GUIDES if g["kind"] == kind) + "</ul>")
+home.append('<p><a href="/compare">All head-to-head comparisons</a> · <a href="/guides">All guides</a></p>')
+hp = PUB / "index.html"
+hp.write_text(replace_block(hp.read_text(), "home", "".join(home)))
 
 # compare pages: clear old ones first, so a pair that no longer exists doesn't linger
 CMP.mkdir(exist_ok=True)
