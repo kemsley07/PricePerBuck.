@@ -350,8 +350,8 @@ def pick_line(items):
 GUIDES = []
 
 
-def guide(slug_, title, h1, desc, items, kind, intro, extra=""):
-    GUIDES.append(dict(slug=slug_, title=title, h1=h1, desc=desc, items=items, kind=kind, intro=intro, extra=extra))
+def guide(slug_, title, h1, desc, items, kind, intro, extra="", q1=None):
+    GUIDES.append(dict(slug=slug_, title=title, h1=h1, desc=desc, items=items, kind=kind, intro=intro, extra=extra, q1=q1))
 
 
 def brand_summary_pro(items):
@@ -619,6 +619,45 @@ guide("best-value-3000wh-power-station",
       [x for x in pwr if x["watt_hours"] >= 3000], "pwr",
       "<p>3 kWh and up is where power stations start to run a fridge and a few circuits through a power cut. "
       "These are the models of 3,000 Wh or more, ranked by cost per watt-hour.</p>")
+
+
+
+# ---- brand pages: every product of one brand, ranked, and set against the rest of its section ----
+BRAND_SECTION = {"bat": (bat, "LiFePO4 batteries", "battery prices"), "pwr": (pwr, "power stations", "power station prices"),
+                 "pro": (pro, "protein powders", "protein powder prices")}
+
+
+def brand_vs_section(b, xs, allx, kind):
+    unit = UNIT_WORD[kind]
+    sym = UNIT[kind]
+    others = [x["per"] for x in allx if x["brand"] != b and x.get("per")]
+    mine = [x["per"] for x in xs if x.get("per")]
+    if not others or not mine:
+        return ""
+    om, bm = median(others), median(mine)
+    diff = (bm - om) / om * 100
+    word = "less" if diff < 0 else "more"
+    return (f'<h2>How {e(b)} compares</h2><p>The typical {e(b)} product costs <b>${bm:.3f}/{sym}</b>. '
+            f'The typical product from the other brands we track costs <b>${om:.3f}/{sym}</b>, so {e(b)} is about '
+            f'<b>{abs(diff):.0f}% {word}</b> per {unit}.</p>')
+
+
+for kind, (allx, noun, what) in BRAND_SECTION.items():
+    by = {}
+    for x in allx:
+        by.setdefault(x["brand"], []).append(x)
+    for b, xs in sorted(by.items()):
+        if len(xs) < 3:
+            continue
+        guide(f"{slug(b)}-{slug(what)}",
+              f"{b} {what}: every model ranked by cost per {UNIT[kind]}",
+              f"{b} {what} compared",
+              f"Every {b} product we track, ranked by price per {UNIT_WORD[kind]}, and how {b} compares with other brands.",
+              xs, kind,
+              f"<p>These are all {len(xs)} {e(b)} {noun} we track, ranked by what one {UNIT_WORD[kind]} costs, "
+              f"using prices from {e(b)}'s own site.</p>",
+              extra=brand_vs_section(b, xs, allx, kind),
+              q1=f"Which {b} product is the best value per {UNIT_WORD[kind]}?")
 
 
 # ---------------------------------------------------------------- page shell
@@ -1037,7 +1076,9 @@ def faq(g):
         return "", ""
     lo, hi = r[0], r[-1]
     qa = []
-    if " vs " in h1:
+    if g.get("q1"):
+        q1 = g["q1"]
+    elif " vs " in h1:
         brands = sorted({x["brand"] for x in items})
         q1 = f'Which is cheaper per {unit}: {", ".join(brands[:-1])} or {brands[-1]}?'
     else:
