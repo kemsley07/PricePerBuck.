@@ -93,9 +93,10 @@ function render() {
   if (resort) resort.hidden = true;
 }
 
-// Open a shared link: #p-<id> scrolls to a product, #catch-<id> opens its Real Cost Catch.
+// Open a shared link: #p-<id> scrolls to a product, #good-<id> opens its Good Buy, #catch-<id> opens its catch.
+// An older #catch- link to a product that is now a Good Buy (or the other way round) opens whichever it has.
 function openFromHash() {
-  const m = location.hash.match(/^#(p|catch)-([a-z0-9-]+)$/);
+  const m = location.hash.match(/^#(p|catch|good)-([a-z0-9-]+)$/);
   if (!m) return;
   const r = rows.find(r => r.li.dataset.id === m[2]);
   if (!r) return;
@@ -109,9 +110,9 @@ function openFromHash() {
   }
   for (const li of list.querySelectorAll('.hl')) li.classList.remove('hl');
   r.li.classList.add('hl');
-  const d = r.li.querySelector('details.catch');
-  if (m[1] === 'catch' && d) d.open = true;
-  (m[1] === 'catch' && d ? d : r.li).scrollIntoView({ block: 'start' });
+  const d = m[1] !== 'p' && r.li.querySelector('details.deal');
+  if (d) d.open = true;
+  (d || r.li).scrollIntoView({ block: 'start' });
 }
 
 fetch('/' + KIND + '.json').then(r => r.json()).then(data => {

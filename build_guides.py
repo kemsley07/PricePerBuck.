@@ -21,9 +21,11 @@ CMP = PUB / "compare"
 SITE = "https://priceperbuck.com"
 TODAY = datetime.date.today()
 
-# Real Cost Catch: flag a product whose cost per unit is at least this far below the median of comparable products.
-CATCH_BELOW = 0.25
-CATCH_MIN_GROUP = 4      # with fewer comparable products than this, compare with the whole section instead
+# Good Buy: cost per unit at least GOOD_BELOW under the median of comparable products, with no catch in our data.
+# The Catch: cost per unit at least CATCH_BELOW under that median (it looks like a bargain) and our data shows why.
+GOOD_BELOW = 0.25
+CATCH_BELOW = 0.15
+MIN_GROUP = 4            # with fewer comparable products than this, compare with the whole section instead
 STALE_DAYS = 21          # a price older than this is called out
 
 e = html.escape
@@ -109,7 +111,7 @@ def low30(sec, x):
     return min(v for _, v in recent)
 
 
-# ---------------------------------------------------------------- Real Cost Catch
+# ---------------------------------------------------------------- Good Buy and The Catch
 
 def group_of(x):
     k = x["kind"]
@@ -124,89 +126,132 @@ def group_of(x):
     return "large", "power stations of 1,500 Wh and up"
 
 
-def catch_for(x, section_items):
-    """A short, plain note on why a deal that looks too good may not be, using only what the data holds."""
-    if x["per"] is None:
-        return None
-    k = x["kind"]
+def peers(x, section_items):
+    """Comparable priced products: same protein type, battery voltage or power station size band."""
     priced = [y for y in section_items if y["per"] is not None]
     gkey, glabel = group_of(x)
     group = [y for y in priced if group_of(y)[0] == gkey]
-    if len(group) < CATCH_MIN_GROUP:
-        group, glabel = priced, NOUN[k][1]
-    med = median(y["per"] for y in group)
-    if not med or x["per"] > med * (1 - CATCH_BELOW):
-        return None
-    pct = round(100 * (1 - x["per"] / med))
-    u = UNIT[k]
-    lines = [f'${x["per"]:.3f}/{u} is {pct}% below the median of the {glabel} we track (${med:.3f}/{u}).']
-    why = []
-    med_price = median(y["price"] for y in group)
-    if med_price and x["price"] > 1.3 * med_price:
-        size = f'{plain_num(round(x["size_g"] / 453.6, 1))} lb tub' if k == "pro" else f'{x["watt_hours"]:,.0f} Wh unit'
-        why.append(f'Part of the low unit cost comes from size: it is {money(x["price"])} up front for a {size}.')
-    if k == "bat":
-        if not x.get("bms_a"):
-            why.append("The brand doesn't publish a continuous amp (BMS) rating, so you can't check how much load it takes.")
-        if not x.get("heated") and not x.get("low_temp_cutoff"):
-            why.append("No low-temperature charge protection is listed. Charging LiFePO4 below freezing can damage it.")
-        if not x.get("dims_in"):
-            why.append("No dimensions are published, so check it fits before you buy.")
-    if k == "pwr":
-        chem = x.get("chemistry")
-        if not chem:
-            why.append("The spec we read doesn't state the cell chemistry. LiFePO4 usually lasts far more charge cycles than NMC.")
-        elif chem != "LiFePO4":
-            why.append(f"{chem} cells, not LiFePO4. {chem} is usually rated for far fewer charge cycles.")
-        if "+" in x["name"]:
-            why.append("The price is for a bundle (main unit plus extra battery).")
-    if k in ("bat", "pwr"):
-        ws = median(y.get("warranty_years") for y in group)
-        if not x.get("warranty_years"):
-            why.append("No warranty length is published.")
-        elif ws and x["warranty_years"] < ws:
-            why.append(f'{x["warranty_years"]}-year warranty, shorter than the {ws:g} years that is typical here.')
+    if len(group) < MIN_GROUP:
+        group, glabel = priced, NOUN[x["kind"]][1]
+    return group, glabel
+
+
+def catches_of(x, group):
+    """Concrete reasons, from our own data, that a low price is not what it seems. Nothing here is guessed."""
+    k = x["kind"]
+    out = []
     if k == "pro":
         mp = median(y["pct"] for y in group)
         if mp and x["pct"] < mp - 8:
-            why.append(f'Only {x["pct"]:.0f}% protein by weight against a typical {mp:.0f}% here, so more of each scoop is not protein.')
+            out.append(f'Only {x["pct"]:.0f}% protein by weight against a typical {mp:.0f}% here, so more of each scoop is filler.')
+    if k == "bat":
+        if not x.get("bms_a"):
+            out.append("The brand doesn't publish a continuous amp (BMS) rating, so you can't tell how much load it handles.")
+        cold = [y for y in group if y.get("heated") or y.get("low_temp_cutoff")]
+        if not x.get("heated") and not x.get("low_temp_cutoff") and len(cold) > len(group) / 2:
+            out.append(f"No low-temperature charge protection is listed, while {len(cold)} of the {len(group)} similar batteries have it. "
+                       "Charging LiFePO4 below freezing can damage it.")
+    if k == "pwr":
+        chem = x.get("chemistry")
+        if not chem:
+            out.append("The cell chemistry isn't stated. LiFePO4 usually lasts far more charge cycles than NMC, so you may be paying for a shorter life.")
+        elif chem != "LiFePO4":
+            out.append(f"{chem} cells, not LiFePO4. {chem} is usually rated for far fewer charge cycles, so it wears out sooner.")
+        if "+" in x["name"]:
+            out.append("The price is for a bundle (main unit plus extra battery), not the unit on its own.")
+    if k in ("bat", "pwr"):
+        ws = median(y.get("warranty_years") for y in group)
+        if not x.get("warranty_years"):
+            out.append("No warranty length is published.")
+        elif ws and x["warranty_years"] < ws:
+            out.append(f'{x["warranty_years"]}-year warranty, shorter than the {ws:g} years that is typical here.')
     av = x.get("availability")
-    if av == "out":
-        why.append("It was sold out when we checked.")
+    if av == "out" or "out of stock" in (x.get("note") or "").lower():
+        out.append("It was sold out when we checked, so you may not get it at this price.")
     elif av == "preorder":
-        why.append("It was on pre-order when we checked, so you wait for it.")
-    if x.get("note") and x["note"] not in ("Pre-order", "Sold out at check"):
-        why.append(f'From our price check: {x["note"]}.')
+        out.append("It's on pre-order, so you pay now and wait for it.")
     if "amazon." in x.get("url", ""):
-        why.append("This link goes to Amazon, where the seller can be a third party and the price can differ.")
+        out.append("This link goes to Amazon, where the seller can be a third party and the price can change.")
     d = pdate(x.get("price_date"))
     if d and (TODAY - d).days > STALE_DAYS:
-        why.append(f'The price was last checked {x["price_date"]}, so it may have changed.')
-    if k == "pwr":
-        why.append("Cost per Wh uses rated capacity. Usable AC energy is lower after inverter losses, so the real cost per usable Wh is higher.")
-    if not why:
-        why.append("Nothing in our data explains the gap. It may be a sale, so check the price on the brand's site before you buy.")
-    return {"id": x["id"], "pct": pct, "lines": lines + why}
+        out.append(f'The price was last checked {x["price_date"]}, so it may have gone up since.')
+    return out
 
 
-CATCH = {}
+def deal_for(x, section_items):
+    """Good Buy: well below similar products and nothing in our data takes away from it.
+    The Catch: priced like a bargain, but our data shows why it's cheaper."""
+    if x["per"] is None:
+        return None
+    group, glabel = peers(x, section_items)
+    med = median(y["per"] for y in group)
+    if not med:
+        return None
+    below = 1 - x["per"] / med
+    if below < CATCH_BELOW:
+        return None
+    pct = round(100 * below)
+    u = UNIT[x["kind"]]
+    fact = f'${x["per"]:.3f}/{u} is {pct}% below the median of the {glabel} we track (${med:.3f}/{u}).'
+    reasons = catches_of(x, group)
+    if reasons:
+        return {"type": "catch", "id": x["id"], "pct": pct, "anchor": f'catch-{x["id"]}', "label": "The Catch",
+                "summary": f"The Catch: {pct}% cheaper than similar, and here's why",
+                "lines": [fact], "reasons": reasons,
+                "share_text": f"Looks {pct}% cheaper than similar products, but here's the catch: {reasons[0]}"}
+    if below < GOOD_BELOW:
+        return None
+    lines = [fact, "Nothing in our data takes away from it, so this is real value against similar products."]
+    if x["kind"] == "pro":
+        med_price = median(y["price"] for y in group)
+        if med_price and x["price"] > 1.3 * med_price:
+            lines.append(f'Part of the saving comes from buying big: it is {money(x["price"])} up front for a '
+                         f'{plain_num(round(x["size_g"] / 453.6, 1))} lb tub.')
+    return {"type": "good", "id": x["id"], "pct": pct, "anchor": f'good-{x["id"]}', "label": "Good Buy",
+            "summary": f"Good Buy: {pct}% below similar products", "lines": lines,
+            "share_text": f"Good Buy: {fact}"}
+
+
+DEAL = {}
 for sec, items in DATA.items():
     for x in items:
-        c = catch_for(x, items)
-        if c:
-            x["catch"] = c
-            CATCH.setdefault(sec, {})[x["id"]] = c
+        d = deal_for(x, items)
+        if d:
+            x["deal"] = d
+            DEAL.setdefault(sec, {})[x["id"]] = d
 
 
-def catch_link(x):
-    if not x.get("catch"):
+def deal_link(x):
+    d = x.get("deal")
+    if not d:
         return ""
-    return f'<a class="rcc" href="/{SECTION[x["kind"]]}#catch-{x["id"]}">Real Cost Catch</a>'
+    return f'<a class="badge {d["type"]}" href="/{SECTION[x["kind"]]}#{d["anchor"]}">{d["label"]}</a>'
+
+
+def deal_body(d):
+    out = "".join(f"<p>{e(l)}</p>" for l in d["lines"])
+    if d["type"] == "catch":
+        out += "<p><b>This price looks too good. Here's the catch:</b></p><ul>" + "".join(f"<li>{e(r)}</li>" for r in d["reasons"]) + "</ul>"
+    return out
+
+
+def deal_share(sec, x, d):
+    name = f'{x["brand"]} {x["name"]}'
+    label = "Share this Good Buy" if d["type"] == "good" else "Share the catch"
+    return share_btn(f'/{sec}#{d["anchor"]}', f'{d["label"]}: {name}', d["share_text"], label)
 
 
 def share_btn(path, title, text="", label="Share", cls="share"):
     t = f' data-text="{e(text)}"' if text else ""
-    return f'<button type="button" class="{cls}" data-share="{e(path)}" data-title="{e(title)}"{t}>{e(label)}</button>'
+    return (f'<button type="button" class="{cls}" data-share="{e(path)}" data-title="{e(title)}"{t} aria-haspopup="menu">'
+            f'<span class="lbl">{e(label)}</span></button>')
+
+
+def row_share(path, x):
+    """Share button for one product row on a guide or compare page, linking straight to that row."""
+    if not path:
+        return ""
+    return share_btn(f'{path}#p-{x["id"]}', f'{x["brand"]} {x["name"]}', label="Share", cls="share sm")
 
 
 def share_row(path, title):
@@ -268,14 +313,14 @@ def pwr_spec(x):
     return ", ".join(bits)
 
 
-def table(items, spec):
+def table(items, spec, path=None):
     rows = []
     for i, x in enumerate(ranked(items), 1):
         av = AVAIL.get(x.get("availability"), "")
         note = f' ({e(x["note"])})' if x.get("note") and x["note"] not in ("Pre-order", "Sold out at check") else ""
         rows.append(
-            f'<tr><td>{i}</td><td><a href="{e(x["url"])}" rel="nofollow sponsored">{e(x["brand"])} {e(x["name"])}</a>'
-            f'<small>{e(spec(x))}</small>{catch_link(x)}</td><td>{x["watt_hours"]:,.0f}</td><td>{money(x["price"])}{note}</td>'
+            f'<tr id="p-{x["id"]}"><td>{i}</td><td><a href="{e(x["url"])}" rel="nofollow sponsored">{e(x["brand"])} {e(x["name"])}</a>'
+            f'<small>{e(spec(x))}</small>{deal_link(x)}{row_share(path, x)}</td><td>{x["watt_hours"]:,.0f}</td><td>{money(x["price"])}{note}</td>'
             f'<td><b>${x["per_wh"]:.3f}</b></td><td>{av}</td></tr>'
         )
     return (
@@ -323,13 +368,13 @@ def brand_summary_pro(items):
             '<th>Average $/g</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table></div>")
 
 
-def pro_table(items):
+def pro_table(items, path=None):
     rows = []
     for i, x in enumerate(sorted(items, key=lambda x: x["per_g"]), 1):
         spec = f'{x["type"]}, {x["protein_per_serving_g"]} g protein per {x["serving_g"]} g scoop ({x["pct"]:.0f}%), {x["servings"]} servings'
         rows.append(
-            f'<tr><td>{i}</td><td><a href="{e(x["url"])}" rel="nofollow sponsored">{e(x["brand"])} {e(x["name"])}</a>'
-            f'<small>{e(spec)}</small>{catch_link(x)}</td><td>{x["grams"]:,}</td><td>{money(x["price"])}</td>'
+            f'<tr id="p-{x["id"]}"><td>{i}</td><td><a href="{e(x["url"])}" rel="nofollow sponsored">{e(x["brand"])} {e(x["name"])}</a>'
+            f'<small>{e(spec)}</small>{deal_link(x)}{row_share(path, x)}</td><td>{x["grams"]:,}</td><td>{money(x["price"])}</td>'
             f'<td><b>${x["per_g"]:.3f}</b></td><td>${x["per_25g"]:.2f}</td></tr>')
     return ('<div class="tbl"><table><thead><tr><th>#</th><th>Product</th><th>Protein (g)</th><th>Price</th>'
             '<th>$/g</th><th>Per 25 g</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table></div>")
@@ -610,10 +655,10 @@ def cap(x):
     return f'{x["watt_hours"]:,.0f} Wh'
 
 
-def full_table(items, kind):
+def full_table(items, kind, path=None):
     if kind == "pro":
-        return pro_table(items)
-    return table(items, bat_spec if kind == "bat" else pwr_spec)
+        return pro_table(items, path)
+    return table(items, bat_spec if kind == "bat" else pwr_spec, path)
 
 
 def pct_cheaper(lo, hi):
@@ -673,7 +718,7 @@ def brand_page(c):
 
     def cell(x):
         return (f'<a href="{e(x["url"])}" rel="nofollow sponsored">{e(x["name"])}</a>'
-                f'<small>{money(x["price"])}, {unit_cost(x)}</small>{catch_link(x)}')
+                f'<small>{money(x["price"])}, {unit_cost(x)}</small>{deal_link(x)}')
     for label, xa, xb in c["shared"]:
         w, l = (xa, xb) if xa["per"] <= xb["per"] else (xb, xa)
         wins[w["brand"]] += 1
@@ -697,7 +742,7 @@ def brand_page(c):
     body = (f'<h1>{e(c["h1"])}</h1>{share_row(path, title)}'
             f'<p>Every {e(a)} and {e(b)} {e(one)} we track, compared on price per {uw}. '
             f'Prices checked {e(checked_dates(items))} on each brand\'s own site.</p>{pick}{matched}{extra}'
-            f'<h2>All {e(a)} and {e(b)} {e(many)}, ranked</h2>{full_table(items, kind)}'
+            f'<h2>All {e(a)} and {e(b)} {e(many)}, ranked</h2>{full_table(items, kind, path)}'
             f'{method_note(kind)}'
             f'<p><a class="cta" href="/{SECTION[kind]}">Open the full {e(one)} comparison</a></p>'
             + rel_list("More head-to-heads", others))
@@ -736,12 +781,11 @@ def spec_rows(x, y):
     return "".join(out)
 
 
-def catch_box(p):
-    c = p["catch"]
+def deal_box(p):
+    d = p["deal"]
     name = f'{p["brand"]} {p["name"]}'
-    return (f'<div class="catch-box"><b>Real Cost Catch: {e(name)}</b>' + "".join(f"<p>{e(l)}</p>" for l in c["lines"])
-            + share_btn(f'/{SECTION[p["kind"]]}#catch-{p["id"]}', f"Real Cost Catch: {name}", c["lines"][0], "Share this catch")
-            + "</div>")
+    return (f'<div class="deal-box {d["type"]}"><b>{d["label"]}: {e(name)}</b>' + deal_body(d)
+            + deal_share(SECTION[p["kind"]], p, d) + "</div>")
 
 
 def model_page(c):
@@ -762,12 +806,15 @@ def model_page(c):
     buys = '<p class="buy">' + " ".join(
         f'<a class="cta" href="{e(p["url"])}" rel="nofollow sponsored noopener" target="_blank">Check {e(p["brand"])} price</a>'
         for p in (x, y)) + "</p>"
-    catches = "".join(catch_box(p) for p in (x, y) if p.get("catch"))
+    shares = '<p class="buy">' + " ".join(
+        share_btn(f'/{SECTION[kind]}#p-{p["id"]}', f'{p["brand"]} {p["name"]}', label=f'Share the {p["brand"]}')
+        for p in (x, y)) + "</p>"
+    catches = "".join(deal_box(p) for p in (x, y) if p.get("deal"))
     brand_pg = [o for o in COMPARE if o["type"] == "brand" and o["kind"] == kind and {o["a"], o["b"]} == {x["brand"], y["brand"]}]
     same_class = [o for o in COMPARE if o is not c and o["type"] == "model" and o["kind"] == kind and o["label"] == c["label"]]
     body = (f'<h1>{e(c["h1"])}</h1>{share_row(path, title)}'
             f'<p>Both are {e(c["label"])} {e(many)}. Here is what each costs per watt-hour and what each brand publishes about it. '
-            f'Fields a brand doesn\'t publish are marked, not guessed.</p>{verdict}{tbl}{catches}{buys}'
+            f'Fields a brand doesn\'t publish are marked, not guessed.</p>{verdict}{tbl}{catches}{buys}{shares}'
             f'{method_note(kind)}'
             + rel_list("More comparisons", brand_pg + same_class)
             + f'<p><a href="/{SECTION[kind]}">See every {e(one)} ranked</a></p>')
@@ -843,13 +890,11 @@ def product_li(sec, p):
     if p.get("also"):
         info.append('<small class="checked also">Also at: ' + ", ".join(
             f'<a href="{e(o["url"])}" rel="sponsored nofollow noopener" target="_blank">{e(o["store"])}</a>' for o in p["also"]) + "</small>")
-    c = p.get("catch")
-    if c:
+    d = p.get("deal")
+    if d:
         info.append(
-            f'<details class="catch" id="catch-{pid_}"><summary>Real Cost Catch: {c["pct"]}% below similar products</summary>'
-            + "".join(f"<p>{e(l)}</p>" for l in c["lines"])
-            + share_btn(f"/{sec}#catch-{pid_}", f"Real Cost Catch: {name}", c["lines"][0], "Share this catch")
-            + "</details>")
+            f'<details class="deal {d["type"]}" id="{d["anchor"]}"><summary>{e(d["summary"])}</summary>'
+            + deal_body(d) + deal_share(sec, p, d) + "</details>")
     unit = "per gram" if kind == "pro" else "per Wh"
     val = f'${p["per"]:.3f}' if p["per"] is not None else "–"
     value = f' value="{plain_num(p["price"])}"' if p.get("price") else ""
@@ -878,9 +923,13 @@ def build_category(sec):
     order = sorted(items, key=lambda x: (x["per"] is None, x.get("availability", "in") != "in", x["per"] or 0))
     text = replace_block(text, "list", "".join(product_li(sec, p) for p in order))
     priced = [x for x in items if x.get("price")]
-    n_catch = len(CATCH.get(sec, {}))
+    deals = list(DEAL.get(sec, {}).values())
+    n_good = sum(d["type"] == "good" for d in deals)
+    n_catch = len(deals) - n_good
+    tally = "".join(f", {n} {w}" for n, w in ((n_good, "Good Buy" if n_good == 1 else "Good Buys"),
+                                              (n_catch, "with a catch")) if n)
     meta = (f'<p class="meta">Prices checked {e(checked_dates(priced))} on each brand\'s own site. '
-            f'{len(items)} products{f", {n_catch} with a Real Cost Catch" if n_catch else ""}. '
+            f'{len(items)} products{tally}. '
             + share_btn(f"/{sec}", f"{CAT_NAME[sec]} | PricePerBuck", label="Share this list") + "</p>")
     text = replace_block(text, "meta", meta)
     text = replace_block(text, "ld", ld_json(CAT_NAME[sec], f"/{sec}", [("Home", "/"), (CAT_NAME[sec], f"/{sec}")],
@@ -905,7 +954,7 @@ for g in GUIDES:
     gpath = f'/guides/{g["slug"]}'
     if g["kind"] == "pro":
         body = (f'<h1>{e(g["h1"])}</h1>{share_row(gpath, g["title"])}{g["intro"]}{pro_pick(items)}{g["extra"]}'
-                f'<h2>Ranked by cost per gram of protein</h2>{pro_table(items)}'
+                f'<h2>Ranked by cost per gram of protein</h2>{pro_table(items, gpath)}'
                 f'<p class="src">Prices checked {e(checked_dates(items))} on each brand\'s own site; Amazon and sale prices may differ, so check before you buy. '
                 f'Cost per gram = price ÷ (protein per serving × servings), using the brand\'s nutrition label. '
                 f'<a href="/about">How we calculate</a>.</p>'
@@ -915,7 +964,7 @@ for g in GUIDES:
         method = ("Cost per Wh = price ÷ (nominal voltage × amp-hours)." if g["kind"] == "bat"
                   else "Cost per Wh = price ÷ rated battery capacity. Usable energy is lower than the rating.")
         body = (f'<h1>{e(g["h1"])}</h1>{share_row(gpath, g["title"])}{g["intro"]}{pick_line(items)}{spread(items)}{g["extra"]}'
-                f'<h2>Ranked by cost per watt-hour</h2>{table(items, bat_spec if g["kind"] == "bat" else pwr_spec)}'
+                f'<h2>Ranked by cost per watt-hour</h2>{table(items, bat_spec if g["kind"] == "bat" else pwr_spec, gpath)}'
                 f'<p class="src">Prices checked {e(checked_dates(items))} on each brand\'s own site; Amazon and sale prices may differ, so check before you buy. '
                 f'{method} Specs come from brand spec sheets; anything a brand doesn\'t publish is left out. '
                 f'<a href="/about">How we calculate</a>.</p>'
@@ -962,6 +1011,74 @@ write(CMP / "index.html", HEAD.format(title="Head-to-head comparisons: brand vs 
 for sec in DATA:
     build_category(sec)
 
+# ---------------------------------------------------------------- header and dropdown menu, on every page
+
+NAV_START = [("/protein", "Protein"), ("/batteries", "Batteries"), ("/power", "Power stations")]
+NAV_END = [("/about", "About")]
+
+
+def dropdowns():
+    """The dropdown menus in the header, in order.
+    Each is (label, paths it covers, sections); each section is (title, groups) and each group is
+    (heading or None, [(href, link text), ...]).
+    To add a section or a menu, add it here and re-run this script: every page gets it."""
+    kinds = (("bat", "LiFePO4 batteries"), ("pwr", "Power stations"), ("pro", "Protein powder"))
+    h2h = []
+    for kind, head in kinds:
+        links = [(f'/compare/{c["slug"]}', f'{c["a"]} vs {c["b"]}') for c in COMPARE if c["kind"] == kind and c["type"] == "brand"]
+        if links:
+            h2h.append((head, links))
+    h2h.append((None, [("/compare", f"All {len(COMPARE)} head-to-heads, including model vs model")]))
+    ranked_guides = []
+    for kind, head in kinds:
+        links = [(f'/guides/{g["slug"]}', g["h1"]) for g in GUIDES if g["kind"] == kind]
+        if links:
+            ranked_guides.append((head, links))
+    ranked_guides.append((None, [("/guides", "All ranked guides")]))
+    return [("Head to Head & Guides", ("/compare", "/guides"),
+             [("Head to Head", h2h), ("Ranked Guides", ranked_guides)])]
+
+
+def header_html(current):
+    def link(href, text):
+        cur = " aria-current=page" if href == current else ""
+        return f'<a href="{href}"{cur}>{e(text)}</a>'
+    menus = []
+    for label, covers, sections in dropdowns():
+        cur = " current" if current in covers else ""
+        body = ""
+        for title, groups in sections:
+            body += f'<p class="dd-t">{e(title)}</p>'
+            for head, links in groups:
+                if head:
+                    body += f'<p class="dd-h">{e(head)}</p>'
+                body += "".join(link(h, t) for h, t in links)
+        menus.append(f'<details class="dd{cur}"><summary>{e(label)}</summary><div class="dd-menu">{body}</div></details>')
+    return ('<header><a class="logo" href="/"><img src="/logo.svg" width="28" height="28" alt="">PricePerBuck</a><nav>'
+            + "".join(link(h, t) for h, t in NAV_START) + "".join(menus) + "".join(link(h, t) for h, t in NAV_END)
+            + "</nav></header>")
+
+
+HEADER_RE = re.compile(r"<header>.*?</header>", re.S)
+SHARE_JS = '<script src="/share.js" defer></script>'
+for f in sorted([*PUB.glob("*.html"), *OUT.glob("*.html"), *CMP.glob("*.html")]):
+    rel = f.relative_to(PUB).with_suffix("").as_posix()
+    if rel == "index":
+        current = "/"
+    elif rel.startswith("guides/"):
+        current = "/guides"
+    elif rel.startswith("compare/"):
+        current = "/compare"
+    else:
+        current = "/" + rel
+    t = f.read_text()
+    if not HEADER_RE.search(t):
+        continue
+    t = HEADER_RE.sub(lambda m: header_html(current), t, count=1)
+    if SHARE_JS not in t:   # share.js also opens and closes the dropdown
+        t = t.replace("</footer>", "</footer>\n" + SHARE_JS, 1)
+    f.write_text(t)
+
 # ---------------------------------------------------------------- sitemap with real change dates
 
 paths = (["", "protein", "batteries", "power", "guides", "compare"] + [f'guides/{g["slug"]}' for g in GUIDES]
@@ -989,11 +1106,11 @@ sm += "".join(f"  <url><loc>{SITE}/{p}</loc><lastmod>{new[p][1]}</lastmod></url>
 sm += "</urlset>\n"
 (PUB / "sitemap.xml").write_text(sm)
 print(f"{len(GUIDES)} guides, {len(COMPARE)} comparisons, "
-      f"{sum(len(v) for v in CATCH.values())} Real Cost Catches; sitemap has {len(paths)} URLs")
+      f"{sum(len(v) for v in DEAL.values())} Good Buys and Catches; sitemap has {len(paths)} URLs")
 for g in GUIDES:
     print(f'  {len(g["items"]):2d} items  /guides/{g["slug"]}')
 for c in COMPARE:
     print(f'  /compare/{c["slug"]}')
-for sec, cs in CATCH.items():
+for sec, cs in DEAL.items():
     for i, c in cs.items():
-        print(f"  catch {sec}: {i} ({c['pct']}% below)")
+        print(f"  {c['type']:5} {sec}: {i} ({c['pct']}% below)")
