@@ -90,3 +90,4 @@ details.good summary{color:#167a42}details.catch summary{color:#b83232}
 .tbl table.vs th[scope=row]{background:var(--card);color:var(--ink);white-space:normal}
 .buy{display:flex;flex-wrap:wrap;gap:.6rem}
 @media(max-width:600px){header{position:relative}.dd{position:static}.dd-menu{top:100%;left:1rem;right:1rem;width:auto}}
+.btn{display:inline-block;background:var(--tag);color:#14213d;font-weight:700;text-decoration:none;padding:.6rem 1rem;border-radius:.5rem}
