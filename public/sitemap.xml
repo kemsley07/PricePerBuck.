@@ -44,6 +44,7 @@
   <url><loc>https://priceperbuck.com/guides/epoch-battery-prices</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/guides/litime-battery-prices</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/guides/redodo-battery-prices</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://priceperbuck.com/guides/anker-power-station-prices</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/guides/bluetti-power-station-prices</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/guides/ecoflow-power-station-prices</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/guides/jackery-power-station-prices</loc><lastmod>2026-12-19</lastmod></url>
@@ -71,6 +72,7 @@
   <url><loc>https://priceperbuck.com/compare/epoch-12v-100ah-eco-series-vs-litime-12v-100ah-group24</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/compare/epoch-12v-100ah-eco-series-vs-redodo-12v-100ah-group-24-bluetooth</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/compare/litime-12v-100ah-group24-vs-redodo-12v-100ah-group-24-bluetooth</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://priceperbuck.com/compare/litime-12v-165ah-smart-vs-redodo-12v-165ah-group-31-bluetooth</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/compare/litime-24v-100ah-vs-redodo-24v-100ah</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/compare/anker-vs-bluetti-power-stations</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/compare/anker-vs-ecoflow-power-stations</loc><lastmod>2026-12-19</lastmod></url>
@@ -78,6 +80,8 @@
   <url><loc>https://priceperbuck.com/compare/bluetti-vs-ecoflow-power-stations</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/compare/bluetti-vs-jackery-power-stations</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/compare/ecoflow-vs-jackery-power-stations</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://priceperbuck.com/compare/bluetti-elite-30-mini-vs-ecoflow-river-260-gen4</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://priceperbuck.com/compare/bluetti-elite-30-mini-vs-jackery-explorer-300d</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/compare/ecoflow-river-260-gen4-vs-jackery-explorer-300d</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/compare/anker-solix-c1000-gen-2-vs-bluetti-elite-100-mini</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/compare/anker-solix-c1000-gen-2-vs-ecoflow-delta-3-classic</loc><lastmod>2026-12-19</lastmod></url>
@@ -85,13 +89,15 @@
   <url><loc>https://priceperbuck.com/compare/bluetti-elite-100-mini-vs-ecoflow-delta-3-classic</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/compare/bluetti-elite-100-mini-vs-jackery-explorer-1000-v2</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/compare/ecoflow-delta-3-classic-vs-jackery-explorer-1000-v2</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://priceperbuck.com/compare/anker-solix-c2000-gen-2-vs-bluetti-elite-200-v2</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://priceperbuck.com/compare/anker-solix-c2000-gen-2-vs-ecoflow-delta-3-max</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://priceperbuck.com/compare/anker-solix-c2000-gen-2-vs-jackery-explorer-2000-v2</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://priceperbuck.com/compare/bluetti-elite-200-v2-vs-ecoflow-delta-3-max</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://priceperbuck.com/compare/bluetti-elite-200-v2-vs-jackery-explorer-2000-v2</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://priceperbuck.com/compare/anker-solix-s2000-vs-bluetti-elite-200-mini</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://priceperbuck.com/compare/anker-solix-s2000-vs-ecoflow-delta-3-max</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://priceperbuck.com/compare/anker-solix-s2000-vs-jackery-explorer-2000-v2</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://priceperbuck.com/compare/bluetti-elite-200-mini-vs-ecoflow-delta-3-max</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://priceperbuck.com/compare/bluetti-elite-200-mini-vs-jackery-explorer-2000-v2</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/compare/ecoflow-delta-3-max-vs-jackery-explorer-2000-v2</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/compare/bluetti-elite-300-vs-ecoflow-delta-3000-gen4</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://priceperbuck.com/compare/anker-solix-f3800-plus-vs-bluetti-elite-400</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://priceperbuck.com/compare/anker-solix-f3800-plus-vs-jackery-homepower-3600-plus</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/compare/bluetti-elite-400-vs-jackery-homepower-3600-plus</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/compare/bluetti-apex-300-b300k-vs-jackery-explorer-5000-plus</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/products/naked-nutrition-naked-pea-5-lb-unflavored</loc><lastmod>2026-12-19</lastmod></url>
@@ -125,8 +131,10 @@
   <url><loc>https://priceperbuck.com/products/redodo-24v-100ah</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/products/redodo-24v-200ah</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/products/redodo-12v-165ah-group-31-bluetooth</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://priceperbuck.com/products/litime-24v-230ah-group-8d</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/products/litime-48v-100ah-gc-smart</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/products/litime-12v-230ah-smart</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://priceperbuck.com/products/litime-12v-320ah-mini-smart</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/products/redodo-12v-100ah-group-24-bluetooth</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/products/litime-12v-200ah-smart</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/products/litime-24v-100ah</loc><lastmod>2026-12-19</lastmod></url>
@@ -135,23 +143,34 @@
   <url><loc>https://priceperbuck.com/products/epoch-12v-314ah-eco-series</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/products/litime-48v-100ah-comflex-smart-200a</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/products/litime-24v-100ah-smart-comflex</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://priceperbuck.com/products/litime-36v-100ah-smart-marine</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://priceperbuck.com/products/litime-12v-165ah-smart</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/products/litime-12v-100ah-group24</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://priceperbuck.com/products/litime-24v-60ah-group-24-smart-trolling</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/products/epoch-12v-100ah-eco-series</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://priceperbuck.com/products/litime-36v-50ah-smart-trolling</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://priceperbuck.com/products/litime-12v-200ah-xtra-mini-group-31-smart</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://priceperbuck.com/products/litime-24v-100ah-group-31-smart-trolling</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/products/litime-12v-100ah-group24-smart</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/products/litime-12v-100ah-comflex-smart</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://priceperbuck.com/products/litime-12v-100ah-xtra-mini-smart</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://priceperbuck.com/products/litime-12v-100ah-obm-smart-outboard</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/products/litime-12v-50ah</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/products/epoch-48v-125ah-essential-series</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/products/battle-born-12v-100ah</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/products/battle-born-24v-50ah</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/products/battle-born-12v-75ah-group-24</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/products/battle-born-12v-100ah-smart</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://priceperbuck.com/products/anker-solix-s2000</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/products/bluetti-elite-400</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/products/bluetti-elite-100-mini</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/products/bluetti-elite-300</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/products/bluetti-ac180</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/products/ecoflow-delta-3-max</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://priceperbuck.com/products/bluetti-elite-200-mini</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/products/bluetti-elite-200-v2</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/products/bluetti-fridgepower</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://priceperbuck.com/products/ecoflow-river-2-pro</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/products/ecoflow-delta-3000-gen4</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/products/ecoflow-delta-3-ultra</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/products/jackery-explorer-2000-v2</loc><lastmod>2026-12-19</lastmod></url>
@@ -165,15 +184,22 @@
   <url><loc>https://priceperbuck.com/products/ecoflow-delta-3-max-plus</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/products/anker-solix-c2000-gen-2</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/products/ecoflow-river-520-gen4</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://priceperbuck.com/products/ecoflow-delta-3</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/products/jackery-explorer-1500-v2</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/products/anker-solix-c1000-gen-2</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/products/jackery-explorer-5000-plus</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/products/ecoflow-delta-3-plus</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://priceperbuck.com/products/ecoflow-delta-pro-ultra</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/products/jackery-homepower-1000-plus-v2</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/products/jackery-explorer-1500-ultra</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://priceperbuck.com/products/anker-solix-f3800-plus</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://priceperbuck.com/products/bluetti-premium-100-v2</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/products/jackery-explorer-300d</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://priceperbuck.com/products/bluetti-elite-30-mini</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/products/ecoflow-river-260-gen4</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://priceperbuck.com/products/ecoflow-river-2-max-500</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/products/jackery-explorer-300</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://priceperbuck.com/products/bluetti-elite-30-v2</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/products/jackery-explorer-300-v2</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/about</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://priceperbuck.com/privacy</loc><lastmod>2026-12-19</lastmod></url>
