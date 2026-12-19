@@ -1,354 +1,378 @@
 {
  "": [
-  "de681c258f9f9b6f",
-  "2026-12-18"
+  "965c11d41116255b",
+  "2026-12-19"
  ],
  "about": [
-  "b7cccdf2bfea0b5e",
-  "2026-12-18"
+  "4b743296f4ecf5da",
+  "2026-12-19"
  ],
  "batteries": [
-  "1006a65fedb672be",
-  "2026-12-18"
+  "9e8c67a62b8cf9fb",
+  "2026-12-19"
  ],
  "compare": [
-  "2708c8905e352b22",
-  "2026-12-18"
+  "07b7a93edf3944d7",
+  "2026-12-19"
  ],
  "compare/anker-solix-c1000-gen-2-vs-bluetti-elite-100-mini": [
-  "d7597bacc2f2404e",
-  "2026-12-18"
+  "9cd42cd26216402d",
+  "2026-12-19"
  ],
  "compare/anker-solix-c1000-gen-2-vs-ecoflow-delta-3-classic": [
-  "dfd8fa63336e9a55",
-  "2026-12-18"
+  "0838251839bf77a0",
+  "2026-12-19"
  ],
  "compare/anker-solix-c1000-gen-2-vs-jackery-explorer-1000-v2": [
-  "d37a603d9b877532",
-  "2026-12-18"
+  "be56d88848ad0773",
+  "2026-12-19"
  ],
- "compare/anker-solix-c2000-gen-2-vs-bluetti-elite-200-v2": [
-  "fff066f112f5ab75",
-  "2026-12-18"
+ "compare/anker-solix-f3800-plus-vs-bluetti-elite-400": [
+  "13121cb8562eb19d",
+  "2026-12-19"
  ],
- "compare/anker-solix-c2000-gen-2-vs-ecoflow-delta-3-max": [
-  "803003ffb690d63e",
-  "2026-12-18"
+ "compare/anker-solix-f3800-plus-vs-jackery-homepower-3600-plus": [
+  "6b2815f03f32d1f8",
+  "2026-12-19"
  ],
- "compare/anker-solix-c2000-gen-2-vs-jackery-explorer-2000-v2": [
-  "2cc8aba5cee09210",
-  "2026-12-18"
+ "compare/anker-solix-s2000-vs-bluetti-elite-200-mini": [
+  "7eb3a852c18d6db7",
+  "2026-12-19"
+ ],
+ "compare/anker-solix-s2000-vs-ecoflow-delta-3-max": [
+  "4a434a708cb41604",
+  "2026-12-19"
+ ],
+ "compare/anker-solix-s2000-vs-jackery-explorer-2000-v2": [
+  "c3157f26c5cc567a",
+  "2026-12-19"
  ],
  "compare/anker-vs-bluetti-power-stations": [
-  "4372437d404d80a0",
-  "2026-12-18"
+  "e1bab04ba59d55b2",
+  "2026-12-19"
  ],
  "compare/anker-vs-ecoflow-power-stations": [
-  "7b96248c83c4eb63",
-  "2026-12-18"
+  "14331e39371eb42b",
+  "2026-12-19"
  ],
  "compare/anker-vs-jackery-power-stations": [
-  "d4c6673e47e2183c",
-  "2026-12-18"
+  "843f416caa24782e",
+  "2026-12-19"
  ],
  "compare/battle-born-12v-100ah-vs-epoch-12v-100ah-eco-series": [
-  "44961550a8d3c318",
-  "2026-12-18"
+  "719353c968fa6cbe",
+  "2026-12-19"
  ],
  "compare/battle-born-12v-100ah-vs-litime-12v-100ah-group24": [
-  "b4aecfe4b396404a",
-  "2026-12-18"
+  "ac8a76ed0475f89c",
+  "2026-12-19"
  ],
  "compare/battle-born-12v-100ah-vs-redodo-12v-100ah-group-24-bluetooth": [
-  "9ab9e4262761f351",
-  "2026-12-18"
+  "cb8537a28f4b7436",
+  "2026-12-19"
  ],
  "compare/battle-born-vs-epoch-lifepo4-batteries": [
-  "240c044a352afb98",
-  "2026-12-18"
+  "375741b26e8b63a9",
+  "2026-12-19"
  ],
  "compare/battle-born-vs-litime-lifepo4-batteries": [
-  "98a2e8e93b50d18a",
-  "2026-12-18"
+  "f27537ab01a7ca7a",
+  "2026-12-19"
  ],
  "compare/battle-born-vs-redodo-lifepo4-batteries": [
-  "2b81d6cecf944c6b",
-  "2026-12-18"
+  "f37dff1004a2d555",
+  "2026-12-19"
  ],
  "compare/bluetti-apex-300-b300k-vs-jackery-explorer-5000-plus": [
-  "85e9452de806e5bd",
-  "2026-12-18"
+  "adea39169fddc625",
+  "2026-12-19"
  ],
  "compare/bluetti-elite-100-mini-vs-ecoflow-delta-3-classic": [
-  "0f0673b56818c1d1",
-  "2026-12-18"
+  "42bb41d72de9948d",
+  "2026-12-19"
  ],
  "compare/bluetti-elite-100-mini-vs-jackery-explorer-1000-v2": [
-  "31d9fda65039bd97",
-  "2026-12-18"
+  "01a2c52e7e8de332",
+  "2026-12-19"
  ],
- "compare/bluetti-elite-200-v2-vs-ecoflow-delta-3-max": [
-  "1fe58c5d28cb2cdc",
-  "2026-12-18"
+ "compare/bluetti-elite-200-mini-vs-ecoflow-delta-3-max": [
+  "982b0c26910e1c27",
+  "2026-12-19"
  ],
- "compare/bluetti-elite-200-v2-vs-jackery-explorer-2000-v2": [
-  "db11fb2da3daa478",
-  "2026-12-18"
+ "compare/bluetti-elite-200-mini-vs-jackery-explorer-2000-v2": [
+  "3dabab1654a48eb4",
+  "2026-12-19"
+ ],
+ "compare/bluetti-elite-30-mini-vs-ecoflow-river-260-gen4": [
+  "57acd10bc2020a53",
+  "2026-12-19"
+ ],
+ "compare/bluetti-elite-30-mini-vs-jackery-explorer-300d": [
+  "b546898edff8b757",
+  "2026-12-19"
  ],
  "compare/bluetti-elite-300-vs-ecoflow-delta-3000-gen4": [
-  "8c081f1fdb109f19",
-  "2026-12-18"
+  "c2f55fdb29dc83c9",
+  "2026-12-19"
  ],
  "compare/bluetti-elite-400-vs-jackery-homepower-3600-plus": [
-  "bf385be34c1ca451",
-  "2026-12-18"
+  "42d735538032b50e",
+  "2026-12-19"
  ],
  "compare/bluetti-vs-ecoflow-power-stations": [
-  "e7831bedcbd50649",
-  "2026-12-18"
+  "6e233b2dd4443397",
+  "2026-12-19"
  ],
  "compare/bluetti-vs-jackery-power-stations": [
-  "00e4eeec8ff96033",
-  "2026-12-18"
+  "661cddec32993e08",
+  "2026-12-19"
  ],
  "compare/ecoflow-delta-3-classic-vs-jackery-explorer-1000-v2": [
-  "dbd7d9672d5bcb61",
-  "2026-12-18"
+  "23d2229d8ad620a5",
+  "2026-12-19"
  ],
  "compare/ecoflow-delta-3-max-vs-jackery-explorer-2000-v2": [
-  "d0048adf0c3fbcc5",
-  "2026-12-18"
+  "f158b2ee3d187c65",
+  "2026-12-19"
  ],
  "compare/ecoflow-river-260-gen4-vs-jackery-explorer-300d": [
-  "083c4c1ceabc9bf1",
-  "2026-12-18"
+  "088ca6992c46ea81",
+  "2026-12-19"
  ],
  "compare/ecoflow-vs-jackery-power-stations": [
-  "37b03fd7c63ad70f",
-  "2026-12-18"
+  "b4f1431d27982641",
+  "2026-12-19"
  ],
  "compare/epoch-12v-100ah-eco-series-vs-litime-12v-100ah-group24": [
-  "5c785b7ce6178fc8",
-  "2026-12-18"
+  "c36f5aee244aeaa4",
+  "2026-12-19"
  ],
  "compare/epoch-12v-100ah-eco-series-vs-redodo-12v-100ah-group-24-bluetooth": [
-  "e9577550c272e960",
-  "2026-12-18"
+  "56c6a597ba53d508",
+  "2026-12-19"
  ],
  "compare/epoch-vs-litime-lifepo4-batteries": [
-  "641e90db447384bd",
-  "2026-12-18"
+  "f081a1f3de7d4bec",
+  "2026-12-19"
  ],
  "compare/epoch-vs-redodo-lifepo4-batteries": [
-  "4a5d65e6a94637a8",
-  "2026-12-18"
+  "8590e471eb681185",
+  "2026-12-19"
  ],
  "compare/litime-12v-100ah-group24-vs-redodo-12v-100ah-group-24-bluetooth": [
-  "70fdcdb89568e990",
-  "2026-12-18"
+  "da7a70597eea7ccf",
+  "2026-12-19"
+ ],
+ "compare/litime-12v-165ah-smart-vs-redodo-12v-165ah-group-31-bluetooth": [
+  "8af5f30d63d66023",
+  "2026-12-19"
  ],
  "compare/litime-24v-100ah-vs-redodo-24v-100ah": [
-  "ed437d1eaae0fa1a",
-  "2026-12-18"
+  "745e070f5fe7cb3b",
+  "2026-12-19"
  ],
  "compare/litime-vs-redodo-lifepo4-batteries": [
-  "555efc0c969af862",
-  "2026-12-18"
+  "c7f810af371605ac",
+  "2026-12-19"
  ],
  "compare/naked-nutrition-vs-optimum-nutrition-protein-powders": [
-  "417d32534cc8cbc7",
-  "2026-12-18"
+  "95d1a09b311dd234",
+  "2026-12-19"
  ],
  "compare/naked-nutrition-vs-orgain-protein-powders": [
-  "0e06002a02e8b934",
-  "2026-12-18"
+  "1caaae4810482b87",
+  "2026-12-19"
  ],
  "compare/naked-nutrition-vs-sunwarrior-protein-powders": [
-  "72b855f4cfc81814",
-  "2026-12-18"
+  "34126d08a322b7c9",
+  "2026-12-19"
  ],
  "compare/naked-nutrition-vs-transparent-labs-protein-powders": [
-  "872764529ce121af",
-  "2026-12-18"
+  "d937b77c4879f125",
+  "2026-12-19"
  ],
  "compare/optimum-nutrition-vs-transparent-labs-protein-powders": [
-  "df0db62e45764098",
-  "2026-12-18"
+  "959e143f96170310",
+  "2026-12-19"
  ],
  "compare/orgain-vs-sunwarrior-protein-powders": [
-  "d252cf5d34049614",
-  "2026-12-18"
+  "f99e2bdfac095801",
+  "2026-12-19"
  ],
  "compare/orgain-vs-transparent-labs-protein-powders": [
-  "02490774621b13a5",
-  "2026-12-18"
+  "a823e9b2782a475c",
+  "2026-12-19"
  ],
  "compare/sunwarrior-vs-transparent-labs-protein-powders": [
-  "afc122e5a06965f5",
-  "2026-12-18"
+  "48acf6e874277ba5",
+  "2026-12-19"
  ],
  "guides": [
-  "be96e2ff7985767d",
-  "2026-12-18"
+  "eb4e52e01a539962",
+  "2026-12-19"
+ ],
+ "guides/anker-power-station-prices": [
+  "a150ae7e23aab166",
+  "2026-12-19"
  ],
  "guides/battle-born-battery-prices": [
-  "e03771a0124410d1",
-  "2026-12-18"
+  "789ca3c54766892d",
+  "2026-12-19"
  ],
  "guides/battle-born-vs-litime-vs-redodo": [
-  "86a5313ffc9d5061",
-  "2026-12-18"
+  "066edbdf9fef82e6",
+  "2026-12-19"
  ],
  "guides/best-value-1000wh-power-station": [
-  "3b984db8c5c7d002",
-  "2026-12-18"
+  "feefef6110c26b32",
+  "2026-12-19"
  ],
  "guides/best-value-12v-100ah-lifepo4-battery": [
-  "49bcd132d08a5b08",
-  "2026-12-18"
+  "18a56998a0aca7a2",
+  "2026-12-19"
  ],
  "guides/best-value-12v-200ah-lifepo4-battery": [
-  "e1f9b8bee1eabd1d",
-  "2026-12-18"
+  "83ccfaa833f02e43",
+  "2026-12-19"
  ],
  "guides/best-value-12v-lifepo4-battery": [
-  "3662b2a11e7567e8",
-  "2026-12-18"
+  "3df4696bbf40ce6e",
+  "2026-12-19"
  ],
  "guides/best-value-2000wh-power-station": [
-  "cd5107e55ee72e16",
-  "2026-12-18"
+  "a578c37f3c05b3fd",
+  "2026-12-19"
  ],
  "guides/best-value-24v-lifepo4-battery": [
-  "cdacd1b5eb27933f",
-  "2026-12-18"
+  "2419c9ccbff24fd2",
+  "2026-12-19"
  ],
  "guides/best-value-3000wh-power-station": [
-  "473c4c36e1a876cd",
-  "2026-12-18"
+  "8cc2895dd1907a6e",
+  "2026-12-19"
  ],
  "guides/best-value-48v-lifepo4-battery": [
-  "27fdcd6ad38c2ac0",
-  "2026-12-18"
+  "8fc58781fff38ae2",
+  "2026-12-19"
  ],
  "guides/best-value-lifepo4-power-station": [
-  "d3dd07a056115171",
-  "2026-12-18"
+  "0f191da462e5d8c8",
+  "2026-12-19"
  ],
  "guides/best-value-power-station-under-1000": [
-  "7f87d09d390b9428",
-  "2026-12-18"
+  "418fe4b39746524f",
+  "2026-12-19"
  ],
  "guides/best-value-power-station-under-500": [
-  "39420a0514d8514f",
-  "2026-12-18"
+  "0c98e31b6ccd05fc",
+  "2026-12-19"
  ],
  "guides/best-value-small-power-station": [
-  "e987de51d3d989e9",
-  "2026-12-18"
+  "07122a3fafda1c8f",
+  "2026-12-19"
  ],
  "guides/bluetti-power-station-prices": [
-  "a22ffd50c499d322",
-  "2026-12-18"
+  "9ff89219967f9bc3",
+  "2026-12-19"
  ],
  "guides/cheapest-bluetooth-lifepo4-battery": [
-  "8c41ad0f51b04979",
-  "2026-12-18"
+  "300e8bce2d88d908",
+  "2026-12-19"
  ],
  "guides/cheapest-casein-protein-per-gram": [
-  "c8fee1e4ff818546",
-  "2026-12-18"
+  "5380e36b7eb10988",
+  "2026-12-19"
  ],
  "guides/cheapest-lifepo4-battery-per-wh": [
-  "484465f0413e267c",
-  "2026-12-18"
+  "e904daf9066d32eb",
+  "2026-12-19"
  ],
  "guides/cheapest-pea-protein-powder-per-gram": [
-  "0f2f1973377240bf",
-  "2026-12-18"
+  "8e2d0b520e1a265f",
+  "2026-12-19"
  ],
  "guides/cheapest-power-station-per-wh": [
-  "fa5d5712b9fdb449",
-  "2026-12-18"
+  "a9666d84dce0a76e",
+  "2026-12-19"
  ],
  "guides/cheapest-protein-powder-per-gram": [
-  "3fc899e07470ab5e",
-  "2026-12-18"
+  "b1e9f4f3f9f2f007",
+  "2026-12-19"
  ],
  "guides/cheapest-unflavored-protein-powder-per-gram": [
-  "ebf7897e871e2ecc",
-  "2026-12-18"
+  "04a2f2925e0441c0",
+  "2026-12-19"
  ],
  "guides/cheapest-vegan-protein-powder-per-gram": [
-  "2d9fe9134ae9dade",
-  "2026-12-18"
+  "a25fbb97eb5598dc",
+  "2026-12-19"
  ],
  "guides/cheapest-whey-isolate-per-gram": [
-  "ff68ef68441b6a4e",
-  "2026-12-18"
+  "a335543efe9ae0ed",
+  "2026-12-19"
  ],
  "guides/cheapest-whey-protein-per-gram": [
-  "0ed0dad3cce8e209",
-  "2026-12-18"
+  "1190285197b35708",
+  "2026-12-19"
  ],
  "guides/ecoflow-power-station-prices": [
-  "3cb3479d59c63f4e",
-  "2026-12-18"
+  "aec428066eb592ec",
+  "2026-12-19"
  ],
  "guides/ecoflow-vs-bluetti-vs-jackery-vs-anker": [
-  "6244eb6521462a54",
-  "2026-12-18"
+  "d48b1806523c445d",
+  "2026-12-19"
  ],
  "guides/epoch-battery-prices": [
-  "faa196eaf645ab09",
-  "2026-12-18"
+  "6d1228d12e4a80df",
+  "2026-12-19"
  ],
  "guides/jackery-power-station-prices": [
-  "684d509a62d312ed",
-  "2026-12-18"
+  "6cad0815b0990cee",
+  "2026-12-19"
  ],
  "guides/lifepo4-battery-for-cold-weather": [
-  "3107bdb0ea139263",
-  "2026-12-18"
+  "5c23ccd8db400b13",
+  "2026-12-19"
  ],
  "guides/litime-battery-prices": [
-  "171ec4c5a4db4c32",
-  "2026-12-18"
+  "a20a64e55e2f4029",
+  "2026-12-19"
  ],
  "guides/naked-nutrition-protein-powder-prices": [
-  "ce2fe2ea1dc858e5",
-  "2026-12-18"
+  "79eb6b73863b99da",
+  "2026-12-19"
  ],
  "guides/naked-nutrition-vs-optimum-nutrition-vs-transparent-labs": [
-  "36f8dbb9ed7aa6ae",
-  "2026-12-18"
+  "d74a5e82498ffc0c",
+  "2026-12-19"
  ],
  "guides/optimum-nutrition-protein-powder-prices": [
-  "6f2392f1b24f4d81",
-  "2026-12-18"
+  "4a8355843de07d95",
+  "2026-12-19"
  ],
  "guides/orgain-protein-powder-prices": [
-  "77c2e0a1612eee9e",
-  "2026-12-18"
+  "8caa55d49b5a637c",
+  "2026-12-19"
  ],
  "guides/redodo-battery-prices": [
-  "0284ef7cc3c82eb4",
-  "2026-12-18"
+  "3dcf27569575603a",
+  "2026-12-19"
  ],
  "guides/transparent-labs-protein-powder-prices": [
-  "51be5af5e63f4f63",
-  "2026-12-18"
+  "9549119571181f82",
+  "2026-12-19"
  ],
  "power": [
-  "dc2f25dbcd891a17",
-  "2026-12-18"
+  "4786fc3f1d8a0a05",
+  "2026-12-19"
  ],
  "privacy": [
-  "c66449eb049546a0",
-  "2026-12-18"
+  "e50072ee6cdd82fd",
+  "2026-12-19"
  ],
  "protein": [
-  "a3d57b69a4d6e241",
-  "2026-12-18"
+  "96923db585490da8",
+  "2026-12-19"
  ]
 }

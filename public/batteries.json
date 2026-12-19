@@ -549,5 +549,259 @@
   "comms": "Victron CAN / RS485",
   "warranty_years": 11,
   "availability": "in"
+ },
+ {
+  "brand": "LiTime",
+  "name": "12V 100Ah Xtra-Mini Smart",
+  "voltage": 12,
+  "amp_hours": 100,
+  "watt_hours": 1280,
+  "price": 375.99,
+  "price_date": "19 Dec 2026",
+  "price_source": "LiTime",
+  "url": "https://www.awin1.com/cread.php?awinmid=71451&awinaffid=3187066&ued=https%3A%2F%2Fwww.litime.com%2Fproducts%2F12v-100ah-xtra-mini-bluetooth-small-lifepo4-battery",
+  "warranty_years": 5,
+  "availability": "in",
+  "check": {
+   "url": "https://www.litime.com/products/12v-100ah-xtra-mini-bluetooth-small-lifepo4-battery",
+   "variant": "1 Pack"
+  },
+  "dims_in": [
+   9.02,
+   5.43,
+   8.19
+  ],
+  "weight_lb": 19.13,
+  "bms_a": 100,
+  "bluetooth": true,
+  "low_temp_cutoff": true,
+  "heated": false
+ },
+ {
+  "brand": "LiTime",
+  "name": "12V 165Ah Smart",
+  "voltage": 12,
+  "amp_hours": 165,
+  "watt_hours": 2112,
+  "price": 505.99,
+  "price_date": "19 Dec 2026",
+  "price_source": "LiTime",
+  "url": "https://www.awin1.com/cread.php?awinmid=71451&awinaffid=3187066&ued=https%3A%2F%2Fwww.litime.com%2Fproducts%2F12v-165ah-bluetooth-lithium-battery",
+  "warranty_years": 5,
+  "availability": "in",
+  "check": {
+   "url": "https://www.litime.com/products/12v-165ah-bluetooth-lithium-battery",
+   "variant": "1 Pack"
+  },
+  "dims_in": [
+   13,
+   6.77,
+   8.5
+  ],
+  "bms_a": 165,
+  "bluetooth": true,
+  "low_temp_cutoff": true,
+  "heated": false,
+  "ip": "IP65"
+ },
+ {
+  "brand": "LiTime",
+  "name": "12V 200Ah Xtra Mini Group 31 Smart",
+  "voltage": 12,
+  "amp_hours": 200,
+  "watt_hours": 2560,
+  "price": 679.99,
+  "price_date": "19 Dec 2026",
+  "price_source": "LiTime",
+  "url": "https://www.awin1.com/cread.php?awinmid=71451&awinaffid=3187066&ued=https%3A%2F%2Fwww.litime.com%2Fproducts%2F12v-200ah-xtra-mini-rv-lithium-battery",
+  "warranty_years": 5,
+  "availability": "in",
+  "check": {
+   "url": "https://www.litime.com/products/12v-200ah-xtra-mini-rv-lithium-battery",
+   "variant": "1 Pack"
+  },
+  "dims_in": [
+   13.11,
+   6.93,
+   9.45
+  ],
+  "weight_lb": 44.5,
+  "bms_a": 200,
+  "bluetooth": true,
+  "ip": "IP65"
+ },
+ {
+  "brand": "LiTime",
+  "name": "12V 320Ah Mini Smart",
+  "voltage": 12,
+  "amp_hours": 320,
+  "watt_hours": 4096,
+  "price": 829.99,
+  "price_date": "19 Dec 2026",
+  "price_source": "LiTime",
+  "url": "https://www.awin1.com/cread.php?awinmid=71451&awinaffid=3187066&ued=https%3A%2F%2Fwww.litime.com%2Fproducts%2F12v-320ah-mini-bluetooth-lithium-battery",
+  "warranty_years": 5,
+  "availability": "in",
+  "check": {
+   "url": "https://www.litime.com/products/12v-320ah-mini-bluetooth-lithium-battery",
+   "variant": "1 Pack"
+  },
+  "dims_in": [
+   14.49,
+   7.44,
+   10.04
+  ],
+  "weight_lb": 57.17,
+  "bms_a": 200,
+  "bluetooth": true,
+  "heated": false,
+  "ip": "IP65"
+ },
+ {
+  "brand": "LiTime",
+  "name": "12V 100Ah OBM Smart (outboard)",
+  "voltage": 12,
+  "amp_hours": 100,
+  "watt_hours": 1280,
+  "price": 375.99,
+  "price_date": "19 Dec 2026",
+  "price_source": "LiTime",
+  "url": "https://www.awin1.com/cread.php?awinmid=71451&awinaffid=3187066&ued=https%3A%2F%2Fwww.litime.com%2Fproducts%2F12v-100ah-lithium-electric-outboard-motor-battery",
+  "warranty_years": 5,
+  "availability": "in",
+  "check": {
+   "url": "https://www.litime.com/products/12v-100ah-lithium-electric-outboard-motor-battery",
+   "variant": "1 Pack 12V 100Ah OBM"
+  },
+  "dims_in": [
+   13,
+   6.77,
+   8.5
+  ],
+  "weight_lb": 22.6,
+  "bms_a": 100,
+  "bluetooth": true,
+  "low_temp_cutoff": true,
+  "ip": "IP65"
+ },
+ {
+  "brand": "LiTime",
+  "name": "24V 60Ah Group 24 Smart (trolling)",
+  "voltage": 24,
+  "amp_hours": 60,
+  "watt_hours": 1536,
+  "price": 389.99,
+  "price_date": "19 Dec 2026",
+  "price_source": "LiTime",
+  "url": "https://www.awin1.com/cread.php?awinmid=71451&awinaffid=3187066&ued=https%3A%2F%2Fwww.litime.com%2Fproducts%2F24v-60ah-trolling-motor-battery-with-bluetooth",
+  "warranty_years": 5,
+  "availability": "in",
+  "check": {
+   "url": "https://www.litime.com/products/24v-60ah-trolling-motor-battery-with-bluetooth",
+   "variant": "1 Pack"
+  },
+  "dims_in": [
+   10.24,
+   6.61,
+   8.27
+  ],
+  "bms_a": 60,
+  "bluetooth": true,
+  "low_temp_cutoff": true,
+  "ip": "IP65"
+ },
+ {
+  "brand": "LiTime",
+  "name": "24V 100Ah Group 31 Smart (trolling)",
+  "voltage": 24,
+  "amp_hours": 100,
+  "watt_hours": 2560,
+  "price": 689.99,
+  "price_date": "19 Dec 2026",
+  "price_source": "LiTime",
+  "url": "https://www.awin1.com/cread.php?awinmid=71451&awinaffid=3187066&ued=https%3A%2F%2Fwww.litime.com%2Fproducts%2F24v-100ah-group-31-marine-lithium-battery",
+  "warranty_years": 5,
+  "availability": "in",
+  "check": {
+   "url": "https://www.litime.com/products/24v-100ah-group-31-marine-lithium-battery",
+   "variant": "1 Pack"
+  },
+  "dims_in": [
+   13.11,
+   6.93,
+   9.45
+  ],
+  "bluetooth": true,
+  "low_temp_cutoff": true,
+  "heated": false,
+  "ip": "IP65"
+ },
+ {
+  "brand": "LiTime",
+  "name": "24V 230Ah Group 8D",
+  "voltage": 24,
+  "amp_hours": 230,
+  "watt_hours": 5888,
+  "price": 1079.99,
+  "price_date": "19 Dec 2026",
+  "price_source": "LiTime",
+  "url": "https://www.awin1.com/cread.php?awinmid=71451&awinaffid=3187066&ued=https%3A%2F%2Fwww.litime.com%2Fproducts%2F24v-230ah-lithium-battery",
+  "warranty_years": 5,
+  "availability": "in",
+  "check": {
+   "url": "https://www.litime.com/products/24v-230ah-lithium-battery",
+   "variant": "1 Pack"
+  },
+  "bms_a": 200,
+  "bluetooth": false,
+  "heated": false,
+  "ip": "IP65"
+ },
+ {
+  "brand": "LiTime",
+  "name": "36V 50Ah Smart (trolling)",
+  "voltage": 36,
+  "amp_hours": 50,
+  "watt_hours": 1920,
+  "price": 495.99,
+  "price_date": "19 Dec 2026",
+  "price_source": "LiTime",
+  "url": "https://www.awin1.com/cread.php?awinmid=71451&awinaffid=3187066&ued=https%3A%2F%2Fwww.litime.com%2Fproducts%2F36v-50ah-trolling-motor-bluetooth-battery",
+  "warranty_years": 5,
+  "availability": "in",
+  "check": {
+   "url": "https://www.litime.com/products/36v-50ah-trolling-motor-bluetooth-battery",
+   "variant": "1 Pack"
+  },
+  "dims_in": [
+   13,
+   6.77,
+   8.5
+  ],
+  "weight_lb": 33.14,
+  "bms_a": 50,
+  "bluetooth": true,
+  "low_temp_cutoff": true,
+  "ip": "IP65"
+ },
+ {
+  "brand": "LiTime",
+  "name": "36V 100Ah Smart (marine)",
+  "voltage": 36,
+  "amp_hours": 100,
+  "watt_hours": 3840,
+  "price": 859.99,
+  "price_date": "19 Dec 2026",
+  "price_source": "LiTime",
+  "url": "https://www.awin1.com/cread.php?awinmid=71451&awinaffid=3187066&ued=https%3A%2F%2Fwww.litime.com%2Fproducts%2F36v-100ah-bluetooth-marine-lifepo4-battery",
+  "warranty_years": 5,
+  "availability": "in",
+  "check": {
+   "url": "https://www.litime.com/products/36v-100ah-bluetooth-marine-lifepo4-battery",
+   "variant": "1 Pack 36V 100Ah Bluetooth Battery"
+  },
+  "bms_a": 100,
+  "bluetooth": true,
+  "ip": "IP65"
  }
 ]

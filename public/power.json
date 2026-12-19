@@ -581,5 +581,184 @@
   "warranty_years": 5,
   "availability": "in",
   "surge_watts": 4000
+ },
+ {
+  "brand": "EcoFlow",
+  "name": "RIVER 2 Pro",
+  "watt_hours": 768,
+  "output_watts": 800,
+  "price": 369.0,
+  "price_date": "19 Dec 2026",
+  "price_source": "EcoFlow",
+  "url": "https://www.awin1.com/cread.php?awinmid=59181&awinaffid=3187066&ued=https%3A%2F%2Fus.ecoflow.com%2Fproducts%2Friver-2-pro-portable-power-station",
+  "availability": "in",
+  "check": {
+   "url": "https://us.ecoflow.com/products/river-2-pro-portable-power-station",
+   "variant": "RIVER 2 Pro"
+  },
+  "surge_watts": 1600,
+  "weight_lb": 18.2,
+  "dims_in": [
+   10.6,
+   10.2,
+   8.9
+  ],
+  "chemistry": "LiFePO4"
+ },
+ {
+  "brand": "EcoFlow",
+  "name": "DELTA 3",
+  "watt_hours": 1024,
+  "output_watts": 1800,
+  "price": 629.0,
+  "price_date": "19 Dec 2026",
+  "price_source": "EcoFlow",
+  "url": "https://www.awin1.com/cread.php?awinmid=59181&awinaffid=3187066&ued=https%3A%2F%2Fus.ecoflow.com%2Fproducts%2Fdelta-3-portable-power-station",
+  "availability": "in",
+  "check": {
+   "url": "https://us.ecoflow.com/products/delta-3-portable-power-station",
+   "variant": "DELTA 3"
+  },
+  "surge_watts": 3600,
+  "weight_lb": 27.6,
+  "dims_in": [
+   15.7,
+   8.0,
+   11.2
+  ],
+  "chemistry": "LiFePO4"
+ },
+ {
+  "brand": "EcoFlow",
+  "name": "RIVER 2 Max 500",
+  "watt_hours": 499,
+  "output_watts": 500,
+  "price": 469.0,
+  "price_date": "19 Dec 2026",
+  "price_source": "EcoFlow",
+  "url": "https://www.awin1.com/cread.php?awinmid=59181&awinaffid=3187066&ued=https%3A%2F%2Fus.ecoflow.com%2Fproducts%2Friver-2-max-500-portable-power-station",
+  "availability": "in",
+  "check": {
+   "url": "https://us.ecoflow.com/products/river-2-max-500-portable-power-station",
+   "variant": "RIVER 2 Max 500"
+  },
+  "surge_watts": 1000,
+  "weight_lb": 13.2,
+  "dims_in": [
+   10.6,
+   10.2,
+   7.7
+  ],
+  "chemistry": "LiFePO4"
+ },
+ {
+  "brand": "EcoFlow",
+  "name": "DELTA Pro Ultra",
+  "watt_hours": 6144,
+  "output_watts": 7200,
+  "price": 4399.0,
+  "price_date": "19 Dec 2026",
+  "price_source": "EcoFlow",
+  "url": "https://www.awin1.com/cread.php?awinmid=59181&awinaffid=3187066&ued=https%3A%2F%2Fus.ecoflow.com%2Fproducts%2Fdelta-pro-ultra",
+  "availability": "in",
+  "check": {
+   "url": "https://us.ecoflow.com/products/delta-pro-ultra",
+   "variant": "DELTA Pro Ultra (1 \u00d7 Inverter + 1 \u00d7 Battery)"
+  },
+  "chemistry": "LiFePO4"
+ },
+ {
+  "brand": "Bluetti",
+  "name": "Elite 30 V2",
+  "watt_hours": 288,
+  "output_watts": 600,
+  "price": 289.99,
+  "price_date": "19 Dec 2026",
+  "price_source": "Bluetti",
+  "url": "https://www.awin1.com/cread.php?awinmid=59271&awinaffid=3187066&ued=https%3A%2F%2Fwww.bluettipower.com%2Fproducts%2Felite-30-v2-portable-power-station",
+  "availability": "in",
+  "chemistry": "LiFePO4",
+  "check": {
+   "url": "https://www.bluettipower.com/products/elite-30-v2-portable-power-station",
+   "variant": "Elite 30 V2"
+  }
+ },
+ {
+  "brand": "Bluetti",
+  "name": "Elite 30 mini",
+  "watt_hours": 288,
+  "output_watts": 300,
+  "price": 249.99,
+  "price_date": "19 Dec 2026",
+  "price_source": "Bluetti",
+  "url": "https://www.awin1.com/cread.php?awinmid=59271&awinaffid=3187066&ued=https%3A%2F%2Fwww.bluettipower.com%2Fproducts%2Felite-30-mini-portable-power-station",
+  "availability": "in",
+  "check": {
+   "url": "https://www.bluettipower.com/products/elite-30-mini-portable-power-station",
+   "variant": "Elite 30 mini"
+  }
+ },
+ {
+  "brand": "Bluetti",
+  "name": "Elite 200 mini",
+  "watt_hours": 2009.6,
+  "output_watts": 1500,
+  "price": 899.0,
+  "price_date": "19 Dec 2026",
+  "price_source": "Bluetti",
+  "url": "https://www.awin1.com/cread.php?awinmid=59271&awinaffid=3187066&ued=https%3A%2F%2Fwww.bluettipower.com%2Fproducts%2Felite-200-mini-portable-power-station",
+  "availability": "in",
+  "check": {
+   "url": "https://www.bluettipower.com/products/elite-200-mini-portable-power-station",
+   "variant": "Elite 200 mini"
+  }
+ },
+ {
+  "brand": "Bluetti",
+  "name": "Premium 100 V2",
+  "watt_hours": 1024,
+  "output_watts": 1800,
+  "price": 849.0,
+  "price_date": "19 Dec 2026",
+  "price_source": "Bluetti",
+  "url": "https://www.awin1.com/cread.php?awinmid=59271&awinaffid=3187066&ued=https%3A%2F%2Fwww.bluettipower.com%2Fproducts%2Fbluetti-premium-100-v2-portable-power-station",
+  "availability": "in",
+  "weight_lb": 25.3,
+  "dims_in": [
+   12.6,
+   8.5,
+   9.8
+  ],
+  "chemistry": "LiFePO4"
+ },
+ {
+  "brand": "Anker",
+  "name": "SOLIX S2000",
+  "watt_hours": 2010,
+  "output_watts": 1500,
+  "price": 699.99,
+  "price_date": "19 Dec 2026",
+  "price_source": "Anker SOLIX",
+  "url": "https://click.linksynergy.com/deeplink?id=wZAr8kD1EW4&mid=53552&murl=https%3A%2F%2Fwww.ankersolix.com%2Fproducts%2Fs2000-portable-power-station",
+  "availability": "in",
+  "surge_watts": 3000,
+  "weight_lb": 35.7,
+  "dims_in": [
+   8.2,
+   11.1,
+   12.7
+  ]
+ },
+ {
+  "brand": "Anker",
+  "name": "SOLIX F3800 Plus",
+  "watt_hours": 3840,
+  "output_watts": 6000,
+  "price": 2999.99,
+  "price_date": "19 Dec 2026",
+  "price_source": "Anker SOLIX",
+  "url": "https://click.linksynergy.com/deeplink?id=wZAr8kD1EW4&mid=53552&murl=https%3A%2F%2Fwww.ankersolix.com%2Fproducts%2Ff3800",
+  "availability": "in",
+  "weight_lb": 136.7
  }
 ]
