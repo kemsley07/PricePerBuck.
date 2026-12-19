@@ -350,8 +350,8 @@ def pick_line(items):
 GUIDES = []
 
 
-def guide(slug_, title, h1, desc, items, kind, intro, extra="", q1=None):
-    GUIDES.append(dict(slug=slug_, title=title, h1=h1, desc=desc, items=items, kind=kind, intro=intro, extra=extra, q1=q1))
+def guide(slug_, title, h1, desc, items, kind, intro, extra="", q1=None, qa=None):
+    GUIDES.append(dict(slug=slug_, title=title, h1=h1, desc=desc, items=items, kind=kind, intro=intro, extra=extra, q1=q1, qa=qa or []))
 
 
 def brand_summary_pro(items):
@@ -619,6 +619,170 @@ guide("best-value-3000wh-power-station",
       [x for x in pwr if x["watt_hours"] >= 3000], "pwr",
       "<p>3 kWh and up is where power stations start to run a fridge and a few circuits through a power cut. "
       "These are the models of 3,000 Wh or more, ranked by cost per watt-hour.</p>")
+
+
+# ---- everyday price searches: "cheapest lithium battery", "power station price", "inverter price per watt" ----
+def _name(x):
+    return f'{x["brand"]} {x["name"]}'
+
+
+def _size(x):
+    return f'{x["grams"]:,} g protein' if x["kind"] == "pro" else f'{x["watt_hours"]:,.0f} Wh'
+
+
+def _per(x):
+    return f'${x["per"]:.3f}/g' if x["kind"] == "pro" else f'${x["per"]:.3f}/Wh'
+
+
+def sticker_table(items, title, n=12):
+    """Lowest sticker prices first, because that is what most people mean by 'cheapest'."""
+    r = sorted([x for x in items if x.get("price")], key=lambda x: (x.get("availability", "in") != "in", x["price"]))[:n]
+    rows = "".join(
+        f'<tr><td>{i}</td><td><a href="/products/{x["id"]}">{e(_name(x))}</a><small>{e(_size(x))}</small></td>'
+        f'<td><b>{money(x["price"])}</b></td><td>{_per(x)}</td><td>{e(x.get("price_source") or x["brand"])}</td>'
+        f'<td><a class="btn" href="{e(x["url"])}" rel="nofollow sponsored">Check price</a></td></tr>'
+        for i, x in enumerate(r, 1))
+    return (f'<h2>{e(title)}</h2><div class="tbl"><table><thead><tr><th>#</th><th>Product</th><th>Price</th>'
+            '<th>Per unit</th><th>Sold by</th><th></th></tr></thead><tbody>' + rows + "</tbody></table></div>")
+
+
+def price_bands(items, keyf, label):
+    """Price range for each size, e.g. '12V 100Ah: $259.99 to $949.00 (6 models)'."""
+    by = {}
+    for x in items:
+        if x.get("price"):
+            by.setdefault(keyf(x), []).append(x)
+    rows = []
+    for k, xs in sorted(by.items(), key=lambda kv: min(x["price"] for x in kv[1])):
+        lo, hi = min(xs, key=lambda x: x["price"]), max(xs, key=lambda x: x["price"])
+        span = money(lo["price"]) if lo is hi else f'{money(lo["price"])} to {money(hi["price"])}'
+        rows.append(f'<tr><td>{e(k)}</td><td>{span}</td><td>{len(xs)}</td>'
+                    f'<td><a href="/products/{lo["id"]}">{e(_name(lo))}</a></td></tr>')
+    return (f'<h2>{e(label)}</h2><div class="tbl"><table><thead><tr><th>Size</th><th>Price range</th><th>Models</th>'
+            '<th>Cheapest</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table></div>")
+
+
+def watt_table(items, n=15):
+    """Power stations by price per watt of AC inverter output."""
+    r = sorted([x for x in items if x.get("price") and x.get("output_watts")], key=lambda x: x["price"] / x["output_watts"])[:n]
+    rows = "".join(
+        f'<tr><td>{i}</td><td><a href="/products/{x["id"]}">{e(_name(x))}</a><small>{x["watt_hours"]:,.0f} Wh battery</small></td>'
+        f'<td>{x["output_watts"]:,}W</td><td>{money(x["price"])}</td><td><b>${x["price"] / x["output_watts"]:.2f}/W</b></td>'
+        f'<td><a class="btn" href="{e(x["url"])}" rel="nofollow sponsored">Check price</a></td></tr>'
+        for i, x in enumerate(r, 1))
+    return ('<h2>Cheapest per watt of inverter output</h2><div class="tbl"><table><thead><tr><th>#</th><th>Power station</th>'
+            '<th>AC output</th><th>Price</th><th>$/W</th><th></th></tr></thead><tbody>' + rows + "</tbody></table></div>")
+
+
+def _cheapest(items):
+    r = sorted([x for x in items if x.get("price") and x.get("availability", "in") == "in"] or
+               [x for x in items if x.get("price")], key=lambda x: x["price"])
+    return r[0] if r else None
+
+
+def _bat_size(x):
+    return f'{x["voltage"]}V {x["amp_hours"]:g}Ah'
+
+
+def _pwr_size(x):
+    w = x["watt_hours"]
+    return ("Under 500 Wh" if w < 500 else "500 to 999 Wh" if w < 1000 else "1,000 to 1,999 Wh" if w < 2000
+            else "2,000 to 2,999 Wh" if w < 3000 else "3,000 Wh and up")
+
+
+lo_b, lo_p, lo_pr = _cheapest(bat), _cheapest(pwr), _cheapest(pro)
+
+guide("cheapest-lithium-battery",
+      "Cheapest lithium battery: where to buy for less (12V, 24V, 48V)",
+      "Cheapest lithium battery",
+      "Where to find the cheapest lithium (LiFePO4) battery right now, by lowest price and by price per watt-hour.",
+      bat, "bat",
+      f"<p>Looking for the cheapest lithium battery? The lowest price we found is the <b>{e(_name(lo_b))}</b> at "
+      f"<b>{money(lo_b['price'])}</b> from {e(lo_b.get('price_source') or lo_b['brand'])}. "
+      "Below are the lowest sticker prices first, then every battery ranked by what one watt-hour of storage costs, "
+      "which is the fairer way to compare a 50Ah battery with a 200Ah one.</p>",
+      sticker_table(bat, "Lowest prices right now"),
+      q1="Which lithium battery is the best value right now?",
+      qa=[("Where can I find the cheapest lithium battery?", f"The lowest price we found is the {_name(lo_b)} at {money(lo_b['price'])} from {lo_b.get('price_source') or lo_b['brand']}, checked {lo_b['price_date']}.")])
+
+guide("lithium-battery-prices",
+      "Lithium battery prices: 12V, 24V and 48V LiFePO4 price list",
+      "Lithium battery prices",
+      "What 12V, 24V and 48V lithium (LiFePO4) batteries cost by size, from 50Ah to 280Ah, checked on each brand's site.",
+      bat, "bat",
+      "<p>How much does a lithium battery cost? It depends mostly on size. Here is the price range for each "
+      "voltage and capacity we track, then every model ranked by cost per watt-hour.</p>",
+      price_bands(bat, _bat_size, "Price by size"),
+      q1="Which lithium battery is the best value per watt-hour?",
+      qa=[("How much does a lithium battery cost?", f"In our {month_of(bat)} check, prices run from {money(min(x['price'] for x in bat))} ({_name(min(bat, key=lambda x: x['price']))}) to {money(max(x['price'] for x in bat))} ({_name(max(bat, key=lambda x: x['price']))}), on each brand's own site.")])
+
+b100 = [x for x in bat if x["amp_hours"] == 100 and x["voltage"] == 12]
+if b100:
+    guide("100ah-lithium-battery-price",
+          "100Ah lithium battery price: every 12V 100Ah LiFePO4 compared",
+          "100Ah lithium battery price",
+          f"What a 12V 100Ah lithium battery costs from {', '.join(sorted({x['brand'] for x in b100}))}, cheapest first.",
+          b100, "bat",
+          f"<p>A 12V 100Ah lithium battery costs from <b>{money(min(x['price'] for x in b100))}</b> to "
+          f"<b>{money(max(x['price'] for x in b100))}</b> in our latest check. They all store 1,280 Wh, "
+          "so the differences are the BMS, cold-weather protection, Bluetooth and warranty.</p>",
+          sticker_table(b100, "Cheapest 100Ah first"),
+          q1="Which 100Ah lithium battery is the best value?")
+
+guide("cheapest-portable-power-station",
+      "Cheapest portable power station (lowest prices, by size)",
+      "Cheapest portable power station",
+      "The cheapest portable power stations from EcoFlow, Bluetti, Jackery and Anker, by lowest price and by price per watt-hour.",
+      pwr, "pwr",
+      f"<p>The cheapest power station we track right now is the <b>{e(_name(lo_p))}</b> at <b>{money(lo_p['price'])}</b>. "
+      "Small units are cheap to buy but cost more per watt-hour, so both views are below.</p>",
+      sticker_table(pwr, "Lowest prices right now"),
+      q1="Which portable power station is the best value right now?",
+      qa=[("Where can I find the cheapest portable power station?", f"The lowest price we found is the {_name(lo_p)} at {money(lo_p['price'])} from {lo_p.get('price_source') or lo_p['brand']}, checked {lo_p['price_date']}.")])
+
+guide("power-station-prices",
+      "Portable power station prices: what each size costs",
+      "Portable power station prices",
+      "What portable power stations cost by size, from under 500 Wh to 3,000 Wh and up, checked on each brand's site.",
+      pwr, "pwr",
+      "<p>How much is a portable power station? Here is the price range for each size band, "
+      "then every model ranked by cost per watt-hour.</p>",
+      price_bands(pwr, _pwr_size, "Price by size"),
+      q1="Which portable power station is the best value per watt-hour?",
+      qa=[("How much does a portable power station cost?", f"In our {month_of(pwr)} check, prices run from {money(min(x['price'] for x in pwr))} ({_name(min(pwr, key=lambda x: x['price']))}) to {money(max(x['price'] for x in pwr))} ({_name(max(pwr, key=lambda x: x['price']))}), on each brand's own site.")])
+
+guide("solar-generator-prices",
+      "Solar generator prices: cheapest portable solar generators compared",
+      "Solar generator prices",
+      "Solar generators (portable power stations) from EcoFlow, Bluetti, Jackery and Anker, cheapest first and per watt-hour.",
+      pwr, "pwr",
+      "<p>A solar generator is a portable power station with a battery, an inverter and a solar charge input. "
+      "These are the prices for the units on their own; solar panels are extra.</p>",
+      sticker_table(pwr, "Cheapest solar generators"),
+      q1="Which solar generator is the best value per watt-hour?",
+      qa=[("How much does a solar generator cost?", f"In our {month_of(pwr)} check, prices run from {money(min(x['price'] for x in pwr))} ({_name(min(pwr, key=lambda x: x['price']))}) to {money(max(x['price'] for x in pwr))} ({_name(max(pwr, key=lambda x: x['price']))}), on each brand's own site.")])
+
+guide("inverter-price-per-watt",
+      "Inverter price per watt: cheapest power stations by AC output",
+      "Inverter price per watt",
+      f"Portable power stations ranked by price per watt of built-in AC inverter output, from {min(x['output_watts'] for x in pwr if x.get('output_watts')):,}W to {max(x['output_watts'] for x in pwr if x.get('output_watts')):,}W.",
+      [x for x in pwr if x.get("output_watts")], "pwr",
+      "<p>Need to run a fridge, a kettle or power tools? What matters is the inverter's AC output in watts. "
+      "Every power station here has a built-in inverter; this ranks them by what each watt of continuous output costs, "
+      "then by battery size.</p>",
+      watt_table(pwr),
+      q1="Which power station has the lowest cost per watt-hour?")
+
+guide("cheapest-protein-powder",
+      "Cheapest protein powder: lowest price per tub and per gram",
+      "Cheapest protein powder",
+      "Where to find the cheapest protein powder: lowest tub prices, then every powder ranked by real cost per gram of protein.",
+      pro, "pro",
+      f"<p>The cheapest tub we track is <b>{e(_name(lo_pr))}</b> at <b>{money(lo_pr['price'])}</b>. "
+      "A cheap tub isn't always cheap protein, so the main ranking is cost per gram of protein.</p>",
+      sticker_table(pro, "Lowest tub prices"),
+      q1="Which protein powder is the cheapest per gram of protein?",
+      qa=[("Where can I find the cheapest protein powder?", f"The lowest price we found is the {_name(lo_pr)} at {money(lo_pr['price'])} from {lo_pr.get('price_source') or lo_pr['brand']}, checked {lo_pr['price_date']}.")])
 
 
 
@@ -1076,7 +1240,7 @@ def faq(g):
     if not r:
         return "", ""
     lo, hi = r[0], r[-1]
-    qa = []
+    qa = list(g.get("qa") or [])
     if g.get("q1"):
         q1 = g["q1"]
     elif " vs " in h1:
