@@ -192,7 +192,7 @@
   "2026-12-18"
  ],
  "guides/battle-born-battery-prices": [
-  "e03771a0124410d1",
+  "3af75c2782999a41",
   "2026-12-18"
  ],
  "guides/battle-born-vs-litime-vs-redodo": [
@@ -248,7 +248,7 @@
   "2026-12-18"
  ],
  "guides/bluetti-power-station-prices": [
-  "a22ffd50c499d322",
+  "164dfd5c2933355d",
   "2026-12-18"
  ],
  "guides/cheapest-bluetooth-lifepo4-battery": [
@@ -292,7 +292,7 @@
   "2026-12-18"
  ],
  "guides/ecoflow-power-station-prices": [
-  "3cb3479d59c63f4e",
+  "2d18d0ada7d55f2c",
   "2026-12-18"
  ],
  "guides/ecoflow-vs-bluetti-vs-jackery-vs-anker": [
@@ -300,11 +300,11 @@
   "2026-12-18"
  ],
  "guides/epoch-battery-prices": [
-  "faa196eaf645ab09",
+  "41cdf7b0b24354ac",
   "2026-12-18"
  ],
  "guides/jackery-power-station-prices": [
-  "684d509a62d312ed",
+  "59fe7cb08fff9626",
   "2026-12-18"
  ],
  "guides/lifepo4-battery-for-cold-weather": [
@@ -312,11 +312,11 @@
   "2026-12-18"
  ],
  "guides/litime-battery-prices": [
-  "171ec4c5a4db4c32",
+  "49836c922a1c113d",
   "2026-12-18"
  ],
  "guides/naked-nutrition-protein-powder-prices": [
-  "ce2fe2ea1dc858e5",
+  "afde84da1fb9ae15",
   "2026-12-18"
  ],
  "guides/naked-nutrition-vs-optimum-nutrition-vs-transparent-labs": [
@@ -324,19 +324,19 @@
   "2026-12-18"
  ],
  "guides/optimum-nutrition-protein-powder-prices": [
-  "6f2392f1b24f4d81",
+  "2bc84b59d3db8e6e",
   "2026-12-18"
  ],
  "guides/orgain-protein-powder-prices": [
-  "77c2e0a1612eee9e",
+  "4b5af9f43e631c07",
   "2026-12-18"
  ],
  "guides/redodo-battery-prices": [
-  "0284ef7cc3c82eb4",
+  "3819c499d39fa84e",
   "2026-12-18"
  ],
  "guides/transparent-labs-protein-powder-prices": [
-  "51be5af5e63f4f63",
+  "4a6e88f76928363d",
   "2026-12-18"
  ],
  "power": [
@@ -345,6 +345,330 @@
  ],
  "privacy": [
   "c66449eb049546a0",
+  "2026-12-18"
+ ],
+ "products/anker-solix-c1000-gen-2": [
+  "b90947945251223a",
+  "2026-12-18"
+ ],
+ "products/anker-solix-c2000-gen-2": [
+  "2574b1e9eb98a73c",
+  "2026-12-18"
+ ],
+ "products/battle-born-12v-100ah": [
+  "63e73c2decb00675",
+  "2026-12-18"
+ ],
+ "products/battle-born-12v-100ah-smart": [
+  "efa290af65282bc1",
+  "2026-12-18"
+ ],
+ "products/battle-born-12v-75ah-group-24": [
+  "14f3d5899c0c94e7",
+  "2026-12-18"
+ ],
+ "products/battle-born-24v-50ah": [
+  "551f6f0d8844405a",
+  "2026-12-18"
+ ],
+ "products/bluetti-ac180": [
+  "8f602078f534dbeb",
+  "2026-12-18"
+ ],
+ "products/bluetti-apex-200": [
+  "8274d7318775cdd1",
+  "2026-12-18"
+ ],
+ "products/bluetti-apex-300-b300k": [
+  "e9e76a573a8ba9fa",
+  "2026-12-18"
+ ],
+ "products/bluetti-elite-100-mini": [
+  "cf7c380c87a53fb6",
+  "2026-12-18"
+ ],
+ "products/bluetti-elite-100-v2": [
+  "e982f8897c88ce89",
+  "2026-12-18"
+ ],
+ "products/bluetti-elite-200-v2": [
+  "f90b3f805c59fd5f",
+  "2026-12-18"
+ ],
+ "products/bluetti-elite-300": [
+  "1e858ad2e48f9d8e",
+  "2026-12-18"
+ ],
+ "products/bluetti-elite-400": [
+  "2f017707aef32868",
+  "2026-12-18"
+ ],
+ "products/bluetti-fridgepower": [
+  "4e499dd214ce0815",
+  "2026-12-18"
+ ],
+ "products/ecoflow-delta-3-classic": [
+  "a7f5a01dc0b26c5e",
+  "2026-12-18"
+ ],
+ "products/ecoflow-delta-3-max": [
+  "15fbe77bd88d35ad",
+  "2026-12-18"
+ ],
+ "products/ecoflow-delta-3-max-plus": [
+  "c7bb6d1ac66444c3",
+  "2026-12-18"
+ ],
+ "products/ecoflow-delta-3-plus": [
+  "78e5e71cf47c4a30",
+  "2026-12-18"
+ ],
+ "products/ecoflow-delta-3-ultra": [
+  "95e04f728f7ef0d0",
+  "2026-12-18"
+ ],
+ "products/ecoflow-delta-3000-gen4": [
+  "71ef624b677f6ebb",
+  "2026-12-18"
+ ],
+ "products/ecoflow-river-260-gen4": [
+  "f1c59c51d5f0719c",
+  "2026-12-18"
+ ],
+ "products/ecoflow-river-520-gen4": [
+  "40e0c4982908869b",
+  "2026-12-18"
+ ],
+ "products/epoch-12v-100ah-eco-series": [
+  "4b660eae1b58ee73",
+  "2026-12-18"
+ ],
+ "products/epoch-12v-314ah-eco-series": [
+  "8a5e1fe04e0a6695",
+  "2026-12-18"
+ ],
+ "products/epoch-48v-125ah-essential-series": [
+  "b862bc67903f7227",
+  "2026-12-18"
+ ],
+ "products/jackery-explorer-1000-v2": [
+  "6910ce34284c4e7e",
+  "2026-12-18"
+ ],
+ "products/jackery-explorer-1500-ultra": [
+  "dc1593f2b93b45b4",
+  "2026-12-18"
+ ],
+ "products/jackery-explorer-1500-v2": [
+  "75b37d8d2cd1595f",
+  "2026-12-18"
+ ],
+ "products/jackery-explorer-2000-v2": [
+  "45b179a9d69dd8c3",
+  "2026-12-18"
+ ],
+ "products/jackery-explorer-300": [
+  "3aaf19d4a3e48616",
+  "2026-12-18"
+ ],
+ "products/jackery-explorer-300-v2": [
+  "82d9a50033baf6e9",
+  "2026-12-18"
+ ],
+ "products/jackery-explorer-300d": [
+  "d921613b2cfced0e",
+  "2026-12-18"
+ ],
+ "products/jackery-explorer-5000-plus": [
+  "7d5f9376e9603fb0",
+  "2026-12-18"
+ ],
+ "products/jackery-homepower-1000-plus-v2": [
+  "6492193f6019400d",
+  "2026-12-18"
+ ],
+ "products/jackery-homepower-2000-plus-v2": [
+  "a1eca903d129d43d",
+  "2026-12-18"
+ ],
+ "products/jackery-homepower-3600-plus": [
+  "9d9b3b5333fd50d4",
+  "2026-12-18"
+ ],
+ "products/litime-12v-100ah-comflex-smart": [
+  "c78e6cb2ac597855",
+  "2026-12-18"
+ ],
+ "products/litime-12v-100ah-group24": [
+  "4e56fd66fc5687eb",
+  "2026-12-18"
+ ],
+ "products/litime-12v-100ah-group24-smart": [
+  "8dd6db80753eaefa",
+  "2026-12-18"
+ ],
+ "products/litime-12v-200ah-smart": [
+  "ed533a6404032d13",
+  "2026-12-18"
+ ],
+ "products/litime-12v-230ah-smart": [
+  "9d537fd3cf492660",
+  "2026-12-18"
+ ],
+ "products/litime-12v-50ah": [
+  "15869b95a19f971d",
+  "2026-12-18"
+ ],
+ "products/litime-24v-100ah": [
+  "b8e4f2b11acf9289",
+  "2026-12-18"
+ ],
+ "products/litime-24v-100ah-smart": [
+  "ad597ae394c7c609",
+  "2026-12-18"
+ ],
+ "products/litime-24v-100ah-smart-comflex": [
+  "ce56bd3319cbab4c",
+  "2026-12-18"
+ ],
+ "products/litime-48v-100ah-comflex-smart-200a": [
+  "a8d76ad527aebc2e",
+  "2026-12-18"
+ ],
+ "products/litime-48v-100ah-gc-smart": [
+  "c840b7d45d648d33",
+  "2026-12-18"
+ ],
+ "products/naked-nutrition-naked-beef-protein-isolate-1-lb-unflavored": [
+  "90aefbd9c0877617",
+  "2026-12-18"
+ ],
+ "products/naked-nutrition-naked-casein-2-lb-vanilla": [
+  "4ca1ddd9fba47978",
+  "2026-12-18"
+ ],
+ "products/naked-nutrition-naked-casein-5-lb-vanilla": [
+  "669297aca231cf3e",
+  "2026-12-18"
+ ],
+ "products/naked-nutrition-naked-egg-white-protein-3-lb": [
+  "62d3e5c20f1a679e",
+  "2026-12-18"
+ ],
+ "products/naked-nutrition-naked-goat-whey-2-lb-vanilla": [
+  "a627935a1cf456d7",
+  "2026-12-18"
+ ],
+ "products/naked-nutrition-naked-pea-1-lb-unflavored": [
+  "1c02124067beb9d9",
+  "2026-12-18"
+ ],
+ "products/naked-nutrition-naked-pea-1-lb-vanilla": [
+  "6da2973f9446a0b9",
+  "2026-12-18"
+ ],
+ "products/naked-nutrition-naked-pea-2-lb-unflavored": [
+  "1cfe0f77b06d2e7b",
+  "2026-12-18"
+ ],
+ "products/naked-nutrition-naked-pea-2-lb-vanilla": [
+  "d1ba91a179ce04c4",
+  "2026-12-18"
+ ],
+ "products/naked-nutrition-naked-pea-5-lb-unflavored": [
+  "04b9b9202389bc53",
+  "2026-12-18"
+ ],
+ "products/naked-nutrition-naked-pea-5-lb-vanilla": [
+  "b0755f48b7199beb",
+  "2026-12-18"
+ ],
+ "products/naked-nutrition-naked-protein-whey-casein-egg-blend-1-lb": [
+  "09d6c153b4d5112d",
+  "2026-12-18"
+ ],
+ "products/naked-nutrition-naked-whey-1-lb": [
+  "7874d4bbcbc358e8",
+  "2026-12-18"
+ ],
+ "products/naked-nutrition-naked-whey-2-lb": [
+  "68c3089c6ccfdb0d",
+  "2026-12-18"
+ ],
+ "products/naked-nutrition-naked-whey-5-lb": [
+  "511bb38ed2a092dd",
+  "2026-12-18"
+ ],
+ "products/naked-nutrition-naked-whey-isolate-2-lb-unflavored": [
+  "4b0a7a88b070b4c1",
+  "2026-12-18"
+ ],
+ "products/optimum-nutrition-gold-standard-100-casein-4-lb": [
+  "0f5b4499b8b9649e",
+  "2026-12-18"
+ ],
+ "products/optimum-nutrition-gold-standard-100-whey-2-lb-isolate-led-blend": [
+  "70d4b067bf6a769e",
+  "2026-12-18"
+ ],
+ "products/optimum-nutrition-gold-standard-100-whey-5-lb-isolate-led-blend": [
+  "b86abb6d2f3f8b82",
+  "2026-12-18"
+ ],
+ "products/orgain-grass-fed-whey-protein-24-oz-unflavored": [
+  "53dbb360daf237c7",
+  "2026-12-18"
+ ],
+ "products/orgain-organic-plant-based-protein-1-02-lb-vanilla": [
+  "b1659c244d3ebc84",
+  "2026-12-18"
+ ],
+ "products/orgain-organic-plant-based-protein-2-03-lb": [
+  "961db2d9348ceb45",
+  "2026-12-18"
+ ],
+ "products/orgain-simple-organic-plant-protein-1-25-lb-vanilla": [
+  "d21c900c8bbf0c5f",
+  "2026-12-18"
+ ],
+ "products/redodo-12v-100ah-group-24-bluetooth": [
+  "fe2796ce04e4ed0e",
+  "2026-12-18"
+ ],
+ "products/redodo-12v-100ah-ultra-mini": [
+  "9b6d920559d3e67b",
+  "2026-12-18"
+ ],
+ "products/redodo-12v-165ah-group-31-bluetooth": [
+  "ee661391b89a59aa",
+  "2026-12-18"
+ ],
+ "products/redodo-24v-100ah": [
+  "ee0b0ee5d40d05b2",
+  "2026-12-18"
+ ],
+ "products/redodo-24v-200ah": [
+  "7e5d7f384c5298a5",
+  "2026-12-18"
+ ],
+ "products/sunwarrior-active-protein-1-kg": [
+  "418df2f433ea9894",
+  "2026-12-18"
+ ],
+ "products/sunwarrior-organic-pea-protein-1220-g-unflavored": [
+  "027a7d7b69af2f6b",
+  "2026-12-18"
+ ],
+ "products/transparent-labs-grass-fed-casein-30-servings-vanilla": [
+  "ecd83d176d5b8d3e",
+  "2026-12-18"
+ ],
+ "products/transparent-labs-organic-vegan-protein-30-servings-chocolate": [
+  "b2ba6347a050e21b",
+  "2026-12-18"
+ ],
+ "products/transparent-labs-whey-protein-isolate-2-lb": [
+  "81bcbee6910beefd",
   "2026-12-18"
  ],
  "protein": [

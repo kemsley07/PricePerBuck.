@@ -656,7 +656,8 @@ for kind, (allx, noun, what) in BRAND_SECTION.items():
               xs, kind,
               f"<p>These are all {len(xs)} {e(b)} {noun} we track, ranked by what one {UNIT_WORD[kind]} costs, "
               f"using prices from {e(b)}'s own site.</p>",
-              extra=brand_vs_section(b, xs, allx, kind),
+              extra=brand_vs_section(b, xs, allx, kind) + '<h2>Model pages</h2><ul class="rel">' + "".join(
+                  f'<li><a href="/products/{x["id"]}">{e(b)} {e(x["name"])}</a></li>' for x in xs if x.get("per") is not None) + "</ul>",
               q1=f"Which {b} product is the best value per {UNIT_WORD[kind]}?")
 
 
@@ -1190,6 +1191,97 @@ write(CMP / "index.html", HEAD.format(title="Head-to-head comparisons: brand vs 
 for sec in DATA:
     build_category(sec)
 
+# ---------------------------------------------------------------- one page per product
+
+PROD = PUB / "products"
+for old_page in PROD.glob("*.html"):
+    old_page.unlink()
+PRODUCTS = []
+
+
+def prod_path(x):
+    return f'/products/{x["id"]}'
+
+
+def size_of(x):
+    if x["kind"] == "pro":
+        return f'{x["grams"]:,} g of protein ({x["servings"]} servings of {x["protein_per_serving_g"]} g)'
+    return f'{x["watt_hours"]:,} Wh'
+
+
+def per_txt(x):
+    return f'${x["per"]:.3f}/{UNIT[x["kind"]]}'
+
+
+for sec, allx in DATA.items():
+    kind = KIND[sec]
+    priced = sorted([y for y in allx if y.get("per") is not None], key=lambda y: y["per"])
+    for x in priced:
+        name = f'{x["brand"]} {x["name"]}'
+        path = prod_path(x)
+        unit_w = UNIT_WORD[kind]
+        group, glabel = peers(x, allx)
+        g_sorted = sorted(group, key=lambda y: y["per"])
+        rank_all = priced.index(x) + 1
+        rank_grp = g_sorted.index(x) + 1 if x in g_sorted else None
+        med = median([y["per"] for y in group if y is not x]) if len(group) > 1 else None
+        spec = {"bat": bat_spec, "pwr": pwr_spec}.get(kind, lambda y: f'{y["type"]}, {y["protein_per_serving_g"]} g protein per {y["serving_g"]} g scoop ({y["pct"]:.0f}%)')(x)
+        stock = AVAIL.get(x["availability"], "") if x.get("availability") else ""
+        title = f'{name} price per {UNIT[kind]}: {per_txt(x)}'
+        desc = (f'{name}: {money(x["price"])} for {size_of(x)}, so {per_txt(x)}. '
+                f'Ranked #{rank_all} of {len(priced)} {NOUN[kind][1]} we track by cost per {unit_w}.')
+        cmp_line = ""
+        if med:
+            diff = (x["per"] - med) / med * 100
+            cmp_line = (f'<p>Against other {e(glabel)} we track (typical cost <b>${med:.3f}/{UNIT[kind]}</b>), '
+                        f'this costs about <b>{abs(diff):.0f}% {"less" if diff < 0 else "more"}</b> per {unit_w}'
+                        + (f', ranking #{rank_grp} of {len(g_sorted)}.' if rank_grp else '.') + '</p>')
+        cheaper = [y for y in g_sorted if y["per"] < x["per"] and y.get("availability", "in") == "in" and y is not x][:3]
+        alt = ""
+        if cheaper:
+            alt = ('<h2>Cheaper per ' + unit_w + ' among ' + e(glabel) + '</h2><ul class="rel">' + "".join(
+                f'<li><a href="{prod_path(y)}">{e(y["brand"])} {e(y["name"])}</a>: {per_txt(y)} ({money(y["price"])})</li>'
+                for y in cheaper) + '</ul>')
+        in_guides = [g for g in GUIDES if any(y is x for y in g["items"])][:6]
+        rel = ('<h2>Where it appears</h2><ul class="rel">' + "".join(
+            f'<li><a href="/guides/{g["slug"]}">{e(g["h1"])}</a></li>' for g in in_guides) +
+            f'<li><a href="/{sec}">All {NOUN[kind][1]}, sortable</a></li></ul>')
+        qa = [(f'How much does the {name} cost per {unit_w}?',
+               f'{money(x["price"])} for {size_of(x)}, which is {per_txt(x)}, on {x.get("price_source") or x["brand"]}\'s site on {x.get("price_date", "")}.')]
+        if med:
+            qa.append((f'Is the {name} good value?',
+                       f'It costs {per_txt(x)}. The typical price among other {glabel} we track is ${med:.3f}/{UNIT[kind]}, '
+                       f'so it is about {abs(diff):.0f}% {"cheaper" if diff < 0 else "more expensive"} per {unit_w}.'))
+        if cheaper:
+            qa.append((f'What costs less per {unit_w} than the {name}?',
+                       "; ".join(f'{y["brand"]} {y["name"]} at {per_txt(y)}' for y in cheaper) + "."))
+        else:
+            qa.append((f'What costs less per {unit_w} than the {name}?',
+                       f'Nothing in stock among the {glabel} we track costs less per {unit_w}.'))
+        faq_html = ('<h2>Questions</h2><div class="faq">' + "".join(f'<h3>{e(q)}</h3><p>{e(a)}</p>' for q, a in qa) + "</div>")
+        ld = ld_tag([
+            {"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": f"{SITE}{path}", "dateModified": TODAY.isoformat()},
+            {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+                {"@type": "ListItem", "position": 2, "name": NOUN[kind][1].capitalize(), "item": f"{SITE}/{sec}"},
+                {"@type": "ListItem", "position": 3, "name": name, "item": f"{SITE}{path}"}]},
+            {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}])
+        deal = x.get("deal")
+        body = (f'<h1>{e(name)}: price per {e(UNIT[kind])}</h1>{share_row(path, title)}'
+                f'<p class="pick"><b>{money(x["price"])}</b> for {e(size_of(x))} = <b>{per_txt(x)}</b>'
+                f'{", about $" + format(x["per_25g"], ".2f") + " per 25 g of protein" if kind == "pro" else ""}.{" " + e(stock) + "." if stock else ""}</p>'
+                f'<p>{e(spec)}.</p>'
+                f'<p>Ranked <b>#{rank_all} of {len(priced)}</b> {e(NOUN[kind][1])} we track by cost per {unit_w}.</p>{cmp_line}'
+                + (deal_body(deal) if deal else "") +
+                f'<p><a class="btn" href="{e(x["url"])}" rel="nofollow sponsored">Check today\'s price at {e(x.get("price_source") or x["brand"])}</a></p>'
+                f'<p><small>Price checked {e(x.get("price_date", ""))} on {e(x.get("price_source") or x["brand"])}\'s own site. '
+                f'Prices change, so check before you buy.</small></p>'
+                f'{alt}{faq_html}{rel}')
+        write(PROD / f'{x["id"]}.html', HEAD.format(title=e(title), desc=e(desc), canon=SITE + path, ld=ld) + body + FOOT)
+        PRODUCTS.append(x["id"])
+
+
 # ---------------------------------------------------------------- header and dropdown menu, on every page
 
 NAV_START = [("/protein", "Protein"), ("/batteries", "Batteries"), ("/power", "Power stations")]
@@ -1240,7 +1332,7 @@ def header_html(current):
 
 HEADER_RE = re.compile(r"<header>.*?</header>", re.S)
 SHARE_JS = '<script src="/share.js" defer></script>'
-for f in sorted([*PUB.glob("*.html"), *OUT.glob("*.html"), *CMP.glob("*.html")]):
+for f in sorted([*PUB.glob("*.html"), *OUT.glob("*.html"), *CMP.glob("*.html"), *PROD.glob("*.html")]):
     rel = f.relative_to(PUB).with_suffix("").as_posix()
     if rel == "index":
         current = "/"
@@ -1258,10 +1350,11 @@ for f in sorted([*PUB.glob("*.html"), *OUT.glob("*.html"), *CMP.glob("*.html")])
         t = t.replace("</footer>", "</footer>\n" + SHARE_JS, 1)
     f.write_text(t)
 
+
 # ---------------------------------------------------------------- sitemap with real change dates
 
 paths = (["", "protein", "batteries", "power", "guides", "compare"] + [f'guides/{g["slug"]}' for g in GUIDES]
-         + [f'compare/{c["slug"]}' for c in COMPARE] + ["about", "privacy"])
+         + [f'compare/{c["slug"]}' for c in COMPARE] + [f"products/{i}" for i in PRODUCTS] + ["about", "privacy"])
 
 
 def file_for(p):
