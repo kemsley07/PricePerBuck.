@@ -1550,3 +1550,7 @@ for c in COMPARE:
 for sec, cs in DEAL.items():
     for i, c in cs.items():
         print(f"  {c['type']:5} {sec}: {i} ({c['pct']}% below)")
+
+# ---------------------------------------------------------------- owner dashboard data (src/owner_data.json)
+import runpy
+runpy.run_path(str(ROOT / "scripts" / "owner_data.py"), run_name="__main__")
