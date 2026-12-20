@@ -793,9 +793,9 @@ guide("cheapest-lithium-battery",
       qa=[("Where can I find the cheapest lithium battery?", f"The lowest price we found is the {_name(lo_b)} at {money(lo_b['price'])} from {lo_b.get('price_source') or lo_b['brand']}, checked {lo_b['price_date']}.")])
 
 guide("lithium-battery-prices",
-      "Lithium battery prices: 12V, 24V and 48V LiFePO4 price list",
+      "Lithium battery prices: 12V, 24V, 36V and 48V LiFePO4 price list",
       "Lithium battery prices",
-      "What 12V, 24V and 48V lithium (LiFePO4) batteries cost by size, from 50Ah to 280Ah, checked on each brand's site.",
+      f"What {', '.join(f'{v}V' for v in sorted({x['voltage'] for x in bat}))} lithium (LiFePO4) batteries cost by size, from {min(x['amp_hours'] for x in bat):g}Ah to {max(x['amp_hours'] for x in bat):g}Ah, checked on each brand's site.",
       bat, "bat",
       "<p>How much does a lithium battery cost? It depends mostly on size. Here is the price range for each "
       "voltage and capacity we track, then every model ranked by cost per watt-hour.</p>",
