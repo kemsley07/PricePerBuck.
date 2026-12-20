@@ -816,6 +816,20 @@ if b100:
           sticker_table(b100, "Cheapest 100Ah first"),
           q1="Which 100Ah lithium battery is the best value?")
 
+b24_100 = [x for x in bat if x["voltage"] == 24 and x["amp_hours"] == 100]
+if len(b24_100) >= 4:
+    guide("24v-100ah-lithium-battery-price",
+          "24V 100Ah lithium battery price: every model compared",
+          "24V 100Ah lithium battery price",
+          f"What a 24V 100Ah LiFePO4 battery costs from {', '.join(sorted({x['brand'] for x in b24_100}))}, cheapest first.",
+          b24_100, "bat",
+          f"<p>A 24V 100Ah lithium battery stores 2,560 Wh and costs from <b>{money(min(x['price'] for x in b24_100))}</b> to "
+          f"<b>{money(max(x['price'] for x in b24_100))}</b> in our latest check. They store the same energy, "
+          "so the differences are the BMS rating, cold-weather protection, Bluetooth and warranty.</p>",
+          sticker_table(b24_100, "Cheapest 24V 100Ah first"),
+          q1="Which 24V 100Ah lithium battery is the best value?",
+          qa=_range_qa(b24_100, "a 24V 100Ah lithium battery"))
+
 guide("cheapest-portable-power-station",
       "Cheapest portable power station (lowest prices, by size)",
       "Cheapest portable power station",
@@ -870,6 +884,37 @@ guide("cheapest-protein-powder",
       sticker_table(pro, "Lowest tub prices"),
       q1="Which protein powder is the cheapest per gram of protein?",
       qa=[("Where can I find the cheapest protein powder?", f"The lowest price we found is the {_name(lo_pr)} at {money(lo_pr['price'])} from {lo_pr.get('price_source') or lo_pr['brand']}, checked {lo_pr['price_date']}.")])
+
+conc = [x for x in pro if x["type"] == "Concentrate"]
+if len(conc) >= 4:
+    guide("cheapest-whey-concentrate-per-gram",
+          "Cheapest whey protein concentrate per gram of protein",
+          "Cheapest whey protein concentrate per gram",
+          "Whey protein concentrate powders ranked by cost per gram of protein.",
+          conc, "pro",
+          "<p>Concentrate keeps more of the lactose and fat than isolate, which is why it's usually the cheaper option per tub. "
+          "These are the whey concentrates we track, ranked by what one gram of protein costs.</p>")
+
+pro_priced = [x for x in pro if x.get("price") and x.get("servings")]
+by_serving = sorted(pro_priced, key=lambda x: x["price"] / x["servings"])
+serving_rows = "".join(
+    f'<tr><td>{i}</td><td><a href="/products/{x["id"]}">{e(_name(x))}</a>'
+    f'<small>{x["protein_per_serving_g"]} g protein/serving</small></td><td>{x["servings"]}</td>'
+    f'<td>{money(x["price"])}</td><td><b>${x["price"] / x["servings"]:.2f}</b></td></tr>'
+    for i, x in enumerate(by_serving, 1))
+serving_table = ('<h2>Cheapest per serving</h2><div class="tbl"><table><thead><tr><th>#</th><th>Product</th>'
+                  '<th>Servings</th><th>Tub price</th><th>$/serving</th></tr></thead><tbody>' + serving_rows + "</tbody></table></div>")
+lo_serv = by_serving[0]
+guide("protein-powder-price-per-serving",
+      "Protein powder price per serving (cheapest scoop, ranked)",
+      "Protein powder price per serving",
+      "Every protein powder we track ranked by price per serving, the number on the tub most people actually compare.",
+      pro, "pro",
+      f"<p>Per-gram-of-protein is the fairest comparison, but most people shopping on a budget just want to know what one scoop costs. "
+      f"The cheapest here is <b>{e(_name(lo_serv))}</b> at <b>${lo_serv['price'] / lo_serv['servings']:.2f}/serving</b> "
+      f"({lo_serv['protein_per_serving_g']} g protein per serving) — check the per-gram ranking too, since servings aren't a fixed size.</p>",
+      serving_table,
+      q1="Which protein powder is the cheapest per serving?")
 
 
 
