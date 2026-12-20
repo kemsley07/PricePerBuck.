@@ -692,6 +692,93 @@ def _pwr_size(x):
 
 lo_b, lo_p, lo_pr = _cheapest(bat), _cheapest(pwr), _cheapest(pro)
 
+
+def light_table(items, n=12):
+    """Power stations by watt-hours per pound, for carrying."""
+    r = sorted([x for x in items if x.get("weight_lb") and x.get("price")], key=lambda x: -x["watt_hours"] / x["weight_lb"])[:n]
+    rows = "".join(
+        f'<tr><td>{i}</td><td><a href="/products/{x["id"]}">{e(_name(x))}</a></td><td>{x["watt_hours"]:,.0f} Wh</td>'
+        f'<td>{x["weight_lb"]:g} lb</td><td><b>{x["watt_hours"] / x["weight_lb"]:.0f} Wh/lb</b></td><td>{money(x["price"])}</td></tr>'
+        for i, x in enumerate(r, 1))
+    return ('<h2>Most capacity per pound</h2><div class="tbl"><table><thead><tr><th>#</th><th>Power station</th><th>Battery</th>'
+            '<th>Weight</th><th>Wh per lb</th><th>Price</th></tr></thead><tbody>' + rows + "</tbody></table></div>")
+
+
+def _range_qa(items, what):
+    lo, hi = min(items, key=lambda x: x["price"]), max(items, key=lambda x: x["price"])
+    return [(f"How much does {what} cost?",
+             f"In our {month_of(items)} check, prices run from {money(lo['price'])} ({_name(lo)}) to "
+             f"{money(hi['price'])} ({_name(hi)}), on each brand's own site.")]
+
+
+# ---- use-case pages: what people search when they know the job, not the spec ----
+rv = [x for x in bat if x["voltage"] == 12 and x["amp_hours"] >= 100]
+if len(rv) >= 3:
+    guide("best-value-rv-lithium-battery",
+          "Best value RV lithium battery: 12V LiFePO4 100Ah and up compared",
+          "Best value RV lithium battery",
+          "12V lithium (LiFePO4) batteries of 100Ah and up for RV and camper house banks, ranked by price per watt-hour.",
+          rv, "bat",
+          "<p>Most RV and camper house banks run at 12V, so these are the 12V lithium batteries of 100Ah and more that we track. "
+          "Check that your converter or charger has a lithium (LiFePO4) charge setting before you switch from lead-acid.</p>",
+          price_bands(rv, _bat_size, "Price by size"),
+          q1="Which RV lithium battery is the best value per watt-hour?",
+          qa=_range_qa(rv, "a 12V RV lithium battery"))
+
+troll = [x for x in bat if x["voltage"] in (12, 24, 36)]
+if any(x["voltage"] == 36 for x in troll):
+    guide("trolling-motor-lithium-battery",
+          "Trolling motor lithium battery prices: 12V, 24V and 36V compared",
+          "Trolling motor lithium battery prices",
+          "12V, 24V and 36V lithium (LiFePO4) batteries for trolling motors, by price and by price per watt-hour.",
+          troll, "bat",
+          "<p>Trolling motors run at 12V, 24V or 36V, so start with your motor's voltage. One battery at the right voltage "
+          "saves wiring smaller ones in series. Here is what each voltage costs, then every option ranked "
+          "by cost per watt-hour.</p>",
+          price_bands(troll, lambda x: f'{x["voltage"]}V', "Price by voltage"),
+          q1="Which trolling motor lithium battery is the best value per watt-hour?",
+          qa=_range_qa(troll, "a lithium trolling motor battery"))
+
+solar = [x for x in bat if x["voltage"] in (24, 48)]
+if len(solar) >= 3:
+    guide("solar-battery-prices",
+          "Solar battery prices: 24V and 48V lithium batteries for solar storage",
+          "Solar battery prices",
+          "What 24V and 48V lithium (LiFePO4) batteries for solar systems cost, by size and by price per watt-hour.",
+          solar, "bat",
+          "<p>Most off-grid and backup solar systems above a few hundred watts run at 24V or 48V, so these are the batteries "
+          "at those voltages we track. Price ranges by size first, then every model ranked by cost per watt-hour.</p>",
+          price_bands(solar, _bat_size, "Price by size"),
+          q1="Which solar battery is the best value per watt-hour?",
+          qa=_range_qa(solar, "a 24V or 48V solar battery"))
+
+camp = [x for x in pwr if x["watt_hours"] <= 1100]
+if len(camp) >= 4:
+    guide("best-value-camping-power-station",
+          "Best value power station for camping: light and cheap per Wh",
+          "Best value power station for camping",
+          "Portable power stations up to about 1,100 Wh for camping, ranked by price per watt-hour, with the most capacity per pound.",
+          camp, "pwr",
+          "<p>For camping you carry it, so size and weight matter as much as price. These are the power stations up to about 1,100 Wh "
+          "we track: first the most capacity per pound, then every model ranked by cost per watt-hour.</p>",
+          light_table(camp),
+          q1="Which camping power station is the best value per watt-hour?",
+          qa=_range_qa(camp, "a camping power station"))
+
+fridge = [x for x in pwr if x.get("output_watts", 0) >= 1000 and x["watt_hours"] >= 1000]
+if len(fridge) >= 4:
+    guide("power-station-for-fridge",
+          "Power station to run a fridge: 1,000W+ models compared by price",
+          "Power station to run a fridge",
+          "Power stations with at least 1,000 W of AC output and 1,000 Wh of battery, ranked by price per watt-hour and per inverter watt.",
+          fridge, "pwr",
+          "<p>A fridge needs a steady few hundred watts and a short surge when its compressor starts, so check the running and "
+          "starting watts on your fridge's label. These power stations all have at least 1,000 W of AC output and 1,000 Wh of battery; "
+          "compare that with your fridge's label before you buy. Ranked by price per inverter watt, then by cost per watt-hour.</p>",
+          watt_table(fridge),
+          q1="Which power station for a fridge is the best value per watt-hour?",
+          qa=_range_qa(fridge, "a power station that can run a fridge"))
+
 guide("cheapest-lithium-battery",
       "Cheapest lithium battery: where to buy for less (12V, 24V, 48V)",
       "Cheapest lithium battery",
