@@ -839,7 +839,7 @@ HEAD = """<!DOCTYPE html>
 <header><a class="logo" href="/"><img src="/logo.svg" width="28" height="28" alt="">PricePerBuck</a><nav><a href="/protein">Protein</a><a href="/batteries">Batteries</a><a href="/power">Power stations</a><a href="/guides">Guides</a><a href="/about">About</a></nav></header>
 <main>"""
 FOOT = """</main>
-<footer><p>PricePerBuck may earn a commission from some links, at no extra cost to you.</p><p><a href="/privacy">Privacy</a></p></footer>
+<footer><p>PricePerBuck may earn a commission from some links, at no extra cost to you. As an Amazon Associate PricePerBuck earns from qualifying purchases.</p><p><a href="/privacy">Privacy</a></p></footer>
 <script src="/share.js" defer></script>
 <script>var vglnk={key:"73596690dd324bb75ec37dd99642105f"};(function(d,t){var s=d.createElement(t);s.async=true;s.src="https://cdn.viglink.com/api/vglnk.js";var r=d.getElementsByTagName(t)[0];r.parentNode.insertBefore(s,r);}(document,"script"));</script></body></html>"""
 
@@ -1438,7 +1438,9 @@ for sec, allx in DATA.items():
                 f'<p>{e(spec)}.</p>'
                 f'<p>Ranked <b>#{rank_all} of {len(priced)}</b> {e(NOUN[kind][1])} we track by cost per {unit_w}.</p>{cmp_line}'
                 + (deal_body(deal) if deal else "") +
-                f'<p><a class="btn" href="{e(x["url"])}" rel="nofollow sponsored">Check today\'s price at {e(x.get("price_source") or x["brand"])}</a></p>'
+                f'<p><a class="btn" href="{e(x["url"])}" rel="nofollow sponsored">Check today\'s price at {e(x.get("price_source") or x["brand"])}</a>'
+                + "".join(f' <a class="btn alt" href="{e(o["url"])}" rel="nofollow sponsored">Also on {e(o["store"])}</a>' for o in x.get("also", []))
+                + '</p>'
                 f'<p><small>Price checked {e(x.get("price_date", ""))} on {e(x.get("price_source") or x["brand"])}\'s own site. '
                 f'Prices change, so check before you buy.</small></p>'
                 f'{alt}{faq_html}{rel}')

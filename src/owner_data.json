@@ -1,9 +1,9 @@
 {
  "as_of": "2026-12-19",
  "broken_links": [],
- "external_links": 95,
+ "external_links": 197,
  "link_index": {
-  "amazon.com/s": "isopure-zero-carb-whey-isolate-3-lb",
+  "amazon.com/s": "jackery-explorer-300",
   "ankersolix.com/products/c1000-gen2": "anker-solix-c1000-gen-2",
   "ankersolix.com/products/c2000-gen2": "anker-solix-c2000-gen-2",
   "ankersolix.com/products/f3800": "anker-solix-f3800-plus",
@@ -115,7 +115,13 @@
  },
  "products": [
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Jackery+Explorer+300&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "Jackery",
@@ -135,7 +141,13 @@
    "url": "https://www.jackery.com/products/explorer-300-portable-power-station"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Jackery+Explorer+300D&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": false,
    "availability": "in",
    "brand": "Jackery",
@@ -157,7 +169,13 @@
    "url": "https://www.jackery.com/products/jackery-explorer-300d-portable-power-station"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Jackery+Explorer+300+v2&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "out",
    "brand": "Jackery",
@@ -177,7 +195,13 @@
    "url": "https://www.jackery.com/products/jackery-explorer-300-v2-portable-power-station"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Jackery+HomePower+1000+Plus+v2&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "Jackery",
@@ -197,7 +221,13 @@
    "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Jackery+Explorer+1000+v2&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "Jackery",
@@ -217,7 +247,13 @@
    "url": "https://www.jackery.com/products/jackery-explorer-1000-v2"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Jackery+Explorer+1500+v2&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "Jackery",
@@ -237,7 +273,13 @@
    "url": "https://www.jackery.com/products/jackery-explorer-1500-v2-portable-power-station"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Jackery+Explorer+1500+Ultra&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "Jackery",
@@ -257,7 +299,13 @@
    "url": "https://www.jackery.com/products/jackery-explorer-1500-ultra-portable-power-station"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Jackery+Explorer+2000+v2&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": false,
    "availability": "in",
    "brand": "Jackery",
@@ -279,7 +327,13 @@
    "url": "https://www.jackery.com/products/jackery-explorer-2000-v2-portable-power-station"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Jackery+HomePower+2000+Plus+v2&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "out",
    "brand": "Jackery",
@@ -299,7 +353,13 @@
    "url": "https://www.jackery.com/products/jackery-homepower-2000-plus-v2"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Jackery+HomePower+3600+Plus&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "out",
    "brand": "Jackery",
@@ -319,7 +379,13 @@
    "url": "https://www.jackery.com/products/jackery-homepower-3600-plus"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Jackery+Explorer+5000+Plus&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "out",
    "brand": "Jackery",
@@ -339,7 +405,13 @@
    "url": "https://www.jackery.com/products/jackery-explorer-5000-plus-series"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=EcoFlow+RIVER+520+Gen4&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "EcoFlow",
@@ -359,7 +431,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=59181&awinaffid=3187066&ued=https%3A%2F%2Fus.ecoflow.com%2Fproducts%2Friver-520-gen-4"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=EcoFlow+RIVER+260+Gen4&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "EcoFlow",
@@ -384,6 +462,11 @@
      "network": "Sovrn link",
      "store": "Walmart",
      "url": "https://sovrn.co/19wxaq9"
+    },
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=EcoFlow+DELTA+3+Classic&tag=priceperbuck-20"
     }
    ],
    "auto_check": true,
@@ -405,7 +488,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=59181&awinaffid=3187066&ued=https%3A%2F%2Fus.ecoflow.com%2Fproducts%2Fdelta-3-classic-portable-power-station"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=EcoFlow+DELTA+3+Plus&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "EcoFlow",
@@ -425,7 +514,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=59181&awinaffid=3187066&ued=https%3A%2F%2Fus.ecoflow.com%2Fproducts%2Fdelta-3-plus-portable-power-station"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=EcoFlow+DELTA+3+Max&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "EcoFlow",
@@ -445,7 +540,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=59181&awinaffid=3187066&ued=https%3A%2F%2Fus.ecoflow.com%2Fproducts%2Fecoflow-delta-3-max-portable-power-station-2048wh"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=EcoFlow+DELTA+3+Max+Plus&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "out",
    "brand": "EcoFlow",
@@ -465,7 +566,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=59181&awinaffid=3187066&ued=https%3A%2F%2Fus.ecoflow.com%2Fproducts%2Fecoflow-delta-3-max-plus-portable-power-station-2048wh"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=EcoFlow+DELTA+3000+Gen4&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "EcoFlow",
@@ -485,7 +592,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=59181&awinaffid=3187066&ued=https%3A%2F%2Fus.ecoflow.com%2Fproducts%2Fdelta-3000-gen4"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=EcoFlow+DELTA+3+Ultra&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "EcoFlow",
@@ -505,7 +618,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=59181&awinaffid=3187066&ued=https%3A%2F%2Fus.ecoflow.com%2Fproducts%2Fecoflow-delta-3-ultra-portable-power-station-3072wh"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Bluetti+Elite+100+mini&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "Bluetti",
@@ -525,7 +644,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=59271&awinaffid=3187066&ued=https%3A%2F%2Fwww.bluettipower.com%2Fproducts%2Felite-100-mini-portable-power-station"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Bluetti+Elite+100+V2&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "Bluetti",
@@ -545,7 +670,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=59271&awinaffid=3187066&ued=https%3A%2F%2Fwww.bluettipower.com%2Fproducts%2Felite-100-v2-portable-power-station"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Bluetti+AC180&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "Bluetti",
@@ -565,7 +696,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=59271&awinaffid=3187066&ued=https%3A%2F%2Fwww.bluettipower.com%2Fproducts%2Fac180"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Bluetti+FridgePower&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "Bluetti",
@@ -585,7 +722,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=59271&awinaffid=3187066&ued=https%3A%2F%2Fwww.bluettipower.com%2Fproducts%2Ffridgepower-battery-backup"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Bluetti+Elite+200+V2&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "Bluetti",
@@ -605,7 +748,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=59271&awinaffid=3187066&ued=https%3A%2F%2Fwww.bluettipower.com%2Fproducts%2Felite-200-v2-portable-power-station"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Bluetti+Apex+200&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "Bluetti",
@@ -625,7 +774,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=59271&awinaffid=3187066&ued=https%3A%2F%2Fwww.bluettipower.com%2Fproducts%2Fapex-200-expandable-power-station"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Bluetti+Elite+300&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "Bluetti",
@@ -645,7 +800,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=59271&awinaffid=3187066&ued=https%3A%2F%2Fwww.bluettipower.com%2Fproducts%2Felite-300-portable-power-station"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Bluetti+Elite+400&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "Bluetti",
@@ -665,7 +826,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=59271&awinaffid=3187066&ued=https%3A%2F%2Fwww.bluettipower.com%2Fproducts%2Felite-400-portable-power-station"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Bluetti+Apex+300+%2B+B300K&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": false,
    "availability": "in",
    "brand": "Bluetti",
@@ -687,7 +854,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=59271&awinaffid=3187066&ued=https%3A%2F%2Fwww.bluettipower.com%2Fproducts%2Fapex-300-home-battery-backup"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Anker+SOLIX+C1000+Gen+2&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": false,
    "availability": "in",
    "brand": "Anker",
@@ -709,7 +882,13 @@
    "url": "https://click.linksynergy.com/deeplink?id=wZAr8kD1EW4&mid=53552&murl=https%3A%2F%2Fwww.ankersolix.com%2Fproducts%2Fc1000-gen2"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Anker+SOLIX+C2000+Gen+2&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": false,
    "availability": "in",
    "brand": "Anker",
@@ -731,7 +910,13 @@
    "url": "https://click.linksynergy.com/deeplink?id=wZAr8kD1EW4&mid=53552&murl=https%3A%2F%2Fwww.ankersolix.com%2Fproducts%2Fc2000-gen2"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=EcoFlow+RIVER+2+Pro&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "EcoFlow",
@@ -751,7 +936,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=59181&awinaffid=3187066&ued=https%3A%2F%2Fus.ecoflow.com%2Fproducts%2Friver-2-pro-portable-power-station"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=EcoFlow+DELTA+3&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "EcoFlow",
@@ -771,7 +962,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=59181&awinaffid=3187066&ued=https%3A%2F%2Fus.ecoflow.com%2Fproducts%2Fdelta-3-portable-power-station"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=EcoFlow+RIVER+2+Max+500&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "EcoFlow",
@@ -791,7 +988,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=59181&awinaffid=3187066&ued=https%3A%2F%2Fus.ecoflow.com%2Fproducts%2Friver-2-max-500-portable-power-station"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=EcoFlow+DELTA+Pro+Ultra&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "EcoFlow",
@@ -811,7 +1014,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=59181&awinaffid=3187066&ued=https%3A%2F%2Fus.ecoflow.com%2Fproducts%2Fdelta-pro-ultra"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Bluetti+Elite+30+V2&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "Bluetti",
@@ -831,7 +1040,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=59271&awinaffid=3187066&ued=https%3A%2F%2Fwww.bluettipower.com%2Fproducts%2Felite-30-v2-portable-power-station"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Bluetti+Elite+30+mini&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "Bluetti",
@@ -851,7 +1066,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=59271&awinaffid=3187066&ued=https%3A%2F%2Fwww.bluettipower.com%2Fproducts%2Felite-30-mini-portable-power-station"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Bluetti+Elite+200+mini&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "Bluetti",
@@ -871,7 +1092,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=59271&awinaffid=3187066&ued=https%3A%2F%2Fwww.bluettipower.com%2Fproducts%2Felite-200-mini-portable-power-station"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Bluetti+Premium+100+V2&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": false,
    "availability": "in",
    "brand": "Bluetti",
@@ -893,7 +1120,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=59271&awinaffid=3187066&ued=https%3A%2F%2Fwww.bluettipower.com%2Fproducts%2Fbluetti-premium-100-v2-portable-power-station"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Anker+SOLIX+S2000&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": false,
    "availability": "in",
    "brand": "Anker",
@@ -915,7 +1148,13 @@
    "url": "https://click.linksynergy.com/deeplink?id=wZAr8kD1EW4&mid=53552&murl=https%3A%2F%2Fwww.ankersolix.com%2Fproducts%2Fs2000-portable-power-station"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Anker+SOLIX+F3800+Plus&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": false,
    "availability": "in",
    "brand": "Anker",
@@ -937,7 +1176,13 @@
    "url": "https://click.linksynergy.com/deeplink?id=wZAr8kD1EW4&mid=53552&murl=https%3A%2F%2Fwww.ankersolix.com%2Fproducts%2Ff3800"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=LiTime+12V+100Ah+Group24&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "LiTime",
@@ -957,7 +1202,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=71451&awinaffid=3187066&ued=https%3A%2F%2Fwww.litime.com%2Fproducts%2F12v-100ah-group-24-lithium-battery"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=LiTime+12V+100Ah+Group24+Smart&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "LiTime",
@@ -977,7 +1228,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=71451&awinaffid=3187066&ued=https%3A%2F%2Fwww.litime.com%2Fproducts%2F12v-100ah-group-24-smart-bluetooth"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=LiTime+12V+100Ah+ComFlex+Smart&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "LiTime",
@@ -997,7 +1254,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=71451&awinaffid=3187066&ued=https%3A%2F%2Fwww.litime.com%2Fproducts%2F12v-100ah-smart-comflex-battery"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=LiTime+12V+50Ah&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "LiTime",
@@ -1017,7 +1280,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=71451&awinaffid=3187066&ued=https%3A%2F%2Fwww.litime.com%2Fproducts%2Flitime-12v-50ah-lifepo4-lithium-ion-battery"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=LiTime+12V+200Ah+Smart&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "LiTime",
@@ -1037,7 +1306,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=71451&awinaffid=3187066&ued=https%3A%2F%2Fwww.litime.com%2Fproducts%2F12v-200ah-bluetooth-lithium-battery"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=LiTime+12V+230Ah+Smart&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "LiTime",
@@ -1057,7 +1332,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=71451&awinaffid=3187066&ued=https%3A%2F%2Fwww.litime.com%2Fproducts%2F12v-230ah-bluetooth-lithium-rv-battery"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=LiTime+24V+100Ah&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "LiTime",
@@ -1077,7 +1358,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=71451&awinaffid=3187066&ued=https%3A%2F%2Fwww.litime.com%2Fproducts%2Flitime-24v-100ah-lifepo4-lithium-battery"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=LiTime+24V+100Ah+Smart&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "LiTime",
@@ -1097,7 +1384,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=71451&awinaffid=3187066&ued=https%3A%2F%2Fwww.litime.com%2Fproducts%2Flitime-24v-100ah-lifepo4-rv-marine-battery-with-bluetooth"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=LiTime+24V+100Ah+Smart+ComFlex&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "LiTime",
@@ -1117,7 +1410,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=71451&awinaffid=3187066&ued=https%3A%2F%2Fwww.litime.com%2Fproducts%2F24v-100ah-smart-lifepo4-battery-victron-compatible"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=LiTime+48V+100Ah+GC+Smart&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "LiTime",
@@ -1137,7 +1436,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=71451&awinaffid=3187066&ued=https%3A%2F%2Fwww.litime.com%2Fproducts%2F48v-100ah-lithium-golf-cart-bluetooth-battery"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=LiTime+48V+100Ah+ComFlex+Smart&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "LiTime",
@@ -1157,7 +1462,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=71451&awinaffid=3187066&ued=https%3A%2F%2Fwww.litime.com%2Fproducts%2Flitime-48v-100ah-smart-comflex-lithium-battery"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Battle+Born+12V+100Ah&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "Battle Born",
@@ -1177,7 +1488,13 @@
    "url": "https://battlebornbatteries.com/products/100ah-12v-lifepo4-deep-cycle-battery"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Battle+Born+12V+100Ah+Smart&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "Battle Born",
@@ -1197,7 +1514,13 @@
    "url": "https://battlebornbatteries.com/products/100ah-12v-smart-lifepo4-deep-cycle-battery"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Battle+Born+12V+75Ah+Group+24&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "Battle Born",
@@ -1217,7 +1540,13 @@
    "url": "https://battlebornbatteries.com/products/75ah-12v-group-24-lifepo4-deep-cycle-battery"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Battle+Born+24V+50Ah&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "Battle Born",
@@ -1237,7 +1566,13 @@
    "url": "https://battlebornbatteries.com/products/50ah-24v-lifepo4-deep-cycle-battery"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Redodo+12V+100Ah+Ultra-Mini&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "Redodo",
@@ -1257,7 +1592,13 @@
    "url": "https://www.redodopower.com/products/redodo-ultra-mini-12v-100ah-bluetooth-small-lithium-battery-group-22nf-size"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Redodo+12V+100Ah+Group+24+Bluetooth&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "Redodo",
@@ -1277,7 +1618,13 @@
    "url": "https://www.redodopower.com/products/12v-100ah-group-24-battery-with-bluetooth"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Redodo+12V+165Ah+Group+31+Bluetooth&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "Redodo",
@@ -1297,7 +1644,13 @@
    "url": "https://www.redodopower.com/products/redodo-12v-165ah-group-31-bluetooth-lithium-battery"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Redodo+24V+100Ah&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "Redodo",
@@ -1317,7 +1670,13 @@
    "url": "https://www.redodopower.com/products/24v-100ah-lifepo4-battery"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Redodo+24V+200Ah&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "Redodo",
@@ -1337,7 +1696,13 @@
    "url": "https://www.redodopower.com/products/redodo-24v-200ah-lifepo4-battery-5-12kwh-5-12kw"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Epoch+12V+100Ah+Eco+Series&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": false,
    "availability": "preorder",
    "brand": "Epoch",
@@ -1359,7 +1724,13 @@
    "url": "https://www.epochbatteries.com/products/12v-100ah-group-24-lifepo4-battery"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Epoch+12V+314Ah+Eco+Series&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": false,
    "availability": "in",
    "brand": "Epoch",
@@ -1381,7 +1752,13 @@
    "url": "https://www.epochbatteries.com/products/12v-314ah-group-31-lifepo4-battery"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Epoch+48V+125Ah+Essential+Series&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": false,
    "availability": "in",
    "brand": "Epoch",
@@ -1403,7 +1780,13 @@
    "url": "https://www.epochbatteries.com/products/48v-125ah-lithium-battery"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=LiTime+12V+100Ah+Xtra-Mini+Smart&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "LiTime",
@@ -1423,7 +1806,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=71451&awinaffid=3187066&ued=https%3A%2F%2Fwww.litime.com%2Fproducts%2F12v-100ah-xtra-mini-bluetooth-small-lifepo4-battery"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=LiTime+12V+165Ah+Smart&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "LiTime",
@@ -1443,7 +1832,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=71451&awinaffid=3187066&ued=https%3A%2F%2Fwww.litime.com%2Fproducts%2F12v-165ah-bluetooth-lithium-battery"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=LiTime+12V+200Ah+Xtra+Mini+Group+31+Smart&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "LiTime",
@@ -1463,7 +1858,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=71451&awinaffid=3187066&ued=https%3A%2F%2Fwww.litime.com%2Fproducts%2F12v-200ah-xtra-mini-rv-lithium-battery"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=LiTime+12V+320Ah+Mini+Smart&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "LiTime",
@@ -1483,7 +1884,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=71451&awinaffid=3187066&ued=https%3A%2F%2Fwww.litime.com%2Fproducts%2F12v-320ah-mini-bluetooth-lithium-battery"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=LiTime+12V+100Ah+OBM+Smart&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "LiTime",
@@ -1503,7 +1910,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=71451&awinaffid=3187066&ued=https%3A%2F%2Fwww.litime.com%2Fproducts%2F12v-100ah-lithium-electric-outboard-motor-battery"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=LiTime+24V+60Ah+Group+24+Smart&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "LiTime",
@@ -1523,7 +1936,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=71451&awinaffid=3187066&ued=https%3A%2F%2Fwww.litime.com%2Fproducts%2F24v-60ah-trolling-motor-battery-with-bluetooth"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=LiTime+24V+100Ah+Group+31+Smart&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "LiTime",
@@ -1543,7 +1962,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=71451&awinaffid=3187066&ued=https%3A%2F%2Fwww.litime.com%2Fproducts%2F24v-100ah-group-31-marine-lithium-battery"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=LiTime+24V+230Ah+Group+8D&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "LiTime",
@@ -1563,7 +1988,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=71451&awinaffid=3187066&ued=https%3A%2F%2Fwww.litime.com%2Fproducts%2F24v-230ah-lithium-battery"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=LiTime+36V+50Ah+Smart&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "LiTime",
@@ -1583,7 +2014,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=71451&awinaffid=3187066&ued=https%3A%2F%2Fwww.litime.com%2Fproducts%2F36v-50ah-trolling-motor-bluetooth-battery"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=LiTime+36V+100Ah+Smart&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": "in",
    "brand": "LiTime",
@@ -1603,7 +2040,13 @@
    "url": "https://www.awin1.com/cread.php?awinmid=71451&awinaffid=3187066&ued=https%3A%2F%2Fwww.litime.com%2Fproducts%2F36v-100ah-bluetooth-marine-lifepo4-battery"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Optimum+Nutrition+Gold+Standard+100%25+Whey+5+lb&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": null,
    "brand": "Optimum Nutrition",
@@ -1623,7 +2066,13 @@
    "url": "https://www.optimumnutrition.com/en-us/products/gold-standard-100-whey-protein-powder"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Optimum+Nutrition+Gold+Standard+100%25+Whey+2+lb&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": null,
    "brand": "Optimum Nutrition",
@@ -1643,7 +2092,13 @@
    "url": "https://www.optimumnutrition.com/en-us/products/gold-standard-100-whey-protein-powder"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Dymatize+ISO100+Hydrolyzed+Whey+Isolate+5+lb&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": false,
    "availability": null,
    "brand": "Dymatize",
@@ -1671,7 +2126,7 @@
    "availability": null,
    "brand": "Isopure",
    "category": "Protein",
-   "direct": false,
+   "direct": true,
    "first_price": null,
    "history_points": 0,
    "id": "isopure-zero-carb-whey-isolate-3-lb",
@@ -1680,16 +2135,22 @@
     "weekly price check"
    ],
    "name": "Zero Carb Whey Isolate 3 lb",
-   "network": "Sovrn only",
+   "network": "Amazon Associates",
    "page": null,
    "price": null,
    "price_date": null,
    "price_source": null,
    "store": "amazon.com",
-   "url": "https://www.amazon.com/s?k=Isopure+Zero+Carb+3+lb"
+   "url": "https://www.amazon.com/s?k=Isopure+Zero+Carb+3+lb&tag=priceperbuck-20"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Naked+Nutrition+Naked+Whey+5+lb&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": null,
    "brand": "Naked Nutrition",
@@ -1709,7 +2170,13 @@
    "url": "https://nakednutrition.com/products/grass-fed-whey-protein-powder"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Naked+Nutrition+Naked+Whey+2+lb&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": null,
    "brand": "Naked Nutrition",
@@ -1729,7 +2196,13 @@
    "url": "https://nakednutrition.com/products/grass-fed-whey-protein-powder"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Optimum+Nutrition+Gold+Standard+100%25+Casein+4+lb&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": false,
    "availability": null,
    "brand": "Optimum Nutrition",
@@ -1751,7 +2224,13 @@
    "url": "https://www.optimumnutrition.com/en-us/products/gold-standard-100-casein-protein-powder"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Naked+Nutrition+Naked+Pea+5+lb+unflavored&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": null,
    "brand": "Naked Nutrition",
@@ -1771,7 +2250,13 @@
    "url": "https://nakednutrition.com/products/pea-protein-powder"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Naked+Nutrition+Naked+Pea+5+lb+vanilla&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": null,
    "brand": "Naked Nutrition",
@@ -1791,7 +2276,13 @@
    "url": "https://nakednutrition.com/products/vanilla-pea-protein-powder"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Orgain+Organic+Plant+Based+Protein+2.03+lb&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": null,
    "brand": "Orgain",
@@ -1811,7 +2302,13 @@
    "url": "https://orgain.com/products/organic-protein-plant-based-protein-powder-vanilla-bean"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Naked+Nutrition+Naked+Whey+1+lb&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": null,
    "brand": "Naked Nutrition",
@@ -1831,7 +2328,13 @@
    "url": "https://nakednutrition.com/products/grass-fed-whey-protein-powder"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Transparent+Labs+Whey+Protein+Isolate+2+lb&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": null,
    "brand": "Transparent Labs",
@@ -1851,7 +2354,13 @@
    "url": "https://www.transparentlabs.com/products/whey-protein-isolate"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Sunwarrior+Active+Protein+1+kg&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": false,
    "availability": null,
    "brand": "Sunwarrior",
@@ -1873,7 +2382,13 @@
    "url": "https://sunwarrior.com/products/active-protein"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Naked+Nutrition+Naked+Pea+2+lb+unflavored&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": null,
    "brand": "Naked Nutrition",
@@ -1893,7 +2408,13 @@
    "url": "https://nakednutrition.com/products/pea-protein-powder"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Naked+Nutrition+Naked+Pea+1+lb+unflavored&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": null,
    "brand": "Naked Nutrition",
@@ -1913,7 +2434,13 @@
    "url": "https://nakednutrition.com/products/pea-protein-powder"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Naked+Nutrition+Naked+Casein+5+lb+vanilla&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": null,
    "brand": "Naked Nutrition",
@@ -1933,7 +2460,13 @@
    "url": "https://nakednutrition.com/products/vanilla-casein-protein-powder"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Naked+Nutrition+Naked+Casein+2+lb+vanilla&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": null,
    "brand": "Naked Nutrition",
@@ -1953,7 +2486,13 @@
    "url": "https://nakednutrition.com/products/vanilla-casein-protein-powder"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Naked+Nutrition+Naked+Whey+Isolate+2+lb+unflavored&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": null,
    "brand": "Naked Nutrition",
@@ -1973,7 +2512,13 @@
    "url": "https://nakednutrition.com/products/grass-fed-whey-isolate-protein-powder"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Naked+Nutrition+Naked+Egg+White+Protein+3+lb&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": null,
    "brand": "Naked Nutrition",
@@ -1993,7 +2538,13 @@
    "url": "https://nakednutrition.com/products/egg-white-protein-powder"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Naked+Nutrition+Naked+Beef+Protein+Isolate+1+lb+unflavored&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": null,
    "brand": "Naked Nutrition",
@@ -2013,7 +2564,13 @@
    "url": "https://nakednutrition.com/products/unflavored-beef-protein-powder"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Naked+Nutrition+Naked+Goat+Whey+2+lb+vanilla&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": null,
    "brand": "Naked Nutrition",
@@ -2033,7 +2590,13 @@
    "url": "https://nakednutrition.com/products/vanilla-goat-whey-protein-powder"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Naked+Nutrition+Naked+Protein+1+lb&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": null,
    "brand": "Naked Nutrition",
@@ -2053,7 +2616,13 @@
    "url": "https://nakednutrition.com/products/protein-blend"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Naked+Nutrition+Naked+Pea+2+lb+vanilla&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": null,
    "brand": "Naked Nutrition",
@@ -2073,7 +2642,13 @@
    "url": "https://nakednutrition.com/products/vanilla-pea-protein-powder"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Naked+Nutrition+Naked+Pea+1+lb+vanilla&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": null,
    "brand": "Naked Nutrition",
@@ -2093,7 +2668,13 @@
    "url": "https://nakednutrition.com/products/vanilla-pea-protein-powder"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Transparent+Labs+Grass-Fed+Casein+30+servings+vanilla&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": null,
    "brand": "Transparent Labs",
@@ -2113,7 +2694,13 @@
    "url": "https://www.transparentlabs.com/products/casein-protein"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Transparent+Labs+Organic+Vegan+Protein+30+servings+chocolate&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": null,
    "brand": "Transparent Labs",
@@ -2133,7 +2720,13 @@
    "url": "https://www.transparentlabs.com/products/organic-vegan-protein-powder"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Orgain+Grass+Fed+Whey+Protein+24+oz+unflavored&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": null,
    "brand": "Orgain",
@@ -2153,7 +2746,13 @@
    "url": "https://orgain.com/products/unflavored-whey-protein-powder"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Orgain+Organic+Plant+Based+Protein+1.02+lb+vanilla&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": null,
    "brand": "Orgain",
@@ -2173,7 +2772,13 @@
    "url": "https://orgain.com/products/organic-protein-plant-based-protein-powder-vanilla-bean"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Orgain+Simple+Organic+Plant+Protein+1.25+lb+vanilla&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": null,
    "brand": "Orgain",
@@ -2193,7 +2798,13 @@
    "url": "https://orgain.com/products/simple-organic-plant-based-protein-powder-creamy-vanilla"
   },
   {
-   "also": [],
+   "also": [
+    {
+     "network": "Amazon Associates",
+     "store": "Amazon",
+     "url": "https://www.amazon.com/s?k=Sunwarrior+Organic+Pea+Protein+1220+g+unflavored&tag=priceperbuck-20"
+    }
+   ],
    "auto_check": true,
    "availability": null,
    "brand": "Sunwarrior",

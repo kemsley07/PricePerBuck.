@@ -15,7 +15,13 @@
   "check": {
    "url": "https://www.optimumnutrition.com/products/gold-standard-100-whey-protein-powder",
    "variant": "(5 lb)"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Optimum+Nutrition+Gold+Standard+100%25+Whey+5+lb&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Optimum Nutrition",
@@ -33,7 +39,13 @@
   "check": {
    "url": "https://www.optimumnutrition.com/products/gold-standard-100-whey-protein-powder",
    "variant": "(2 lb)"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Optimum+Nutrition+Gold+Standard+100%25+Whey+2+lb&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Dymatize",
@@ -43,7 +55,13 @@
   "serving_g": 30,
   "protein_per_serving_g": 25,
   "servings": 76,
-  "url": "https://dymatize.com/iso100"
+  "url": "https://dymatize.com/iso100",
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Dymatize+ISO100+Hydrolyzed+Whey+Isolate+5+lb&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Isopure",
@@ -53,7 +71,7 @@
   "serving_g": 31,
   "protein_per_serving_g": 25,
   "servings": 44,
-  "url": "https://www.amazon.com/s?k=Isopure+Zero+Carb+3+lb"
+  "url": "https://www.amazon.com/s?k=Isopure+Zero+Carb+3+lb&tag=priceperbuck-20"
  },
  {
   "brand": "Naked Nutrition",
@@ -70,7 +88,13 @@
   "check": {
    "url": "https://nakednutrition.com/products/grass-fed-whey-protein-powder",
    "variant": "5LB"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Naked+Nutrition+Naked+Whey+5+lb&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Naked Nutrition",
@@ -87,7 +111,13 @@
   "check": {
    "url": "https://nakednutrition.com/products/grass-fed-whey-protein-powder",
    "variant": "2LB"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Naked+Nutrition+Naked+Whey+2+lb&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Optimum Nutrition",
@@ -100,7 +130,13 @@
   "url": "https://www.optimumnutrition.com/en-us/products/gold-standard-100-casein-protein-powder",
   "price": 97.49,
   "price_date": "11 Dec 2026",
-  "price_source": "Optimum Nutrition"
+  "price_source": "Optimum Nutrition",
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Optimum+Nutrition+Gold+Standard+100%25+Casein+4+lb&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Naked Nutrition",
@@ -117,7 +153,13 @@
   "check": {
    "url": "https://nakednutrition.com/products/pea-protein-powder",
    "variant": "5LB"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Naked+Nutrition+Naked+Pea+5+lb+unflavored&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Naked Nutrition",
@@ -134,7 +176,13 @@
   "check": {
    "url": "https://nakednutrition.com/products/vanilla-pea-protein-powder",
    "variant": "5LB"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Naked+Nutrition+Naked+Pea+5+lb+vanilla&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Orgain",
@@ -152,7 +200,13 @@
   "check": {
    "url": "https://orgain.com/products/organic-protein-plant-based-protein-powder-vanilla-bean",
    "variant": "Vanilla Bean / 2.03lb Canister"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Orgain+Organic+Plant+Based+Protein+2.03+lb&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Naked Nutrition",
@@ -169,7 +223,13 @@
   "check": {
    "url": "https://nakednutrition.com/products/grass-fed-whey-protein-powder",
    "variant": "1LB"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Naked+Nutrition+Naked+Whey+1+lb&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Transparent Labs",
@@ -187,7 +247,13 @@
   "check": {
    "url": "https://www.transparentlabs.com/products/whey-protein-isolate",
    "variant": "2LB / Unflavored"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Transparent+Labs+Whey+Protein+Isolate+2+lb&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Sunwarrior",
@@ -201,7 +267,13 @@
   "price_date": "11 Dec 2026",
   "price_source": "Sunwarrior",
   "url": "https://sunwarrior.com/products/active-protein",
-  "note": "Out of stock at check; serving size worked out from 1000 g / 20"
+  "note": "Out of stock at check; serving size worked out from 1000 g / 20",
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Sunwarrior+Active+Protein+1+kg&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Naked Nutrition",
@@ -218,7 +290,13 @@
   "check": {
    "url": "https://nakednutrition.com/products/pea-protein-powder",
    "variant": "2LB"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Naked+Nutrition+Naked+Pea+2+lb+unflavored&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Naked Nutrition",
@@ -235,7 +313,13 @@
   "check": {
    "url": "https://nakednutrition.com/products/pea-protein-powder",
    "variant": "1LB"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Naked+Nutrition+Naked+Pea+1+lb+unflavored&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Naked Nutrition",
@@ -252,7 +336,13 @@
   "check": {
    "url": "https://nakednutrition.com/products/vanilla-casein-protein-powder",
    "variant": "5LB"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Naked+Nutrition+Naked+Casein+5+lb+vanilla&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Naked Nutrition",
@@ -269,7 +359,13 @@
   "check": {
    "url": "https://nakednutrition.com/products/vanilla-casein-protein-powder",
    "variant": "2LB"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Naked+Nutrition+Naked+Casein+2+lb+vanilla&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Naked Nutrition",
@@ -286,7 +382,13 @@
   "check": {
    "url": "https://nakednutrition.com/products/grass-fed-whey-isolate-protein-powder",
    "variant": "Default Title"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Naked+Nutrition+Naked+Whey+Isolate+2+lb+unflavored&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Naked Nutrition",
@@ -303,7 +405,13 @@
   "check": {
    "url": "https://nakednutrition.com/products/egg-white-protein-powder",
    "variant": "Default Title"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Naked+Nutrition+Naked+Egg+White+Protein+3+lb&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Naked Nutrition",
@@ -320,7 +428,13 @@
   "check": {
    "url": "https://nakednutrition.com/products/unflavored-beef-protein-powder",
    "variant": "Default Title"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Naked+Nutrition+Naked+Beef+Protein+Isolate+1+lb+unflavored&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Naked Nutrition",
@@ -337,7 +451,13 @@
   "check": {
    "url": "https://nakednutrition.com/products/vanilla-goat-whey-protein-powder",
    "variant": "Default Title"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Naked+Nutrition+Naked+Goat+Whey+2+lb+vanilla&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Naked Nutrition",
@@ -354,7 +474,13 @@
   "check": {
    "url": "https://nakednutrition.com/products/protein-blend",
    "variant": "1LB"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Naked+Nutrition+Naked+Protein+1+lb&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Naked Nutrition",
@@ -371,7 +497,13 @@
   "check": {
    "url": "https://nakednutrition.com/products/vanilla-pea-protein-powder",
    "variant": "2LB"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Naked+Nutrition+Naked+Pea+2+lb+vanilla&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Naked Nutrition",
@@ -388,7 +520,13 @@
   "check": {
    "url": "https://nakednutrition.com/products/vanilla-pea-protein-powder",
    "variant": "1LB"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Naked+Nutrition+Naked+Pea+1+lb+vanilla&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Transparent Labs",
@@ -405,7 +543,13 @@
   "check": {
    "url": "https://www.transparentlabs.com/products/casein-protein",
    "variant": "Vanilla"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Transparent+Labs+Grass-Fed+Casein+30+servings+vanilla&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Transparent Labs",
@@ -422,7 +566,13 @@
   "check": {
    "url": "https://www.transparentlabs.com/products/organic-vegan-protein-powder",
    "variant": "Chocolate"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Transparent+Labs+Organic+Vegan+Protein+30+servings+chocolate&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Orgain",
@@ -439,7 +589,13 @@
   "check": {
    "url": "https://orgain.com/products/unflavored-whey-protein-powder",
    "variant": "Unflavored / 24 oz pouch"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Orgain+Grass+Fed+Whey+Protein+24+oz+unflavored&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Orgain",
@@ -456,7 +612,13 @@
   "check": {
    "url": "https://orgain.com/products/organic-protein-plant-based-protein-powder-vanilla-bean",
    "variant": "Vanilla Bean / 1.02lb Canister"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Orgain+Organic+Plant+Based+Protein+1.02+lb+vanilla&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Orgain",
@@ -473,7 +635,13 @@
   "check": {
    "url": "https://orgain.com/products/simple-organic-plant-based-protein-powder-creamy-vanilla",
    "variant": "Creamy Vanilla / 1.25lb Canister"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Orgain+Simple+Organic+Plant+Protein+1.25+lb+vanilla&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Sunwarrior",
@@ -489,6 +657,12 @@
   "price_source": "Sunwarrior",
   "check": {
    "url": "https://sunwarrior.com/products/organic-pea-protein-powder-unflavored"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Sunwarrior+Organic+Pea+Protein+1220+g+unflavored&tag=priceperbuck-20"
+   }
+  ]
  }
 ]
