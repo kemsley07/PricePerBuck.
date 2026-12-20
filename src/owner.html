@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>PricePerBuck owner dashboard</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#16202a;--mut:#5f6b78;--line:#e3e7ec;--acc:#0b7a5a;--bad:#c0392b;--warn:#b7791f;--bar:#0b7a5a;--bar2:#9fd6c2}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1418;--card:#171e24;--ink:#e8edf2;--mut:#93a1ae;--line:#26313a;--acc:#3ccf9b;--bad:#ff7b6b;--warn:#f0b955;--bar:#3ccf9b;--bar2:#245c49}}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:2}
+h1{font-size:18px;margin:0}h2{font-size:15px;margin:0 0 10px}main{padding:16px 20px;max-width:1400px;margin:auto}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto}
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}.tile b{display:block;font-size:24px}.tile span{color:var(--mut);font-size:12px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}
+th{font-size:12px;color:var(--mut);cursor:pointer;user-select:none;position:sticky;top:0;background:var(--card)}td.wrap{white-space:normal}
+.num{text-align:right}.mut{color:var(--mut)}.bad{color:var(--bad)}.warn{color:var(--warn)}.ok{color:var(--acc)}
+.pill{display:inline-block;padding:1px 7px;border-radius:9px;font-size:12px;border:1px solid var(--line)}
+.pill.ok{border-color:var(--acc)}.pill.bad{border-color:var(--bad)}
+a{color:var(--acc)}input,select,button{font:inherit;padding:6px 9px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink)}
+button{cursor:pointer;background:var(--acc);color:#fff;border-color:var(--acc)}button.ghost{background:none;color:var(--ink);border-color:var(--line)}
+#gate{max-width:420px;margin:60px auto}#gate .card{display:grid;gap:10px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.scroll{max-height:520px;overflow:auto}svg text{fill:var(--mut);font-size:10px}.legend span{margin-right:12px;font-size:12px;color:var(--mut)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+ul.plain{margin:0;padding-left:18px}
+</style>
+</head>
+<body>
+<header>
+  <h1>PricePerBuck owner dashboard</h1>
+  <div class="row" id="controls" hidden>
+    <select id="days" aria-label="Period"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last 365 days</option></select>
+    <button type="button" class="ghost" id="reload">Refresh</button>
+    <button type="button" class="ghost" id="lock">Lock</button>
+  </div>
+</header>
+
+<div id="gate">
+  <div class="card">
+    <h2>Enter your owner key</h2>
+    <p class="mut" id="gatemsg">This is the OWNER_KEY secret you set on the priceperbuck Worker in Cloudflare.</p>
+    <form class="row" id="gateform"><input type="password" id="key" autocomplete="current-password" placeholder="Owner key" required style="flex:1"><button>Open</button></form>
+    <label class="row"><input type="checkbox" id="notme" checked> Don't count my own visits and clicks on this browser</label>
+  </div>
+</div>
+
+<main id="app" hidden></main>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const n = v => (v ?? 0).toLocaleString('en-US');
+  const money = v => v == null ? '<span class="bad">none</span>' : '$' + Number(v).toLocaleString('en-US', {minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2});
+  const STALE = 14;
+  let key = localStorage.getItem('ppb-owner-key') || '';
+
+  if (localStorage.getItem('ppb-owner') === '1') $('#notme').checked = true;
+  $('#notme').addEventListener('change', e => e.target.checked ? localStorage.setItem('ppb-owner', '1') : localStorage.removeItem('ppb-owner'));
+
+  $('#gateform').addEventListener('submit', e => { e.preventDefault(); key = $('#key').value.trim(); load(); });
+  $('#reload').addEventListener('click', () => load());
+  $('#days').addEventListener('change', () => load());
+  $('#lock').addEventListener('click', () => { localStorage.removeItem('ppb-owner-key'); key = ''; $('#app').hidden = true; $('#controls').hidden = true; $('#gate').hidden = false; });
+
+  async function load() {
+    if (!key) return;
+    if ($('#notme').checked) localStorage.setItem('ppb-owner', '1');
+    const r = await fetch('/api/owner?days=' + $('#days').value, { headers: { authorization: 'Bearer ' + key }, cache: 'no-store' });
+    const d = await r.json().catch(() => ({}));
+    if (r.status === 503 && d.setup) return gate('The dashboard is installed but no owner key is set yet. In Cloudflare, open Workers & Pages, then priceperbuck, then Settings, then Variables and Secrets, and add a Secret named OWNER_KEY.');
+    if (!r.ok) { localStorage.removeItem('ppb-owner-key'); return gate(d.error || ('Error ' + r.status)); }
+    localStorage.setItem('ppb-owner-key', key);
+    $('#gate').hidden = true; $('#controls').hidden = false; $('#app').hidden = false;
+    render(d);
+  }
+  function gate(msg) { $('#gate').hidden = false; $('#app').hidden = true; $('#controls').hidden = true; $('#gatemsg').textContent = msg; }
+
+  function table(id, cols, rows, opts = {}) {
+    const head = cols.map((c, i) => `<th data-i="${i}" class="${c.num ? 'num' : ''}">${esc(c.h)}</th>`).join('');
+    const body = rows.map(r => '<tr>' + cols.map(c => `<td class="${c.num ? 'num' : ''}${c.wrap ? ' wrap' : ''}">${c.f ? c.f(r) : esc(r[c.k])}</td>`).join('') + '</tr>').join('');
+    return `<div class="${opts.scroll ? 'scroll' : ''}"><table id="${id}"><thead><tr>${head}</tr></thead><tbody>${body || `<tr><td colspan="${cols.length}" class="mut">Nothing yet</td></tr>`}</tbody></table></div>`;
+  }
+
+  function sortable(el, cols, rows, redraw) {
+    let by = null, dir = 1;
+    el.addEventListener('click', e => {
+      const th = e.target.closest('th[data-i]'); if (!th) return;
+      const c = cols[+th.dataset.i]; const k = c.s || (r => r[c.k]);
+      dir = by === th.dataset.i ? -dir : (c.num ? -1 : 1); by = th.dataset.i;
+      rows.sort((a, b) => { const x = k(a), y = k(b); return (x == null) - (y == null) || (x > y ? dir : x < y ? -dir : 0); });
+      redraw();
+    });
+  }
+
+  function chart(daily, since, days) {
+    const map = Object.fromEntries(daily.map(d => [d.day, d]));
+    const list = [];
+    for (let i = days - 1; i >= 0; i--) { const day = new Date(Date.now() - i * 864e5).toISOString().slice(0, 10); list.push(map[day] || { day, views: 0, visits: 0, clicks: 0 }); }
+    const W = 900, H = 170, pad = 24, max = Math.max(1, ...list.map(d => d.views));
+    const bw = (W - pad) / list.length;
+    const bars = list.map((d, i) => {
+      const x = pad + i * bw, hv = (H - 30) * d.views / max, hs = (H - 30) * d.visits / max, hc = (H - 30) * d.clicks / max;
+      return `<g><title>${esc(d.day)}: ${d.visits} visits, ${d.views} page views, ${d.clicks} store clicks</title>
+        <rect x="${x + 1}" y="${H - 20 - hv}" width="${Math.max(1, bw - 2)}" height="${hv}" fill="var(--bar2)"/>
+        <rect x="${x + 1}" y="${H - 20 - hs}" width="${Math.max(1, bw - 2)}" height="${hs}" fill="var(--bar)"/>
+        ${d.clicks ? `<rect x="${x + bw / 2 - 2}" y="${H - 20 - hc}" width="4" height="${hc}" fill="var(--warn)"/>` : ''}</g>`;
+    }).join('');
+    const step = Math.ceil(list.length / 10);
+    const labels = list.map((d, i) => i % step ? '' : `<text x="${pad + i * bw}" y="${H - 6}">${esc(d.day.slice(5))}</text>`).join('');
+    return `<div class="legend"><span><i style="background:var(--bar)"></i>Visits</span><span><i style="background:var(--bar2)"></i>Page views</span><span><i style="background:var(--warn)"></i>Store clicks</span></div>
+      <svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Daily traffic"><text x="0" y="12">${max}</text>${bars}${labels}</svg>`;
+  }
+
+  function render(d) {
+    const { site, stats, awin, days } = d;
+    const P = site.products;
+    const byId = Object.fromEntries(P.map(p => [p.id, p]));
+    const clicks = Object.fromEntries(stats.clicks.map(c => [c.product, c.n]));
+    const allClicks = Object.fromEntries(stats.clicks_all_time.map(c => [c.product, c.n]));
+    const today = new Date();
+    for (const p of P) {
+      p.age = p.price_date ? Math.round((today - new Date(p.price_date + 'T12:00:00Z')) / 864e5) : null;
+      p.clicks = clicks[p.id] || 0; p.clicks_all = allClicks[p.id] || 0;
+    }
+    const sum = a => a.reduce((s, x) => s + (x.n ?? 0), 0);
+    const visits = sum(stats.sources), views = sum(stats.pages), totalClicks = sum(stats.clicks);
+    const direct = P.filter(p => p.direct).length;
+    const stale = P.filter(p => p.age == null || p.age > STALE);
+    const health = site.broken_links.length + site.pages.not_in_sitemap.length + site.pages.sitemap_dead.length;
+    const name = id => byId[id] ? `${esc(byId[id].brand)} ${esc(byId[id].name)}` : esc(id.replace(/^other:/, 'Other: '));
+    const counting = stats.counting_since ? `Counting since ${esc(stats.counting_since)}.` : 'No visits counted yet. Counting starts once this version is live.';
+
+    let awinHtml;
+    if (!awin.connected) awinHtml = `<p class="mut">Not connected. To see Awin's own clicks, sales and commission here, create an API token in Awin (your account menu, then API credentials) and add it in Cloudflare as a Secret named AWIN_TOKEN on the priceperbuck Worker.</p>`;
+    else if (awin.error) awinHtml = `<p class="bad">${esc(awin.error)}</p>`;
+    else {
+      const rows = (awin.rows || []).map(r => ({ name: r.advertiserName, clicks: r.clicks, sales: r.totalNo, value: r.totalValue, comm: r.totalComm, pend: r.pendingComm, cur: r.currency }));
+      awinHtml = table('awin', [{ h: 'Brand', k: 'name' }, { h: 'Clicks', k: 'clicks', num: 1 }, { h: 'Sales', k: 'sales', num: 1 }, { h: 'Sale value', num: 1, f: r => esc(r.value) + ' ' + esc(r.cur || '') }, { h: 'Commission', num: 1, f: r => esc(r.comm) + ' ' + esc(r.cur || '') }, { h: 'Pending', num: 1, f: r => esc(r.pend) }], rows);
+    }
+
+    $('#app').innerHTML = `
+      <p class="mut">${counting} Product data as of ${esc(site.as_of)}. Visits and clicks are counted by the site itself, without bots and without your own browser once you tick the box.</p>
+      <div class="tiles">
+        <div class="tile"><b>${n(visits)}</b><span>Visits, last ${days} days</span></div>
+        <div class="tile"><b>${n(views)}</b><span>Page views</span></div>
+        <div class="tile"><b>${n(totalClicks)}</b><span>Clicks out to stores</span></div>
+        <div class="tile"><b>${P.length}</b><span>Products</span></div>
+        <div class="tile"><b class="${direct < P.length ? 'warn' : 'ok'}">${direct}</b><span>With a direct affiliate link</span></div>
+        <div class="tile"><b class="${stale.length ? 'warn' : 'ok'}">${stale.length}</b><span>Prices older than ${STALE} days</span></div>
+        <div class="tile"><b>${n(site.pages.total)}</b><span>Pages (${n(site.pages.sitemap_urls)} in sitemap)</span></div>
+        <div class="tile"><b class="${health ? 'bad' : 'ok'}">${health}</b><span>Site problems found</span></div>
+      </div>
+      <div class="card" style="margin-bottom:14px"><h2>Traffic by day</h2>${chart(stats.daily, stats.since, days)}</div>
+      <div class="grid">
+        <div class="card"><h2>Where visitors came from</h2>${table('src', [{ h: 'Source', k: 'source' }, { h: 'Visits', k: 'n', num: 1 }], stats.sources, { scroll: 1 })}</div>
+        <div class="card"><h2>Top pages</h2>${table('pg', [{ h: 'Page', f: r => `<a href="${esc(r.path)}" target="_blank" rel="noopener">${esc(r.path)}</a>` }, { h: 'Views', k: 'n', num: 1 }], stats.pages, { scroll: 1 })}</div>
+        <div class="card"><h2>Countries</h2>${table('cc', [{ h: 'Country', k: 'cc' }, { h: 'Visits', k: 'n', num: 1 }], stats.countries, { scroll: 1 })}</div>
+      </div>
+      <div class="grid">
+        <div class="card"><h2>Store clicks by product</h2>${table('clk', [{ h: 'Product', f: r => name(r.product) }, { h: 'Clicks', k: 'n', num: 1 }], stats.clicks, { scroll: 1 })}</div>
+        <div class="card"><h2>Latest store clicks</h2>${table('rc', [{ h: 'When', f: r => esc(new Date(r.ts).toLocaleString()) }, { h: 'Product', f: r => name(r.product) }, { h: 'From page', k: 'page' }, { h: 'Country', k: 'cc' }], stats.recent_clicks, { scroll: 1 })}</div>
+        <div class="card"><h2>Awin (clicks, sales, commission)</h2>${awinHtml}</div>
+      </div>
+      <div class="card" style="margin-bottom:14px">
+        <div class="row" style="justify-content:space-between"><h2>Products</h2>
+          <div class="row"><input id="q" placeholder="Search" aria-label="Search products">
+          <select id="fc" aria-label="Category"><option value="">All categories</option>${[...new Set(P.map(p => p.category))].map(c => `<option>${esc(c)}</option>`).join('')}</select>
+          <select id="fl" aria-label="Link"><option value="">All links</option><option value="direct">Direct affiliate link</option><option value="sovrn">Sovrn only</option><option value="stale">Price older than ${STALE} days</option><option value="manual">No weekly price check</option><option value="clicked">Clicked</option></select></div></div>
+        <div id="prods"></div>
+      </div>
+      <div class="grid">
+        <div class="card"><h2>Site health</h2>${healthHtml(site, stale)}</div>
+        <div class="card"><h2>Recent site updates</h2><div id="gh" class="mut">Loading from GitHub…</div></div>
+        <div class="card"><h2>Other dashboards</h2><ul class="plain">
+          <li><a href="https://dash.cloudflare.com/?to=/:account/web-analytics" target="_blank" rel="noopener">Cloudflare Web Analytics</a></li>
+          <li><a href="https://search.google.com/search-console?resource_id=sc-domain:priceperbuck.com" target="_blank" rel="noopener">Google Search Console</a></li>
+          <li><a href="https://www.bing.com/webmasters/home?siteUrl=https://priceperbuck.com/" target="_blank" rel="noopener">Bing Webmaster Tools</a></li>
+          <li><a href="https://ui.awin.com/" target="_blank" rel="noopener">Awin</a></li>
+          <li><a href="https://rakutenadvertising.com/" target="_blank" rel="noopener">Rakuten Advertising</a></li>
+          <li><a href="https://commerce.sovrn.com/" target="_blank" rel="noopener">Sovrn Commerce</a></li>
+          <li><a href="https://members.cj.com/" target="_blank" rel="noopener">CJ</a></li>
+          <li><a href="https://github.com/kemsley07/priceperbuck./actions" target="_blank" rel="noopener">GitHub price checks and builds</a></li>
+        </ul></div>
+      </div>`;
+
+    const cols = [
+      { h: 'Category', k: 'category' },
+      { h: 'Product', s: p => (p.brand + ' ' + p.name).toLowerCase(), f: p => p.page ? `<a href="${esc(p.page)}" target="_blank" rel="noopener">${esc(p.brand)} ${esc(p.name)}</a>` : `${esc(p.brand)} ${esc(p.name)} <span class="mut">(no page)</span>` },
+      { h: 'Price', k: 'price', num: 1, f: p => money(p.price) },
+      { h: 'Price checked', s: p => p.age, f: p => p.price_date ? `<span class="${p.age > STALE ? 'warn' : ''}">${esc(p.price_date)}</span> <span class="mut">(${p.age}d)</span>` : '<span class="bad">never</span>' },
+      { h: 'Weekly check', s: p => p.auto_check, f: p => p.auto_check ? '<span class="ok">yes</span>' : '<span class="warn">no</span>' },
+      { h: 'Link', s: p => p.network, f: p => `<span class="pill ${p.direct ? 'ok' : 'bad'}">${esc(p.network)}</span>` + (p.also.length ? ' <span class="mut">+ ' + p.also.map(a => esc(a.store) + ' (' + esc(a.network) + ')').join(', ') + '</span>' : '') },
+      { h: 'Store', s: p => p.store, f: p => p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.store)}</a>` : '<span class="bad">no link</span>' },
+      { h: `Clicks (${days}d)`, k: 'clicks', num: 1 },
+      { h: 'Clicks (all)', k: 'clicks_all', num: 1 },
+      { h: 'Stock', k: 'availability' },
+      { h: 'Missing', f: p => p.missing.length ? `<span class="warn">${esc(p.missing.join(', '))}</span>` : '', s: p => p.missing.length },
+    ];
+    const rows = P.slice();
+    const draw = () => {
+      const q = $('#q').value.toLowerCase(), fc = $('#fc').value, fl = $('#fl').value;
+      const shown = rows.filter(p => (!q || (p.brand + ' ' + p.name + ' ' + p.store).toLowerCase().includes(q)) && (!fc || p.category === fc) &&
+        (!fl || (fl === 'direct' && p.direct) || (fl === 'sovrn' && !p.direct) || (fl === 'stale' && (p.age == null || p.age > STALE)) || (fl === 'manual' && !p.auto_check) || (fl === 'clicked' && p.clicks_all)));
+      $('#prods').innerHTML = `<p class="mut">${shown.length} of ${rows.length} products. Click a column to sort.</p>` + table('pt', cols, shown, { scroll: 1 });
+    };
+    draw();
+    for (const id of ['#q', '#fc', '#fl']) $(id).addEventListener('input', draw);
+    sortable($('#prods'), cols, rows, draw);
+    github();
+  }
+
+  function healthHtml(site, stale) {
+    const li = [];
+    const b = site.broken_links;
+    li.push(b.length ? `<li class="bad">${b.length} broken internal links:<ul>${b.slice(0, 20).map(x => `<li>${esc(x.page)} → ${esc(x.link)} (${esc(x.why)})</li>`).join('')}</ul></li>` : '<li class="ok">No broken internal links</li>');
+    li.push(site.pages.not_in_sitemap.length ? `<li class="warn">Pages missing from the sitemap: ${site.pages.not_in_sitemap.map(esc).join(', ')}</li>` : '<li class="ok">Every page is in the sitemap</li>');
+    li.push(site.pages.sitemap_dead.length ? `<li class="bad">Sitemap lists pages that don't exist: ${site.pages.sitemap_dead.map(esc).join(', ')}</li>` : '<li class="ok">Every sitemap address has a page</li>');
+    const noPrice = site.products.filter(p => p.price == null);
+    li.push(noPrice.length ? `<li class="warn">${noPrice.length} products have no price, so they have no page and don't rank: ${noPrice.map(p => esc(p.brand + ' ' + p.name)).join(', ')}</li>` : '<li class="ok">Every product has a price</li>');
+    const manual = site.products.filter(p => !p.auto_check);
+    li.push(manual.length ? `<li class="warn">${manual.length} products are not in the weekly price check, so their prices only change by hand</li>` : '<li class="ok">Every product is in the weekly price check</li>');
+    li.push(stale.length ? `<li class="warn">${stale.length} prices are older than ${STALE} days</li>` : `<li class="ok">Every price was checked in the last ${STALE} days</li>`);
+    const sovrn = site.products.filter(p => !p.direct);
+    const brands = {}; for (const p of sovrn) brands[p.brand] = (brands[p.brand] || 0) + 1;
+    li.push(sovrn.length ? `<li class="warn">${sovrn.length} products rely on Sovrn's script for commission: ${Object.entries(brands).map(([k, v]) => esc(k) + ' ' + v).join(', ')}</li>` : '<li class="ok">Every product has a direct affiliate link</li>');
+    li.push(`<li class="mut">Pages: ${Object.entries(site.pages.by_type).map(([k, v]) => esc(k) + ' ' + v).join(', ')}. ${n(site.external_links)} different store links.</li>`);
+    li.push('<li class="mut">Google indexing status is only in Search Console (link below).</li>');
+    return `<ul class="plain">${li.join('')}</ul>`;
+  }
+
+  async function github() {
+    try {
+      const r = await fetch('https://api.github.com/repos/kemsley07/priceperbuck./actions/runs?per_page=8');
+      const j = await r.json();
+      $('#gh').innerHTML = '<ul class="plain">' + (j.workflow_runs || []).map(w =>
+        `<li><span class="${w.conclusion === 'success' ? 'ok' : w.conclusion ? 'bad' : 'warn'}">${esc(w.conclusion || w.status)}</span> ${esc(w.name)}, ${esc(new Date(w.created_at).toLocaleString())}</li>`).join('') + '</ul>';
+    } catch { $('#gh').textContent = "Couldn't reach GitHub."; }
+  }
+
+  if (key) load();
+})();
+</script>
+</body>
+</html>

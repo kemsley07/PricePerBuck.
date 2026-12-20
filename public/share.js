@@ -104,3 +104,23 @@
     for (const d of dds) if (d.open) { d.open = false; d.querySelector('summary').focus(); }
   });
 })();
+
+// Visit and store-click counts for the site owner's dashboard. No cookies and nothing about
+// you is stored: just the page, the site that sent you and your country, added up by day.
+// The owner can switch counting off for their own browser on the dashboard.
+(() => {
+  try { if (localStorage.getItem('ppb-owner') === '1') return; } catch {}
+  if (!navigator.sendBeacon || location.pathname.startsWith('/owner')) return;
+  const send = (u, d) => { try { navigator.sendBeacon(u, JSON.stringify(d)); } catch {} };
+  send('/api/hit', { p: location.pathname, r: document.referrer });
+  const out = e => {
+    if (e.type === 'auxclick' && e.button !== 1) return;
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a || !/^https?:/.test(a.href) || a.host === location.host) return;
+    if (a.closest('.share-menu')) return;
+    const row = a.closest('[data-id]');
+    send('/api/click', { h: a.href, p: location.pathname, id: row ? row.dataset.id : '' });
+  };
+  document.addEventListener('click', out, true);
+  document.addEventListener('auxclick', out, true);
+})();
