@@ -24,7 +24,13 @@
   "check": {
    "url": "https://www.litime.com/products/12v-100ah-group-24-lithium-battery",
    "variant": "1 PACK"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=LiTime+12V+100Ah+Group24&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "LiTime",
@@ -52,7 +58,13 @@
   "check": {
    "url": "https://www.litime.com/products/12v-100ah-group-24-smart-bluetooth",
    "variant": "1 PACK"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=LiTime+12V+100Ah+Group24+Smart&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "LiTime",
@@ -79,7 +91,13 @@
   "check": {
    "url": "https://www.litime.com/products/12v-100ah-smart-comflex-battery",
    "variant": "1 Pack"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=LiTime+12V+100Ah+ComFlex+Smart&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "LiTime",
@@ -104,7 +122,13 @@
   "check": {
    "url": "https://www.litime.com/products/litime-12v-50ah-lifepo4-lithium-ion-battery",
    "variant": "1 Pack 12V 50Ah"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=LiTime+12V+50Ah&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "LiTime",
@@ -130,7 +154,13 @@
   "check": {
    "url": "https://www.litime.com/products/12v-200ah-bluetooth-lithium-battery",
    "variant": "1 Pack"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=LiTime+12V+200Ah+Smart&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "LiTime",
@@ -156,7 +186,13 @@
   "check": {
    "url": "https://www.litime.com/products/12v-230ah-bluetooth-lithium-rv-battery",
    "variant": "1 Pack"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=LiTime+12V+230Ah+Smart&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "LiTime",
@@ -180,7 +216,13 @@
   "check": {
    "url": "https://www.litime.com/products/litime-24v-100ah-lifepo4-lithium-battery",
    "variant": "1 Pack 24V 100Ah"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=LiTime+24V+100Ah&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "LiTime",
@@ -200,7 +242,13 @@
   "check": {
    "url": "https://www.litime.com/products/litime-24v-100ah-lifepo4-rv-marine-battery-with-bluetooth",
    "variant": "1 Pack 24V 100Ah Bluetooth"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=LiTime+24V+100Ah+Smart&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "LiTime",
@@ -225,7 +273,13 @@
   "check": {
    "url": "https://www.litime.com/products/24v-100ah-smart-lifepo4-battery-victron-compatible",
    "variant": "1 Pack"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=LiTime+24V+100Ah+Smart+ComFlex&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "LiTime",
@@ -250,7 +304,13 @@
   "check": {
    "url": "https://www.litime.com/products/48v-100ah-lithium-golf-cart-bluetooth-battery",
    "variant": "1 Pack 51.2V 100Ah"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=LiTime+48V+100Ah+GC+Smart&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "LiTime",
@@ -270,7 +330,13 @@
   "check": {
    "url": "https://www.litime.com/products/litime-48v-100ah-smart-comflex-lithium-battery",
    "variant": "1 Pack 51.2V 100 COM"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=LiTime+48V+100Ah+ComFlex+Smart&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Battle Born",
@@ -297,7 +363,13 @@
   "check": {
    "url": "https://battlebornbatteries.com/products/100ah-12v-lifepo4-deep-cycle-battery",
    "variant": "Non-Heated / Standard"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Battle+Born+12V+100Ah&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Battle Born",
@@ -316,7 +388,13 @@
   "check": {
    "url": "https://battlebornbatteries.com/products/100ah-12v-smart-lifepo4-deep-cycle-battery",
    "variant": "Non-Heated / Smart"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Battle+Born+12V+100Ah+Smart&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Battle Born",
@@ -340,7 +418,13 @@
   "check": {
    "url": "https://battlebornbatteries.com/products/75ah-12v-group-24-lifepo4-deep-cycle-battery",
    "variant": "Non-Heated"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Battle+Born+12V+75Ah+Group+24&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Battle Born",
@@ -363,7 +447,13 @@
   "check": {
    "url": "https://battlebornbatteries.com/products/50ah-24v-lifepo4-deep-cycle-battery",
    "variant": "Non-Heated"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Battle+Born+24V+50Ah&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Redodo",
@@ -383,7 +473,13 @@
   "check": {
    "url": "https://www.redodopower.com/products/redodo-ultra-mini-12v-100ah-bluetooth-small-lithium-battery-group-22nf-size",
    "variant": "1 pack"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Redodo+12V+100Ah+Ultra-Mini&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Redodo",
@@ -406,7 +502,13 @@
   "check": {
    "url": "https://www.redodopower.com/products/12v-100ah-group-24-battery-with-bluetooth",
    "variant": "1 Pack"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Redodo+12V+100Ah+Group+24+Bluetooth&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Redodo",
@@ -431,7 +533,13 @@
   "check": {
    "url": "https://www.redodopower.com/products/redodo-12v-165ah-group-31-bluetooth-lithium-battery",
    "variant": "1 Pack"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Redodo+12V+165Ah+Group+31+Bluetooth&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Redodo",
@@ -456,7 +564,13 @@
   "check": {
    "url": "https://www.redodopower.com/products/24v-100ah-lifepo4-battery",
    "variant": "1 Pack"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Redodo+24V+100Ah&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Redodo",
@@ -475,7 +589,13 @@
   "check": {
    "url": "https://www.redodopower.com/products/redodo-24v-200ah-lifepo4-battery-5-12kwh-5-12kw",
    "variant": "1 Pack"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Redodo+24V+200Ah&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Epoch",
@@ -500,7 +620,13 @@
   "low_temp_cutoff": true,
   "ip": "IP54",
   "warranty_years": 6,
-  "availability": "preorder"
+  "availability": "preorder",
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Epoch+12V+100Ah+Eco+Series&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Epoch",
@@ -524,7 +650,13 @@
   "low_temp_cutoff": true,
   "ip": "IP54",
   "warranty_years": 6,
-  "availability": "in"
+  "availability": "in",
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Epoch+12V+314Ah+Eco+Series&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Epoch",
@@ -548,7 +680,13 @@
   "ip": "IP54",
   "comms": "Victron CAN / RS485",
   "warranty_years": 11,
-  "availability": "in"
+  "availability": "in",
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Epoch+48V+125Ah+Essential+Series&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "LiTime",
@@ -575,7 +713,13 @@
   "bms_a": 100,
   "bluetooth": true,
   "low_temp_cutoff": true,
-  "heated": false
+  "heated": false,
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=LiTime+12V+100Ah+Xtra-Mini+Smart&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "LiTime",
@@ -602,7 +746,13 @@
   "bluetooth": true,
   "low_temp_cutoff": true,
   "heated": false,
-  "ip": "IP65"
+  "ip": "IP65",
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=LiTime+12V+165Ah+Smart&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "LiTime",
@@ -628,7 +778,13 @@
   "weight_lb": 44.5,
   "bms_a": 200,
   "bluetooth": true,
-  "ip": "IP65"
+  "ip": "IP65",
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=LiTime+12V+200Ah+Xtra+Mini+Group+31+Smart&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "LiTime",
@@ -655,7 +811,13 @@
   "bms_a": 200,
   "bluetooth": true,
   "heated": false,
-  "ip": "IP65"
+  "ip": "IP65",
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=LiTime+12V+320Ah+Mini+Smart&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "LiTime",
@@ -682,7 +844,13 @@
   "bms_a": 100,
   "bluetooth": true,
   "low_temp_cutoff": true,
-  "ip": "IP65"
+  "ip": "IP65",
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=LiTime+12V+100Ah+OBM+Smart&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "LiTime",
@@ -708,7 +876,13 @@
   "bms_a": 60,
   "bluetooth": true,
   "low_temp_cutoff": true,
-  "ip": "IP65"
+  "ip": "IP65",
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=LiTime+24V+60Ah+Group+24+Smart&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "LiTime",
@@ -734,7 +908,13 @@
   "bluetooth": true,
   "low_temp_cutoff": true,
   "heated": false,
-  "ip": "IP65"
+  "ip": "IP65",
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=LiTime+24V+100Ah+Group+31+Smart&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "LiTime",
@@ -755,7 +935,13 @@
   "bms_a": 200,
   "bluetooth": false,
   "heated": false,
-  "ip": "IP65"
+  "ip": "IP65",
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=LiTime+24V+230Ah+Group+8D&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "LiTime",
@@ -782,7 +968,13 @@
   "bms_a": 50,
   "bluetooth": true,
   "low_temp_cutoff": true,
-  "ip": "IP65"
+  "ip": "IP65",
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=LiTime+36V+50Ah+Smart&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "LiTime",
@@ -802,6 +994,12 @@
   },
   "bms_a": 100,
   "bluetooth": true,
-  "ip": "IP65"
+  "ip": "IP65",
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=LiTime+36V+100Ah+Smart&tag=priceperbuck-20"
+   }
+  ]
  }
 ]

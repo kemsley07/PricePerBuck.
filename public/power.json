@@ -19,7 +19,13 @@
   "check": {
    "url": "https://www.jackery.com/products/explorer-300-portable-power-station",
    "variant": "Explorer 300 Portable Power Station"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Jackery+Explorer+300&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Jackery",
@@ -34,7 +40,13 @@
   "chemistry": "LiFePO4",
   "warranty_years": 5,
   "warranty_note": "3 + 2 with registration",
-  "availability": "in"
+  "availability": "in",
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Jackery+Explorer+300D&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Jackery",
@@ -59,7 +71,13 @@
   "check": {
    "url": "https://www.jackery.com/products/jackery-explorer-300-v2-portable-power-station",
    "variant": "Explorer 300 v2 Portable Power Station"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Jackery+Explorer+300+v2&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Jackery",
@@ -77,7 +95,13 @@
   "check": {
    "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
    "variant": "White / HomePower 1000 Plus v2"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Jackery+HomePower+1000+Plus+v2&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Jackery",
@@ -103,7 +127,13 @@
   "check": {
    "url": "https://www.jackery.com/products/jackery-explorer-1000-v2",
    "variant": "Black / Explorer 1000 v2 Portable Power Station"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Jackery+Explorer+1000+v2&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Jackery",
@@ -121,7 +151,13 @@
   "check": {
    "url": "https://www.jackery.com/products/jackery-explorer-1500-v2-portable-power-station",
    "variant": "Explorer 1500 v2 Portable Power Station"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Jackery+Explorer+1500+v2&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Jackery",
@@ -141,7 +177,13 @@
   "check": {
    "url": "https://www.jackery.com/products/jackery-explorer-1500-ultra-portable-power-station",
    "variant": "Explorer 1500 Ultra Portable Power Station"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Jackery+Explorer+1500+Ultra&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Jackery",
@@ -156,7 +198,13 @@
   "chemistry": "LiFePO4",
   "warranty_years": 5,
   "warranty_note": "3 + 2 with registration",
-  "availability": "in"
+  "availability": "in",
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Jackery+Explorer+2000+v2&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Jackery",
@@ -174,7 +222,13 @@
   "check": {
    "url": "https://www.jackery.com/products/jackery-homepower-2000-plus-v2",
    "variant": "HomePower 2000 Plus v2"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Jackery+HomePower+2000+Plus+v2&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Jackery",
@@ -189,7 +243,13 @@
   "check": {
    "url": "https://www.jackery.com/products/jackery-homepower-3600-plus",
    "variant": "HomePower 3600 Plus"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Jackery+HomePower+3600+Plus&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Jackery",
@@ -205,7 +265,13 @@
   "check": {
    "url": "https://www.jackery.com/products/jackery-explorer-5000-plus-series",
    "variant": "Explorer 5000 Plus"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Jackery+Explorer+5000+Plus&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "EcoFlow",
@@ -223,7 +289,13 @@
   "check": {
    "url": "https://us.ecoflow.com/products/river-520-gen-4",
    "variant": "RIVER 520 Gen4 Portable Power Station"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=EcoFlow+RIVER+520+Gen4&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "EcoFlow",
@@ -240,7 +312,13 @@
   "check": {
    "url": "https://us.ecoflow.com/products/river-260-gen-4",
    "variant": "RIVER 260 Gen4"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=EcoFlow+RIVER+260+Gen4&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "EcoFlow",
@@ -255,6 +333,10 @@
    {
     "store": "Walmart",
     "url": "https://sovrn.co/19wxaq9"
+   },
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=EcoFlow+DELTA+3+Classic&tag=priceperbuck-20"
    }
   ],
   "weight_lb": 26.7,
@@ -297,7 +379,13 @@
   "check": {
    "url": "https://us.ecoflow.com/products/delta-3-plus-portable-power-station",
    "variant": "DELTA 3 Plus"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=EcoFlow+DELTA+3+Plus&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "EcoFlow",
@@ -321,7 +409,13 @@
   "check": {
    "url": "https://us.ecoflow.com/products/ecoflow-delta-3-max-portable-power-station-2048wh",
    "variant": "DELTA 3 Max Portable Power Station (2048Wh)"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=EcoFlow+DELTA+3+Max&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "EcoFlow",
@@ -347,7 +441,13 @@
   "check": {
    "url": "https://us.ecoflow.com/products/ecoflow-delta-3-max-plus-portable-power-station-2048wh",
    "variant": "DELTA 3 Max Plus Portable Power Station (2048Wh)"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=EcoFlow+DELTA+3+Max+Plus&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "EcoFlow",
@@ -366,7 +466,13 @@
   "check": {
    "url": "https://us.ecoflow.com/products/delta-3000-gen4",
    "variant": "DELTA 3000 Gen4"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=EcoFlow+DELTA+3000+Gen4&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "EcoFlow",
@@ -384,7 +490,13 @@
   "check": {
    "url": "https://us.ecoflow.com/products/ecoflow-delta-3-ultra-portable-power-station-3072wh",
    "variant": "DELTA 3 Ultra Portable Power Station (3072Wh)"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=EcoFlow+DELTA+3+Ultra&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Bluetti",
@@ -399,7 +511,13 @@
   "check": {
    "url": "https://www.bluettipower.com/products/elite-100-mini-portable-power-station",
    "variant": "Elite 100 mini"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Bluetti+Elite+100+mini&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Bluetti",
@@ -423,7 +541,13 @@
   "check": {
    "url": "https://www.bluettipower.com/products/elite-100-v2-portable-power-station",
    "variant": "Elite 100 V2"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Bluetti+Elite+100+V2&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Bluetti",
@@ -447,7 +571,13 @@
   "check": {
    "url": "https://www.bluettipower.com/products/ac180",
    "variant": "AC180 | "
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Bluetti+AC180&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Bluetti",
@@ -463,7 +593,13 @@
   "check": {
    "url": "https://www.bluettipower.com/products/fridgepower-battery-backup",
    "variant": "FridgePower"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Bluetti+FridgePower&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Bluetti",
@@ -487,7 +623,13 @@
   "check": {
    "url": "https://www.bluettipower.com/products/elite-200-v2-portable-power-station",
    "variant": "Default Title"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Bluetti+Elite+200+V2&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Bluetti",
@@ -502,7 +644,13 @@
   "check": {
    "url": "https://www.bluettipower.com/products/apex-200-expandable-power-station",
    "variant": "Apex 200"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Bluetti+Apex+200&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Bluetti",
@@ -517,7 +665,13 @@
   "check": {
    "url": "https://www.bluettipower.com/products/elite-300-portable-power-station",
    "variant": "Elite 300"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Bluetti+Elite+300&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Bluetti",
@@ -532,7 +686,13 @@
   "check": {
    "url": "https://www.bluettipower.com/products/elite-400-portable-power-station",
    "variant": "Elite 400"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Bluetti+Elite+400&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Bluetti",
@@ -543,7 +703,13 @@
   "price_date": "11 Dec 2026",
   "price_source": "Bluetti",
   "url": "https://www.awin1.com/cread.php?awinmid=59271&awinaffid=3187066&ued=https%3A%2F%2Fwww.bluettipower.com%2Fproducts%2Fapex-300-home-battery-backup",
-  "availability": "in"
+  "availability": "in",
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Bluetti+Apex+300+%2B+B300K&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Anker",
@@ -559,7 +725,13 @@
   "warranty_years": 5,
   "availability": "in",
   "surge_watts": 3000,
-  "weight_lb": 24.9
+  "weight_lb": 24.9,
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Anker+SOLIX+C1000+Gen+2&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Anker",
@@ -580,7 +752,13 @@
   "app": true,
   "warranty_years": 5,
   "availability": "in",
-  "surge_watts": 4000
+  "surge_watts": 4000,
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Anker+SOLIX+C2000+Gen+2&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "EcoFlow",
@@ -603,7 +781,13 @@
    10.2,
    8.9
   ],
-  "chemistry": "LiFePO4"
+  "chemistry": "LiFePO4",
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=EcoFlow+RIVER+2+Pro&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "EcoFlow",
@@ -626,7 +810,13 @@
    8.0,
    11.2
   ],
-  "chemistry": "LiFePO4"
+  "chemistry": "LiFePO4",
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=EcoFlow+DELTA+3&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "EcoFlow",
@@ -649,7 +839,13 @@
    10.2,
    7.7
   ],
-  "chemistry": "LiFePO4"
+  "chemistry": "LiFePO4",
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=EcoFlow+RIVER+2+Max+500&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "EcoFlow",
@@ -665,7 +861,13 @@
    "url": "https://us.ecoflow.com/products/delta-pro-ultra",
    "variant": "DELTA Pro Ultra (1 \u00d7 Inverter + 1 \u00d7 Battery)"
   },
-  "chemistry": "LiFePO4"
+  "chemistry": "LiFePO4",
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=EcoFlow+DELTA+Pro+Ultra&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Bluetti",
@@ -681,7 +883,13 @@
   "check": {
    "url": "https://www.bluettipower.com/products/elite-30-v2-portable-power-station",
    "variant": "Elite 30 V2"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Bluetti+Elite+30+V2&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Bluetti",
@@ -696,7 +904,13 @@
   "check": {
    "url": "https://www.bluettipower.com/products/elite-30-mini-portable-power-station",
    "variant": "Elite 30 mini"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Bluetti+Elite+30+mini&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Bluetti",
@@ -711,7 +925,13 @@
   "check": {
    "url": "https://www.bluettipower.com/products/elite-200-mini-portable-power-station",
    "variant": "Elite 200 mini"
-  }
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Bluetti+Elite+200+mini&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Bluetti",
@@ -729,7 +949,13 @@
    8.5,
    9.8
   ],
-  "chemistry": "LiFePO4"
+  "chemistry": "LiFePO4",
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Bluetti+Premium+100+V2&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Anker",
@@ -747,6 +973,12 @@
    8.2,
    11.1,
    12.7
+  ],
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Anker+SOLIX+S2000&tag=priceperbuck-20"
+   }
   ]
  },
  {
@@ -759,6 +991,12 @@
   "price_source": "Anker SOLIX",
   "url": "https://click.linksynergy.com/deeplink?id=wZAr8kD1EW4&mid=53552&murl=https%3A%2F%2Fwww.ankersolix.com%2Fproducts%2Ff3800",
   "availability": "in",
-  "weight_lb": 136.7
+  "weight_lb": 136.7,
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Anker+SOLIX+F3800+Plus&tag=priceperbuck-20"
+   }
+  ]
  }
 ]
