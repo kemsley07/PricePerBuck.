@@ -711,6 +711,44 @@ def _range_qa(items, what):
              f"{money(hi['price'])} ({_name(hi)}), on each brand's own site.")]
 
 
+# ---- brand vs brand: "ecoflow vs bluetti", "litime vs redodo" and the like ----
+def _pair_pages():
+    sets = [("pwr", pwr, "power station", "watt-hour", "Wh"), ("bat", bat, "LiFePO4 battery", "watt-hour", "Wh"),
+            ("pro", [x for x in pro if x.get("per") is not None], "protein powder", "gram of protein", "g")]
+    for kind, items, noun, unit, sym in sets:
+        by = {}
+        for x in items:
+            if x.get("price") and x.get("per") is not None:
+                by.setdefault(x["brand"], []).append(x)
+        brands = sorted([b for b, xs in by.items() if len(xs) >= 2], key=lambda b: -len(by[b]))[:4]
+        it = "product" if kind == "pro" else "model"
+        for a, b in itertools.combinations(brands, 2):
+            xs = by[a] + by[b]
+            ma, mb = median([x["per"] for x in by[a]]), median([x["per"] for x in by[b]])
+            cheap, dear = (a, b) if ma <= mb else (b, a)
+            mc, md = min(ma, mb), max(ma, mb)
+            pct = round(100 * (md - mc) / md)
+            la, lb = min(by[a], key=lambda x: x["per"]), min(by[b], key=lambda x: x["per"])
+            verdict = (f"The typical {e(cheap)} {noun} costs <b>${mc:.3f}/{sym}</b> against <b>${md:.3f}/{sym}</b> for {e(dear)}, "
+                       f"so {e(cheap)} is about {pct}% cheaper per {unit} on a typical {it}.") if pct >= 1 else \
+                      f"The typical {e(a)} and {e(b)} {noun} cost about the same per {unit} (${ma:.3f} and ${mb:.3f}/{sym})."
+            summary = brand_summary_pro(xs) if kind == "pro" else brand_summary(xs)
+            guide(f"{slug(a)}-vs-{slug(b)}",
+                  f"{a} vs {b}: which is cheaper per {unit}? ({month_of(xs)})",
+                  f"{a} vs {b}",
+                  f"{a} vs {b} {noun} prices compared {it} by {it}: cost per {unit}, the cheapest {it} from each brand, and every {it} ranked.",
+                  xs, kind,
+                  f"<p>{verdict} The cheapest {e(a)} per {unit} is the <b>{e(la['name'])}</b> (${la['per']:.3f}/{sym}); "
+                  f"the cheapest {e(b)} is the <b>{e(lb['name'])}</b> (${lb['per']:.3f}/{sym}). Every {it} from both brands is ranked below.</p>",
+                  summary,
+                  qa=[(f"Is {a} or {b} cheaper?",
+                       f"Per {unit}, the typical {cheap} {it} costs ${mc:.3f} against ${md:.3f} for {dear} in our {month_of(xs)} check, "
+                       f"with prices from each brand's own site.")])
+
+
+_pair_pages()
+
+
 # ---- use-case pages: what people search when they know the job, not the spec ----
 rv = [x for x in bat if x["voltage"] == 12 and x["amp_hours"] >= 100]
 if len(rv) >= 3:

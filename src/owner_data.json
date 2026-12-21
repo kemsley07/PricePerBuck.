@@ -103,15 +103,15 @@
  "pages": {
   "by_type": {
    "Comparisons": 48,
-   "Guides": 54,
+   "Guides": 72,
    "Home": 1,
    "Other pages": 7,
    "Product pages": 101
   },
   "not_in_sitemap": [],
   "sitemap_dead": [],
-  "sitemap_urls": 211,
-  "total": 211
+  "sitemap_urls": 229,
+  "total": 229
  },
  "products": [
   {
