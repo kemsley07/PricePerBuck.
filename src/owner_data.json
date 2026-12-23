@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-21",
+ "as_of": "2026-12-23",
  "broken_links": [],
  "external_links": 197,
  "link_index": {
@@ -102,16 +102,16 @@
  },
  "pages": {
   "by_type": {
-   "Comparisons": 48,
+   "Comparisons": 55,
    "Guides": 54,
    "Home": 1,
    "Other pages": 7,
-   "Product pages": 101
+   "Product pages": 103
   },
   "not_in_sitemap": [],
   "sitemap_dead": [],
-  "sitemap_urls": 211,
-  "total": 211
+  "sitemap_urls": 220,
+  "total": 220
  },
  "products": [
   {
@@ -2108,15 +2108,14 @@
    "history_points": 0,
    "id": "dymatize-iso100-hydrolyzed-whey-isolate-5-lb",
    "missing": [
-    "price",
     "weekly price check"
    ],
    "name": "ISO100 Hydrolyzed Whey Isolate 5 lb",
    "network": "Sovrn only",
-   "page": null,
-   "price": null,
-   "price_date": null,
-   "price_source": null,
+   "page": "/products/dymatize-iso100-hydrolyzed-whey-isolate-5-lb",
+   "price": 65.49,
+   "price_date": "2026-12-23",
+   "price_source": "Dymatize",
    "store": "dymatize.com",
    "url": "https://dymatize.com/iso100"
   },
@@ -2131,15 +2130,14 @@
    "history_points": 0,
    "id": "isopure-zero-carb-whey-isolate-3-lb",
    "missing": [
-    "price",
     "weekly price check"
    ],
    "name": "Zero Carb Whey Isolate 3 lb",
    "network": "Amazon Associates",
-   "page": null,
-   "price": null,
-   "price_date": null,
-   "price_source": null,
+   "page": "/products/isopure-zero-carb-whey-isolate-3-lb",
+   "price": 89.99,
+   "price_date": "2026-12-23",
+   "price_source": "Isopure",
    "store": "amazon.com",
    "url": "https://www.amazon.com/s?k=Isopure+Zero+Carb+3+lb&tag=priceperbuck-20"
   },

@@ -56,6 +56,10 @@
   "protein_per_serving_g": 25,
   "servings": 76,
   "url": "https://dymatize.com/iso100",
+  "price": 65.49,
+  "price_date": "23 Dec 2026",
+  "price_source": "Dymatize",
+  "note": "Price is Dymatize's own listed retail price; not on an auto-checked store feed, so update it by hand periodically.",
   "also": [
    {
     "store": "Amazon",
@@ -71,7 +75,11 @@
   "serving_g": 31,
   "protein_per_serving_g": 25,
   "servings": 44,
-  "url": "https://www.amazon.com/s?k=Isopure+Zero+Carb+3+lb&tag=priceperbuck-20"
+  "url": "https://www.amazon.com/s?k=Isopure+Zero+Carb+3+lb&tag=priceperbuck-20",
+  "price": 89.99,
+  "price_date": "23 Dec 2026",
+  "price_source": "Isopure",
+  "note": "Price is Isopure's own listed retail price; not on an auto-checked store feed, so update it by hand periodically."
  },
  {
   "brand": "Naked Nutrition",
