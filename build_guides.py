@@ -221,6 +221,13 @@ for sec, items in DATA.items():
             DEAL.setdefault(sec, {})[x["id"]] = d
 
 
+def pd_link(x):
+    """Internal link to the product's own page, beside the store link, so every list passes link value to product pages."""
+    if x.get("per") is None:
+        return ""
+    return f'<a class="pd" href="/products/{x["id"]}">Price details</a>'
+
+
 def deal_link(x):
     d = x.get("deal")
     if not d:
@@ -320,7 +327,7 @@ def table(items, spec, path=None):
         note = f' ({e(x["note"])})' if x.get("note") and x["note"] not in ("Pre-order", "Sold out at check") else ""
         rows.append(
             f'<tr id="p-{x["id"]}"><td>{i}</td><td><a href="{e(x["url"])}" rel="nofollow sponsored">{e(x["brand"])} {e(x["name"])}</a>'
-            f'<small>{e(spec(x))}</small>{deal_link(x)}{row_share(path, x)}</td><td>{x["watt_hours"]:,.0f}</td><td>{money(x["price"])}{note}</td>'
+            f'<small>{e(spec(x))}</small>{pd_link(x)}{deal_link(x)}{row_share(path, x)}</td><td>{x["watt_hours"]:,.0f}</td><td>{money(x["price"])}{note}</td>'
             f'<td><b>${x["per_wh"]:.3f}</b></td><td>{av}</td></tr>'
         )
     return (
@@ -374,7 +381,7 @@ def pro_table(items, path=None):
         spec = f'{x["type"]}, {x["protein_per_serving_g"]} g protein per {x["serving_g"]} g scoop ({x["pct"]:.0f}%), {x["servings"]} servings'
         rows.append(
             f'<tr id="p-{x["id"]}"><td>{i}</td><td><a href="{e(x["url"])}" rel="nofollow sponsored">{e(x["brand"])} {e(x["name"])}</a>'
-            f'<small>{e(spec)}</small>{deal_link(x)}{row_share(path, x)}</td><td>{x["grams"]:,}</td><td>{money(x["price"])}</td>'
+            f'<small>{e(spec)}</small>{pd_link(x)}{deal_link(x)}{row_share(path, x)}</td><td>{x["grams"]:,}</td><td>{money(x["price"])}</td>'
             f'<td><b>${x["per_g"]:.3f}</b></td><td>${x["per_25g"]:.2f}</td></tr>')
     return ('<div class="tbl"><table><thead><tr><th>#</th><th>Product</th><th>Protein (g)</th><th>Price</th>'
             '<th>$/g</th><th>Per 25 g</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table></div>")
@@ -918,6 +925,214 @@ guide("protein-powder-price-per-serving",
 
 
 
+# ---- buyer-intent pages: budget caps, jobs (home backup, CPAP), runtime, and named head-to-heads ----
+AC_EFF = 0.85   # share of rated Wh that reaches an AC device after inverter losses (assumption stated on each page)
+
+
+def _hours(x, watts):
+    return x["watt_hours"] * AC_EFF / watts
+
+
+def runtime_table(items, loads, title, n=15, sort_by=None):
+    """Hours each power station runs each load, from rated Wh at 85% inverter efficiency."""
+    r = sorted([x for x in items if x.get("price")], key=sort_by or (lambda x: x["per"]))[:n]
+    head = "".join(f"<th>{e(lbl)}<small>{w} W</small></th>" for lbl, w in loads)
+    rows = "".join(
+        f'<tr><td><a href="/products/{x["id"]}">{e(_name(x))}</a><small>{x["watt_hours"]:,.0f} Wh, {money(x["price"])}</small></td>'
+        + "".join(f"<td>{_hours(x, w):,.1f} h</td>" for _, w in loads) + "</tr>" for x in r)
+    return (f'<h2>{e(title)}</h2><div class="tbl"><table><thead><tr><th>Power station</th>{head}</tr></thead>'
+            f'<tbody>{rows}</tbody></table></div>'
+            '<p class="src">Hours = rated battery Wh × 0.85 (typical inverter loss) ÷ the device\'s average draw. '
+            'Your device\'s label or a plug-in watt meter gives its real draw; divide by that instead.</p>')
+
+
+def gap_table(rows_, unit):
+    """(label, ours, cheapest alternative) rows: what the same size costs elsewhere."""
+    body = "".join(
+        f'<tr><td>{e(lbl)}</td><td><a href="/products/{a["id"]}">{e(_name(a))}</a><small>{money(a["price"])}, ${a["per"]:.3f}/{unit}</small></td>'
+        f'<td><a href="/products/{b["id"]}">{e(_name(b))}</a><small>{money(b["price"])}, ${b["per"]:.3f}/{unit}</small></td>'
+        f'<td><b>{money(a["price"] - b["price"])}</b> more</td></tr>' for lbl, a, b in rows_)
+    return ('<div class="tbl"><table><thead><tr><th>Size</th><th>Battle Born</th><th>Cheapest same size</th>'
+            f'<th>Difference</th></tr></thead><tbody>{body}</tbody></table></div>')
+
+
+def in_stock(xs):
+    return [x for x in xs if x.get("price") and x.get("availability", "in") == "in"]
+
+
+# 1. Home backup (the page built to convert: big batteries, big inverters, runtimes for an outage)
+backup = [x for x in pwr if x["watt_hours"] >= 2000 and x.get("output_watts", 0) >= 2000 and x.get("price")]
+if len(backup) >= 4:
+    bk = sorted(in_stock(backup), key=lambda x: x["per"])
+    top = bk[0]
+    biggest = max(in_stock(backup), key=lambda x: x["watt_hours"])
+    ess = [("Fridge", 60), ("Wi-Fi router", 15), ("LED lights", 40), ("Phone and laptop", 60), ("Essentials together", 175)]
+    guide("best-power-station-for-home-backup",
+          "Best power station for home backup: 2,000Wh+ ranked by $/Wh",
+          "Best power station for home backup",
+          "Home backup power stations with 2,000 Wh+ of battery and 2,000 W+ of AC output, ranked by price per watt-hour, "
+          "with how long each runs a fridge, Wi-Fi and lights in an outage.",
+          backup, "pwr",
+          f"<p>For a power outage you need two numbers: enough battery (watt-hours) to last the night, and enough inverter "
+          f"(watts) to start a fridge. Every power station here has at least 2,000 Wh and 2,000 W. The best value per watt-hour "
+          f"in stock right now is the <b>{e(_name(top))}</b> at <b>${top['per']:.3f}/Wh</b> ({money(top['price'])}); "
+          f"the most capacity is the {e(_name(biggest))} at {biggest['watt_hours']:,.0f} Wh.</p>"
+          "<h2>How to choose a home backup power station</h2><ol>"
+          "<li><b>Add up what must stay on.</b> A modern fridge averages about 40 to 80 W over a day, a Wi-Fi router about 10 to 20 W. "
+          "Check the labels on yours.</li>"
+          "<li><b>Check the starting watts.</b> Fridges and freezers need a short surge when the compressor starts; "
+          "the inverter's output should be well above the running watts.</li>"
+          "<li><b>Compare cost per watt-hour, not sticker price.</b> A bigger unit often costs less per Wh.</li>"
+          "<li><b>Plan how you will recharge.</b> Wall, car or solar input decides how fast you are back to full.</li></ol>",
+          runtime_table(backup, ess, "How long each runs your essentials", n=12)
+          + watt_table(backup, n=12),
+          q1="Which home backup power station is the best value per watt-hour?",
+          qa=[("How long will a power station run a fridge in a power outage?",
+               f"At an average draw of 60 W, the {_name(top)} ({top['watt_hours']:,.0f} Wh) runs a fridge for about "
+               f"{_hours(top, 60):.0f} hours, using rated capacity and 85% inverter efficiency. Your fridge's own average draw changes this."),
+              ("What size power station do I need for home backup?",
+               "Add the average watts of everything that must stay on, multiply by the hours you want to cover, and divide by 0.85. "
+               "Fridge, router, lights and phone charging together come to about 175 W, so a night of 12 hours needs roughly 2,500 Wh.")]
+          + _range_qa(backup, "a home backup power station"))
+
+# 2. CPAP
+cpap = [x for x in pwr if x.get("price")]
+if len(cpap) >= 6:
+    nights = sorted(in_stock(cpap), key=lambda x: x["price"])
+    small_ok = [x for x in nights if _hours(x, 40) >= 8]
+    first = small_ok[0] if small_ok else nights[0]
+    guide("best-power-station-for-cpap",
+          "Best power station for a CPAP: nights per charge and price",
+          "Best power station for a CPAP machine",
+          "How many nights each portable power station runs a CPAP machine, with price and cost per watt-hour.",
+          cpap, "pwr",
+          "<p>A CPAP machine without its heated humidifier typically draws about 30 to 60 W; with the humidifier and heated tube "
+          "it can be several times that. Check the power supply label on yours. The table assumes 40 W for 8 hours a night "
+          f"through the AC outlet. The cheapest unit here that covers one such night is the <b>{e(_name(first))}</b> at "
+          f"<b>{money(first['price'])}</b>. Running the CPAP from a DC adapter instead of AC saves the inverter loss.</p>",
+          runtime_table(cpap, [("CPAP 40 W, hours", 40), ("CPAP 60 W, hours", 60)], "Hours of CPAP per charge",
+                        n=20, sort_by=lambda x: x["price"])
+          + '<p>Nights at 8 hours = hours ÷ 8.</p>',
+          q1="Which power station for a CPAP is the best value per watt-hour?",
+          qa=[("How big a power station do I need for a CPAP?",
+               "At 40 W for 8 hours you use 320 Wh, so allow about 380 Wh per night after inverter loss. "
+               "Heated humidifiers can multiply that; turning the humidifier off stretches a charge the furthest.")])
+
+# 3–5. Budget caps
+for cap_, sec_items, kind_, sl, noun, nouns in ((300, pwr, "pwr", "best-power-station-under-300", "power station", "power stations"),
+                                                 (300, bat, "bat", "best-lifepo4-battery-under-300", "LiFePO4 battery", "LiFePO4 batteries"),
+                                                 (500, bat, "bat", "best-lifepo4-battery-under-500", "LiFePO4 battery", "LiFePO4 batteries")):
+    xs = [x for x in sec_items if x.get("price") and x["price"] <= cap_]
+    if len(xs) < 3:
+        continue
+    b0 = sorted(in_stock(xs), key=lambda x: x["per"])[0]
+    guide(sl,
+          f"Best {noun} under ${cap_}: ranked by cost per watt-hour",
+          f"Best {noun} under ${cap_}",
+          f"Every {noun} we track that costs ${cap_} or less, ranked by price per watt-hour.",
+          xs, kind_,
+          f"<p>Got ${cap_} to spend? These are the {len(xs)} {nouns} we track at or under ${cap_} on the brand's own site. "
+          f"The most energy for the money is the <b>{e(_name(b0))}</b>: {b0['watt_hours']:,.0f} Wh for {money(b0['price'])} "
+          f"(<b>${b0['per']:.3f}/Wh</b>).</p>",
+          sticker_table(xs, f"Every {noun} under ${cap_}, cheapest first", n=20),
+          q1=f"Which {noun} under ${cap_} is the best value per watt-hour?",
+          qa=_range_qa(xs, f"a {noun} under ${cap_}"))
+
+# 6. Is Battle Born worth it?
+bb = [x for x in bat if x["brand"] == "Battle Born" and x.get("price")]
+gaps = []
+for x in bb:
+    same = in_stock([y for y in bat if y["brand"] != "Battle Born" and y["voltage"] == x["voltage"] and y["amp_hours"] == x["amp_hours"]])
+    if same:
+        gaps.append((f'{x["voltage"]}V {x["amp_hours"]:g}Ah', x, min(same, key=lambda y: y["price"])))
+if gaps:
+    lbl0, a0, b0 = gaps[0]
+    bb_items = bb + [g[2] for g in gaps]
+    wy = sorted({x.get("warranty_years") for x in bb if x.get("warranty_years")})
+    guide("is-battle-born-worth-it",
+          "Is Battle Born worth it? Price per Wh against same-size LiFePO4",
+          "Is Battle Born worth the money?",
+          "Battle Born LiFePO4 batteries set against the cheapest battery of the same voltage and capacity, on price and price per watt-hour.",
+          bb_items, "bat",
+          f"<p>Battle Born's typical cost is <b>${median([x['per'] for x in bb]):.3f}/Wh</b>, against "
+          f"<b>${median([x['per'] for x in bat if x['brand'] != 'Battle Born' and x.get('per')]):.3f}/Wh</b> for the other brands we track. "
+          f"Size for size: the {e(_name(a0))} costs <b>{money(a0['price'])}</b>, and the cheapest {e(lbl0)} we track, the "
+          f"{e(_name(b0))}, costs <b>{money(b0['price'])}</b>.</p>"
+          + gap_table(gaps, "Wh")
+          + (f"<p>Battle Born's published warranty on the models we track: {', '.join(f'{w:g}' for w in wy)} years. "
+             "Compare it with each alternative's warranty in the table below before deciding.</p>" if wy else ""),
+          "",
+          q1="Which battery in this comparison is the best value per watt-hour?",
+          qa=[("Is Battle Born worth it?",
+               f"On price per watt-hour, no: the {_name(b0)} stores the same {a0['watt_hours']:,.0f} Wh for "
+               f"{money(a0['price'] - b0['price'])} less. What the difference buys is the brand and its warranty terms, so compare those before you pay it.")])
+
+# 7–8. Named protein head-to-heads people actually search
+def _pick(brand, word):
+    return [x for x in pro if x["brand"] == brand and word.lower() in x["name"].lower()]
+
+for sl, h1, a_list, b_list in (
+        ("naked-whey-vs-gold-standard", "Naked Whey vs Optimum Nutrition Gold Standard",
+         _pick("Naked Nutrition", "Naked Whey") , _pick("Optimum Nutrition", "Gold Standard 100% Whey")),
+        ("naked-vs-transparent-labs-whey-isolate", "Naked Whey Isolate vs Transparent Labs Whey Isolate",
+         _pick("Naked Nutrition", "Whey Isolate"), _pick("Transparent Labs", "Whey Protein Isolate"))):
+    a_list = [x for x in a_list if "Isolate" not in x["name"]] if sl == "naked-whey-vs-gold-standard" else a_list
+    if not a_list or not b_list:
+        continue
+    both = a_list + b_list
+    ba, bb_ = min(a_list, key=lambda x: x["per_g"]), min(b_list, key=lambda x: x["per_g"])
+    lo, hi = (ba, bb_) if ba["per_g"] <= bb_["per_g"] else (bb_, ba)
+    pct = round(100 * (1 - lo["per_g"] / hi["per_g"]))
+    guide(sl,
+          f"{h1}: real cost per gram of protein",
+          h1,
+          f"{h1} compared on what one gram of protein really costs, tub size for tub size.",
+          both, "pro",
+          f"<p>Per gram of protein, the <b>{e(_name(lo))}</b> costs <b>${lo['per_g']:.3f}</b>, {pct}% less than the "
+          f"{e(_name(hi))} at ${hi['per_g']:.3f}. That is ${lo['per_25g']:.2f} against ${hi['per_25g']:.2f} for a 25 g serving of protein.</p>",
+          "",
+          q1=f"Which is cheaper per gram, {h1.replace(' vs ', ' or ')}?",
+          qa=[(f"Is {_name(lo)} cheaper than {_name(hi)}?",
+               f"Yes, per gram of protein: ${lo['per_g']:.3f} against ${hi['per_g']:.3f}, prices checked on each brand's own site.")])
+
+# 9. Plant protein vs whey
+plant = [x for x in pro if x["type"] == "Vegan"]
+whey = [x for x in pro if x["type"] in ("Concentrate", "Isolate", "Blend")]
+if len(plant) >= 3 and len(whey) >= 3:
+    mp, mw = median([x["per_g"] for x in plant]), median([x["per_g"] for x in whey])
+    cp, cw = min(plant, key=lambda x: x["per_g"]), min(whey, key=lambda x: x["per_g"])
+    cheaper = "plant protein" if mp < mw else "whey"
+    guide("plant-protein-vs-whey-cost",
+          "Plant protein vs whey: which is cheaper per gram of protein?",
+          "Plant protein vs whey: which costs less?",
+          "Vegan (plant) protein powders and whey powders compared on cost per gram of protein.",
+          plant + whey, "pro",
+          f"<p>Across the powders we track, the typical plant protein costs <b>${mp:.3f}</b> per gram of protein and the typical "
+          f"whey <b>${mw:.3f}</b>, so {cheaper} is cheaper on the middle of the range. The cheapest plant protein is "
+          f"{e(_name(cp))} at ${cp['per_g']:.3f}/g and the cheapest whey is {e(_name(cw))} at ${cw['per_g']:.3f}/g.</p>",
+          "",
+          q1="Which protein powder here is the cheapest per gram?",
+          qa=[("Is plant protein cheaper than whey?",
+               f"In our {month_of(plant + whey)} check the typical plant protein cost ${mp:.3f} per gram of protein and the typical whey ${mw:.3f}.")])
+
+# 10. Runtime chart for everyday devices
+devices = [("Phone charge", 10), ("CPAP", 40), ("Fridge", 60), ("TV", 100), ("Microwave", 1000)]
+guide("power-station-runtime-chart",
+      "Power station runtime chart: how long it runs a fridge, TV, CPAP",
+      "Power station runtime chart",
+      "How many hours each portable power station runs a fridge, TV, CPAP, phone charging and a microwave, with price per watt-hour.",
+      [x for x in pwr if x.get("price")], "pwr",
+      "<p>How long will a power station last? Divide its usable energy by what your device draws. This chart does that for every "
+      "power station we track, using rated capacity and 85% inverter efficiency. A microwave also needs an inverter rated above "
+      "its draw, so check the output column on each product page.</p>",
+      runtime_table(pwr, devices, "Hours per full charge", n=45, sort_by=lambda x: x["watt_hours"]),
+      q1="Which power station is the best value per watt-hour?",
+      qa=[("How long will a 1000Wh power station run a fridge?",
+           f"About {1000 * AC_EFF / 60:.0f} hours at an average draw of 60 W, after inverter loss."),
+          ("How long will a power station run a TV?",
+           f"A 100 W TV runs about {1000 * AC_EFF / 100:.1f} hours on a 1,000 Wh power station.")])
+
+
 # ---- brand pages: every product of one brand, ranked, and set against the rest of its section ----
 BRAND_SECTION = {"bat": (bat, "LiFePO4 batteries", "battery prices"), "pwr": (pwr, "power stations", "power station prices"),
                  "pro": (pro, "protein powders", "protein powder prices")}
@@ -981,14 +1196,16 @@ def ld_tag(data):
 
 
 def ld_json(name, path, crumbs, items, modified):
-    """WebPage date + ItemList + breadcrumb. No prices or ratings, so nothing in the markup can go stale or mislead."""
+    """WebPage date + ItemList (each item points at its product page, where the price markup lives) + breadcrumb."""
     order = sorted(items, key=lambda x: (x["per"] is None, x["per"] or 0))
     return ld_tag([
         {"@context": "https://schema.org", "@type": "WebPage", "name": name, "url": f"{SITE}{path}",
          "dateModified": modified.isoformat()},
         {"@context": "https://schema.org", "@type": "ItemList", "name": name, "itemListOrder": "https://schema.org/ItemListOrderAscending",
          "numberOfItems": len(order),
-         "itemListElement": [{"@type": "ListItem", "position": i, "name": f'{x["brand"]} {x["name"]}'} for i, x in enumerate(order, 1)]},
+         "itemListElement": [dict({"@type": "ListItem", "position": i, "name": f'{x["brand"]} {x["name"]}'},
+                                  **({"url": f'{SITE}/products/{x["id"]}'} if x.get("per") is not None else {}))
+                             for i, x in enumerate(order, 1)]},
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i, "name": n, "item": f"{SITE}{p}"} for i, (n, p) in enumerate(crumbs, 1)]},
     ])
@@ -1126,7 +1343,7 @@ def brand_page(c):
     u, uw = UNIT[kind], UNIT_WORD[kind]
     ba, bb = best_of([x for x in items if x["brand"] == a]), best_of([x for x in items if x["brand"] == b])
     lo, hi = (ba, bb) if ba["per"] <= bb["per"] else (bb, ba)
-    title = f"{a} vs {b}: {many} compared by cost per {uw}"
+    title = f"{a} vs {b} {many}: Real $/{u} Breakdown ({month_of(items)})"
     desc = (f"{a} vs {b} {many}, size for size, on price per {uw} from each brand's own site. "
             f"Best value in {month_of(items)}: {lo['brand']} {lo['name']} at {unit_cost(lo)}.")
     path = f'/compare/{c["slug"]}'
@@ -1134,7 +1351,7 @@ def brand_page(c):
 
     def cell(x):
         return (f'<a href="{e(x["url"])}" rel="nofollow sponsored">{e(x["name"])}</a>'
-                f'<small>{money(x["price"])}, {unit_cost(x)}</small>{deal_link(x)}')
+                f'<small>{money(x["price"])}, {unit_cost(x)}</small>{pd_link(x)}{deal_link(x)}')
     for label, xa, xb in c["shared"]:
         w, l = (xa, xb) if xa["per"] <= xb["per"] else (xb, xa)
         wins[w["brand"]] += 1
@@ -1209,7 +1426,7 @@ def model_page(c):
     one, many = NOUN[kind]
     nx, ny = f'{x["brand"]} {x["name"]}', f'{y["brand"]} {y["name"]}'
     lo, hi = (x, y) if x["per"] <= y["per"] else (y, x)
-    title = f"{nx} vs {ny}: cost per Wh and specs"
+    title = f"{nx} vs {ny}: Real $/Wh Breakdown ({month_of([x, y])})"
     desc = (f"{nx} vs {ny} ({c['label']} {many}) compared on price per watt-hour and published specs. "
             f"{lo['brand']} {lo['name']} costs {pct_cheaper(lo, hi)}% less per Wh ({month_of([x, y])}).")
     path = f'/compare/{c["slug"]}'
@@ -1217,7 +1434,8 @@ def model_page(c):
     upfront = (f' Up front it is {money(gap)} {"cheaper" if lo["price"] < hi["price"] else "dearer"}.' if gap else "")
     verdict = (f'<p class="pick"><b>{e(lo["brand"])} {e(lo["name"])}</b> costs <b>{unit_cost(lo)}</b>, '
                f'{pct_cheaper(lo, hi)}% less per watt-hour than the {e(hi["brand"])} {e(hi["name"])} ({unit_cost(hi)}).{upfront}</p>')
-    tbl = (f'<div class="tbl"><table class="vs"><thead><tr><th></th><th>{e(nx)}</th><th>{e(ny)}</th></tr></thead>'
+    tbl = (f'<div class="tbl"><table class="vs"><thead><tr><th></th><th><a href="/products/{x["id"]}">{e(nx)}</a></th>'
+           f'<th><a href="/products/{y["id"]}">{e(ny)}</a></th></tr></thead>'
            f'<tbody>{spec_rows(x, y)}</tbody></table></div>')
     buys = '<p class="buy">' + " ".join(
         f'<a class="cta" href="{e(p["url"])}" rel="nofollow sponsored noopener" target="_blank">Check {e(p["brand"])} price</a>'
@@ -1287,7 +1505,7 @@ def product_li(sec, p):
         surge = f' ({plain_num(p["surge_watts"])} W surge)' if p.get("surge_watts") else ""
         specs = f'{plain_num(p["watt_hours"])} Wh, {plain_num(p["output_watts"])} W output{surge}'
     info = [f'<div class="nm">{title}{share_btn(f"/{sec}#p-{pid_}", name, label="Share", cls="share sm")}</div>',
-            f"<small>{e(specs)}</small>"]
+            f"<small>{e(specs)}</small>" + (f" {pd_link(p)}" if p.get("per") is not None else "")]
     if kind != "pro":
         cs = chips(p)
         if cs:
@@ -1351,11 +1569,17 @@ def build_category(sec):
     text = replace_block(text, "ld", ld_json(CAT_NAME[sec], f"/{sec}", [("Home", "/"), (CAT_NAME[sec], f"/{sec}")],
                                                items, latest_date(priced)))
     brand = [c for c in COMPARE if c["kind"] == kind and c["type"] == "brand"]
+    models = [c for c in COMPARE if c["kind"] == kind and c["type"] == "model"]
     vs = ""
     if brand:
         vs = ('<h2>Head-to-head</h2><ul class="rel">' +
               "".join(f'<li><a href="/compare/{c["slug"]}">{e(c["a"])} vs {e(c["b"])}</a></li>' for c in brand) +
               '<li><a href="/compare">All comparisons</a></li></ul>')
+    if models:
+        vs += ('<h2>Model vs model</h2><ul class="rel">' +
+               "".join(f'<li><a href="/compare/{c["slug"]}">{e(c["h1"])}</a></li>' for c in models) + "</ul>")
+    vs += ('<h2>Guides</h2><ul class="rel">' +
+           "".join(f'<li><a href="/guides/{g["slug"]}">{e(g["h1"])}</a></li>' for g in GUIDES if g["kind"] == kind) + "</ul>")
     text = replace_block(text, "vs", vs)
     path.write_text(text)
 
@@ -1430,7 +1654,8 @@ for g in GUIDES:
                 f'{faq_html}{related(g)}')
     desc = g["desc"] + top_pick_desc(items, g["kind"])
     ld = ld_json(g["h1"], gpath, [("Guides", "/guides"), (g["h1"], gpath)], items, latest_date(items)) + faq_ld
-    write(OUT / f'{g["slug"]}.html', HEAD.format(title=e(g["title"]), desc=e(desc), canon=SITE + gpath, ld=ld) + body + FOOT)
+    gtitle = g["title"] if re.search(r"20\d\d", g["title"]) else f'{g["title"]} ({month_of(items)})'
+    write(OUT / f'{g["slug"]}.html', HEAD.format(title=e(gtitle), desc=e(desc), canon=SITE + gpath, ld=ld) + body + FOOT)
 
 idx = ('<h1>Cost-per-unit guides</h1><p>Ranked comparisons built from the same data as our comparison tools. '
        'For brand against brand, see the <a href="/compare">head-to-head comparisons</a>.</p>'
@@ -1453,7 +1678,21 @@ home = ['<h2>Popular comparisons</h2><ul class="rel">' + "".join(
         ("/guides/ecoflow-vs-bluetti-vs-jackery-vs-anker", "EcoFlow vs Bluetti vs Jackery vs Anker"),
         ("/guides/cheapest-power-station-per-wh", "Cheapest power station per watt-hour"),
         ("/guides/cheapest-protein-powder-per-gram", "Cheapest protein powder per gram"),
-        ("/compare/litime-vs-redodo-lifepo4-batteries", "LiTime vs Redodo"))) + "</ul>"]
+        ("/compare/litime-vs-redodo-lifepo4-batteries", "LiTime vs Redodo"),
+        ("/guides/best-power-station-for-home-backup", "Best power station for home backup"),
+        ("/guides/power-station-runtime-chart", "Power station runtime chart"),
+        ("/guides/naked-whey-vs-gold-standard", "Naked Whey vs Gold Standard"))) + "</ul>"]
+best_now = []
+for sec_, head_ in (("batteries", "LiFePO4 batteries"), ("power", "Power stations"), ("protein", "Protein powder")):
+    xs_ = sorted([x for x in DATA[sec_] if x.get("per") is not None and x.get("availability", "in") == "in"], key=lambda x: x["per"])[:3]
+    best_now.append(f"<li><b>{head_}:</b> " + ", ".join(
+        f'<a href="/products/{x["id"]}">{e(_name(x))}</a> (${x["per"]:.3f}/{UNIT[x["kind"]]})' for x in xs_) + "</li>")
+home.append('<h2>Best value right now</h2><ul class="rel">' + "".join(best_now) + "</ul>")
+DIRECT = {"LiTime", "EcoFlow", "Bluetti", "Anker"}
+mv = [c for c in COMPARE if c["type"] == "model" and DIRECT & {c["x"]["brand"], c["y"]["brand"]}][:12]
+if mv:
+    home.append('<h2>Model vs model</h2><ul class="rel">' +
+                "".join(f'<li><a href="/compare/{c["slug"]}">{e(c["h1"])}</a></li>' for c in mv) + "</ul>")
 for kind, head in home_kinds:
     home.append(f"<h2>{head}</h2><ul class=\"rel\">" +
                 "".join(f'<li><a href="/guides/{g["slug"]}">{e(g["h1"])}</a></li>' for g in GUIDES if g["kind"] == kind) + "</ul>")
@@ -1493,6 +1732,7 @@ PROD = PUB / "products"
 for old_page in PROD.glob("*.html"):
     old_page.unlink()
 PRODUCTS = []
+SCHEMA_AVAIL = {"in": "https://schema.org/InStock", "out": "https://schema.org/OutOfStock", "preorder": "https://schema.org/PreOrder"}
 
 
 def prod_path(x):
@@ -1555,8 +1795,17 @@ for sec, allx in DATA.items():
             qa.append((f'What costs less per {unit_w} than the {name}?',
                        f'Nothing in stock among the {glabel} we track costs less per {unit_w}.'))
         faq_html = ('<h2>Questions</h2><div class="faq">' + "".join(f'<h3>{e(q)}</h3><p>{e(a)}</p>' for q, a in qa) + "</div>")
+        offer = {"@type": "Offer", "price": f'{x["price"]:.2f}', "priceCurrency": "USD", "url": x["url"]}
+        if x.get("availability") in SCHEMA_AVAIL:
+            offer["availability"] = SCHEMA_AVAIL[x["availability"]]
+        product_ld = {"@context": "https://schema.org", "@type": "Product", "name": name,
+                      "brand": {"@type": "Brand", "name": x["brand"]}, "description": desc, "url": f"{SITE}{path}",
+                      "offers": offer,
+                      "additionalProperty": [{"@type": "PropertyValue", "name": f"Price per {unit_w}",
+                                              "value": f'{x["per"]:.3f}', "unitText": f"USD per {UNIT[kind]}"}]}
         ld = ld_tag([
             {"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": f"{SITE}{path}", "dateModified": TODAY.isoformat()},
+            product_ld,
             {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
                 {"@type": "ListItem", "position": 2, "name": NOUN[kind][1].capitalize(), "item": f"{SITE}/{sec}"},
