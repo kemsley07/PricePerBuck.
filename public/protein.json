@@ -9,11 +9,11 @@
   "servings": 73,
   "url": "https://www.optimumnutrition.com/en-us/products/gold-standard-100-whey-protein-powder",
   "price": 131.99,
-  "price_date": "14 Dec 2026",
+  "price_date": "28 Dec 2026",
   "price_source": "Optimum Nutrition",
   "note": "",
   "check": {
-   "url": "https://www.optimumnutrition.com/products/gold-standard-100-whey-protein-powder",
+   "url": "https://www.optimumnutrition.com/en-us/products/gold-standard-100-whey-protein-powder",
    "variant": "(5 lb)"
   },
   "also": [
@@ -33,11 +33,11 @@
   "servings": 29,
   "url": "https://www.optimumnutrition.com/en-us/products/gold-standard-100-whey-protein-powder",
   "price": 74.49,
-  "price_date": "11 Dec 2026",
+  "price_date": "28 Dec 2026",
   "price_source": "Optimum Nutrition",
   "note": "",
   "check": {
-   "url": "https://www.optimumnutrition.com/products/gold-standard-100-whey-protein-powder",
+   "url": "https://www.optimumnutrition.com/en-us/products/gold-standard-100-whey-protein-powder",
    "variant": "(2 lb)"
   },
   "also": [
@@ -55,23 +55,44 @@
   "serving_g": 30,
   "protein_per_serving_g": 25,
   "servings": 76,
-  "url": "https://dymatize.com/iso100",
+  "url": "https://www.vitacost.com/products/dymatize-iso100-hydrolyzed-100-whey-protein-isolate-gourmet-vanilla-5-lb-2-3-kg-66697",
   "also": [
    {
     "store": "Amazon",
     "url": "https://www.amazon.com/s?k=Dymatize+ISO100+Hydrolyzed+Whey+Isolate+5+lb&tag=priceperbuck-20"
    }
-  ]
+  ],
+  "price": 188.87,
+  "price_date": "28 Dec 2026",
+  "price_source": "Vitacost",
+  "note": "Gourmet Vanilla; Dymatize doesn't sell on its own site",
+  "check": {
+   "type": "ldjson",
+   "url": "https://www.vitacost.com/products/dymatize-iso100-hydrolyzed-100-whey-protein-isolate-gourmet-vanilla-5-lb-2-3-kg-66697"
+  }
  },
  {
   "brand": "Isopure",
-  "name": "Zero Carb Whey Isolate 3 lb",
+  "name": "Zero Carb Unflavored Whey Isolate 2.55 lb",
   "type": "Isolate",
-  "size_g": 1360,
-  "serving_g": 31,
+  "size_g": 1157,
+  "serving_g": 29,
   "protein_per_serving_g": 25,
-  "servings": 44,
-  "url": "https://www.amazon.com/s?k=Isopure+Zero+Carb+3+lb&tag=priceperbuck-20"
+  "servings": 40,
+  "url": "https://www.theisopurecompany.com/products/unflavored-protein-powder",
+  "price": 103.49,
+  "price_date": "28 Dec 2026",
+  "price_source": "Isopure",
+  "check": {
+   "url": "https://www.theisopurecompany.com/products/unflavored-protein-powder",
+   "variant": "Unflavored / 40 Servings"
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Isopure+Zero+Carb+Unflavored&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Naked Nutrition",
@@ -129,14 +150,18 @@
   "servings": 53,
   "url": "https://www.optimumnutrition.com/en-us/products/gold-standard-100-casein-protein-powder",
   "price": 97.49,
-  "price_date": "11 Dec 2026",
+  "price_date": "28 Dec 2026",
   "price_source": "Optimum Nutrition",
   "also": [
    {
     "store": "Amazon",
     "url": "https://www.amazon.com/s?k=Optimum+Nutrition+Gold+Standard+100%25+Casein+4+lb&tag=priceperbuck-20"
    }
-  ]
+  ],
+  "check": {
+   "url": "https://www.optimumnutrition.com/en-us/products/gold-standard-100-casein-protein-powder",
+   "variant": "Creamy Vanilla / 53 Servings"
+  }
  },
  {
   "brand": "Naked Nutrition",
@@ -273,7 +298,10 @@
     "store": "Amazon",
     "url": "https://www.amazon.com/s?k=Sunwarrior+Active+Protein+1+kg&tag=priceperbuck-20"
    }
-  ]
+  ],
+  "check": {
+   "url": "https://sunwarrior.com/products/active-protein"
+  }
  },
  {
   "brand": "Naked Nutrition",
