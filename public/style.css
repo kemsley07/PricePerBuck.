@@ -96,3 +96,12 @@ details.good summary{color:#167a42}details.catch summary{color:#b83232}
 .go{margin:.45rem 0 0;display:flex;flex-wrap:wrap;gap:.4rem}
 .btn.sm{padding:.45rem .8rem;font-size:.92rem}
 .go .btn.alt{margin:0}
+.oos-badge{display:inline-block;margin-left:.5em;padding:.1rem .45rem;border-radius:.3rem;background:#b42318;color:#fff;font-size:.75rem;font-weight:800;vertical-align:middle}
+.oos-badge.pre{background:#8a5a00}
+li.oos>div:first-child>*:not(.alt-buy),li.oos .unit{opacity:.6}
+.alt-buy{margin:.5rem 0 0;padding:.45rem .6rem;background:var(--card);border-left:4px solid var(--tag);font-size:.92rem}
+.alt-buy .btn.sm{margin-left:.3rem}
+.btn.tb{display:block;width:max-content;margin:.35rem 0 .2rem}
+.topbuy{background:var(--card);border-left:6px solid var(--tag);padding:.6rem .8rem;margin:.6rem 0}
+.topbuy .btn.sm{margin-left:.3rem}
+@media(max-width:600px){main>h1{font-size:1.75rem;margin-top:1rem}main>h1+p{font-size:.92rem}}

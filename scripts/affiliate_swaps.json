@@ -1,0 +1,60 @@
+{
+ "_how": "When a brand approves you, fill its network fields and set enabled true, then run python3 scripts/apply_affiliates.py && python3 build_guides.py. Awin: mid is the advertiser ID shown on the programme page. Products already on a direct link are left alone.",
+ "Jackery": {
+  "network": "Awin",
+  "mid": null,
+  "status": "Applied on Awin, pending (Jackery US)",
+  "enabled": false
+ },
+ "Redodo": {
+  "network": "Awin",
+  "mid": null,
+  "status": "Applied on Awin, pending (Redodo Power)",
+  "enabled": false
+ },
+ "Epoch": {
+  "network": "Refersion",
+  "link": null,
+  "status": "Applied on Refersion, pending",
+  "enabled": false
+ },
+ "Naked Nutrition": {
+  "network": "CJ",
+  "link": null,
+  "status": "Programme is on CJ; CJ can't activate (no South Africa payout yet)",
+  "enabled": false
+ },
+ "Orgain": {
+  "network": "Refersion",
+  "link": null,
+  "status": "Not applied; Refersion's own partner programme declined you 18 Dec",
+  "enabled": false
+ },
+ "Transparent Labs": {
+  "network": "Impact",
+  "link": null,
+  "status": "Needs an Impact account (yours to open)",
+  "enabled": false
+ },
+ "Sunwarrior": {
+  "network": "Impact",
+  "link": null,
+  "status": "Needs an Impact account (yours to open)",
+  "enabled": false
+ },
+ "Battle Born": {
+  "network": null,
+  "status": "No US affiliate programme found; Sovrn only",
+  "enabled": false
+ },
+ "Optimum Nutrition": {
+  "network": null,
+  "status": "No US programme open to you found; Sovrn only",
+  "enabled": false
+ },
+ "Dymatize": {
+  "network": null,
+  "status": "Priced from Vitacost; Vitacost runs its own programme (not applied)",
+  "enabled": false
+ }
+}
