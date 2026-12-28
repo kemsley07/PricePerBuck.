@@ -2,6 +2,8 @@
 
 For every product with a "check" entry ({"url": ".../products/<handle>", "variant": "<exact or partial variant title>"}),
 fetch the store's public product JSON (<url>.js), read the price and stock of that variant, then:
+(Stores that aren't Shopify, or hide that JSON, use {"type": "ldjson", "url": ..., "sku": "<optional>"}: the price and stock
+are read from the page's schema.org Product markup, the offer with that SKU or else the first offer.)
   - update price, price_date and (for power/batteries) availability in the product file
   - append today's price to public/price_history.json
 
@@ -13,6 +15,7 @@ Run:  python3 scripts/price_check.py   (then python3 build_guides.py)
 import datetime
 import json
 import pathlib
+import re
 import sys
 import urllib.request
 
@@ -32,6 +35,38 @@ def fetch(url):
     req = urllib.request.Request(url.rstrip("/") + ".js", headers={"User-Agent": UA, "Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.loads(r.read().decode("utf-8"))
+
+
+BROWSER_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+AVAIL = {"instock": True, "preorder": True, "presale": True, "backorder": True, "limitedavailability": True,
+         "soldout": False, "outofstock": False, "discontinued": False}
+
+
+def fetch_ld(url, sku=None):
+    """Price and stock from a page's schema.org Product markup, as a Shopify-style variant dict."""
+    req = urllib.request.Request(url, headers={"User-Agent": BROWSER_UA, "Accept": "text/html", "Accept-Language": "en-US"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        html = r.read().decode("utf-8", "replace")
+    offers = []
+    for m in re.finditer(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', html, re.S):
+        try:
+            d = json.loads(m.group(1).strip())
+        except ValueError:
+            continue
+        for x in (d if isinstance(d, list) else d.get("@graph", [d])):
+            if isinstance(x, dict) and "Product" in str(x.get("@type")):
+                o = x.get("offers") or []
+                for y in (o if isinstance(o, list) else o.get("offers", [o]) if isinstance(o, dict) else []):
+                    if isinstance(y, dict) and (y.get("price") or y.get("lowPrice")):
+                        offers.append(y)
+    if sku:
+        offers = [o for o in offers if str(o.get("sku")) == sku]
+    if not offers:
+        return None
+    o = offers[0]
+    a = str(o.get("availability") or "InStock").rsplit("/", 1)[-1].lower()
+    return {"title": o.get("sku") or "", "price": round(float(o.get("price") or o.get("lowPrice")) * 100),
+            "available": AVAIL.get(a, True), "preorder": a in ("preorder", "presale")}
 
 
 def pick(variants, want):
@@ -58,12 +93,15 @@ for fn in FILES:
             continue
         key = f'{fn}:{p["brand"]}:{p["name"]}'
         try:
-            data = cache.get(chk["url"]) or fetch(chk["url"])
-            cache[chk["url"]] = data
+            if chk.get("type") == "ldjson":
+                v = fetch_ld(chk["url"], chk.get("sku"))
+            else:
+                data = cache.get(chk["url"]) or fetch(chk["url"])
+                cache[chk["url"]] = data
+                v = pick(data.get("variants", []), chk.get("variant"))
         except Exception as e:  # network, 404, bot wall: skip, keep old data
             log.append(f"SKIP {key}: {e}")
             continue
-        v = pick(data.get("variants", []), chk.get("variant"))
         if not v:
             log.append(f"SKIP {key}: variant {chk.get('variant')!r} not found")
             continue
@@ -77,11 +115,11 @@ for fn in FILES:
         p["price"] = price
         p["price_date"] = label
         if fn != "protein":
-            avail = "in" if v.get("available") else "out"
+            avail = ("preorder" if v.get("preorder") else "in") if v.get("available") else "out"
             if p.get("availability") != avail:
                 log.append(f"STOCK {key}: {p.get('availability')} -> {avail}")
             p["availability"] = avail
-            if p.get("note") in ("Sold out at check", "Pre-order"):
+            if p.get("note") in ("Sold out at check", "Pre-order") and avail == "in":
                 p.pop("note")
         h = hist.setdefault(key, [])
         if h and h[-1][0] == iso:

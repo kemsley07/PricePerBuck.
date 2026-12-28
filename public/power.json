@@ -46,7 +46,11 @@
     "store": "Amazon",
     "url": "https://www.amazon.com/s?k=Jackery+Explorer+300D&tag=priceperbuck-20"
    }
-  ]
+  ],
+  "check": {
+   "url": "https://www.jackery.com/products/jackery-explorer-300d-portable-power-station",
+   "variant": "Explorer 300D Portable Power Station"
+  }
  },
  {
   "brand": "Jackery",
@@ -204,7 +208,11 @@
     "store": "Amazon",
     "url": "https://www.amazon.com/s?k=Jackery+Explorer+2000+v2&tag=priceperbuck-20"
    }
-  ]
+  ],
+  "check": {
+   "url": "https://www.jackery.com/products/jackery-explorer-2000-v2-portable-power-station",
+   "variant": "Explorer 2000 v2 Portable Power Station"
+  }
  },
  {
   "brand": "Jackery",
@@ -703,13 +711,14 @@
   "price_date": "11 Dec 2026",
   "price_source": "Bluetti",
   "url": "https://www.awin1.com/cread.php?awinmid=59271&awinaffid=3187066&ued=https%3A%2F%2Fwww.bluettipower.com%2Fproducts%2Fapex-300-home-battery-backup",
-  "availability": "in",
+  "availability": "out",
   "also": [
    {
     "store": "Amazon",
     "url": "https://www.amazon.com/s?k=Bluetti+Apex+300+%2B+B300K&tag=priceperbuck-20"
    }
-  ]
+  ],
+  "note": "Bundle no longer on Bluetti's page; Apex 300 alone sold there"
  },
  {
   "brand": "Anker",
@@ -731,7 +740,12 @@
     "store": "Amazon",
     "url": "https://www.amazon.com/s?k=Anker+SOLIX+C1000+Gen+2&tag=priceperbuck-20"
    }
-  ]
+  ],
+  "check": {
+   "type": "ldjson",
+   "url": "https://www.ankersolix.com/products/c1000-gen2",
+   "sku": "A17631A1"
+  }
  },
  {
   "brand": "Anker",
@@ -758,7 +772,12 @@
     "store": "Amazon",
     "url": "https://www.amazon.com/s?k=Anker+SOLIX+C2000+Gen+2&tag=priceperbuck-20"
    }
-  ]
+  ],
+  "check": {
+   "type": "ldjson",
+   "url": "https://www.ankersolix.com/products/c2000-gen2",
+   "sku": "A17831A1"
+  }
  },
  {
   "brand": "EcoFlow",
@@ -955,7 +974,11 @@
     "store": "Amazon",
     "url": "https://www.amazon.com/s?k=Bluetti+Premium+100+V2&tag=priceperbuck-20"
    }
-  ]
+  ],
+  "check": {
+   "url": "https://www.bluettipower.com/products/bluetti-premium-100-v2-portable-power-station",
+   "variant": "Premium 100 V2| 2,000W 1,024Wh"
+  }
  },
  {
   "brand": "Anker",
@@ -979,7 +1002,12 @@
     "store": "Amazon",
     "url": "https://www.amazon.com/s?k=Anker+SOLIX+S2000&tag=priceperbuck-20"
    }
-  ]
+  ],
+  "check": {
+   "type": "ldjson",
+   "url": "https://www.ankersolix.com/products/s2000-portable-power-station",
+   "sku": "AS220111"
+  }
  },
  {
   "brand": "Anker",
@@ -989,7 +1017,7 @@
   "price": 2999.99,
   "price_date": "19 Dec 2026",
   "price_source": "Anker SOLIX",
-  "url": "https://click.linksynergy.com/deeplink?id=wZAr8kD1EW4&mid=53552&murl=https%3A%2F%2Fwww.ankersolix.com%2Fproducts%2Ff3800",
+  "url": "https://click.linksynergy.com/deeplink?id=wZAr8kD1EW4&mid=53552&murl=https%3A%2F%2Fwww.ankersolix.com%2Fproducts%2Ff3800-plus",
   "availability": "in",
   "weight_lb": 136.7,
   "also": [
@@ -997,6 +1025,11 @@
     "store": "Amazon",
     "url": "https://www.amazon.com/s?k=Anker+SOLIX+F3800+Plus&tag=priceperbuck-20"
    }
-  ]
+  ],
+  "check": {
+   "type": "ldjson",
+   "url": "https://www.ankersolix.com/products/f3800-plus",
+   "sku": "A1790112"
+  }
  }
 ]

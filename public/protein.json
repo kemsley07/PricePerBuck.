@@ -13,7 +13,7 @@
   "price_source": "Optimum Nutrition",
   "note": "",
   "check": {
-   "url": "https://www.optimumnutrition.com/products/gold-standard-100-whey-protein-powder",
+   "url": "https://www.optimumnutrition.com/en-us/products/gold-standard-100-whey-protein-powder",
    "variant": "(5 lb)"
   },
   "also": [
@@ -37,7 +37,7 @@
   "price_source": "Optimum Nutrition",
   "note": "",
   "check": {
-   "url": "https://www.optimumnutrition.com/products/gold-standard-100-whey-protein-powder",
+   "url": "https://www.optimumnutrition.com/en-us/products/gold-standard-100-whey-protein-powder",
    "variant": "(2 lb)"
   },
   "also": [
@@ -136,7 +136,11 @@
     "store": "Amazon",
     "url": "https://www.amazon.com/s?k=Optimum+Nutrition+Gold+Standard+100%25+Casein+4+lb&tag=priceperbuck-20"
    }
-  ]
+  ],
+  "check": {
+   "url": "https://www.optimumnutrition.com/en-us/products/gold-standard-100-casein-protein-powder",
+   "variant": "Creamy Vanilla / 53 Servings"
+  }
  },
  {
   "brand": "Naked Nutrition",
@@ -273,7 +277,10 @@
     "store": "Amazon",
     "url": "https://www.amazon.com/s?k=Sunwarrior+Active+Protein+1+kg&tag=priceperbuck-20"
    }
-  ]
+  ],
+  "check": {
+   "url": "https://sunwarrior.com/products/active-protein"
+  }
  },
  {
   "brand": "Naked Nutrition",
