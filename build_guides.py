@@ -1233,8 +1233,36 @@ def related(cur):
             "".join(f'<li><a href="/guides/{g["slug"]}">{e(g["h1"])}</a></li>' for g in same) + "</ul>")
 
 
+TITLE_MAX = 60  # Google cuts titles off at roughly 60 characters
+TITLE_STEPS = [
+    (r" \| PricePerBuck$", ""),
+    (r" \((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4}\)", ""),
+    (r": Real \$/(Wh|g) Breakdown", r": $/\1 compared"),
+    (r": every model ranked by cost per (Wh|g)", r" ranked by $/\1"),
+    (r" protein powders?(?= prices|:)", ""),
+    (r" power stations(?=:)", ""),
+    (r": real cost per gram of protein", ": cost per gram"),
+    (r" price per (Wh|g): (\$[0-9.]+/(?:Wh|g))$", r": \2"),
+    (r" \([^)]*\)", ""),
+    (r": cost per (Wh|watt-hour) compared$", ""),
+    (r" Bluetooth\b", " BT"),
+    (r": (?:\$/(?:Wh|g) compared|cost per gram)$", ""),
+]
+
+
+def short_title(t):
+    """Shorten a page title step by step, stopping as soon as it fits."""
+    t = html.unescape(t)
+    for pat, rep in TITLE_STEPS:
+        if len(t) <= TITLE_MAX:
+            break
+        t = re.sub(pat, rep, t)
+    return html.escape(t, quote=False)
+
+
 def write(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
+    text = re.sub(r"<title>(.*?)</title>", lambda m: f"<title>{short_title(m.group(1))}</title>", text, count=1, flags=re.S)
     path.write_text(text)
 
 
@@ -1885,7 +1913,9 @@ for sec, allx in DATA.items():
                 + "".join(f' <a class="btn alt" href="{e(o["url"])}" rel="nofollow sponsored">Also on {e(o["store"])}</a>' for o in x.get("also", []))
                 + '</p>'
                 f'<p><small>Price checked {e(x.get("price_date", ""))} on {e(x.get("price_source") or x["brand"])}\'s own site. '
-                f'Prices change, so check before you buy.</small></p>'
+                f'Prices change, so check before you buy.'
+                + (' This price is over 2 weeks old.' if pdate(x.get("price_date")) and (datetime.date.today() - pdate(x.get("price_date"))).days > 14 else "")
+                + '</small></p>'
                 f'{alt}{h2h_html}{faq_html}{rel}')
         write(PROD / f'{x["id"]}.html', HEAD.format(title=e(title), desc=e(desc), canon=SITE + path, ld=ld) + body + FOOT)
         PRODUCTS.append(x["id"])
