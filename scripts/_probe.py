@@ -1,9 +1,8 @@
-import json, urllib.request
-UA = "Mozilla/5.0 (compatible; PricePerBuckBot/1.0; +https://priceperbuck.com/about)"
-for u in ["https://www.theisopurecompany.com/products/flavored-protein-powder.js", "https://www.theisopurecompany.com/products/unflavored-protein-powder.js"]:
-    try:
-        r = urllib.request.Request(u, headers={"User-Agent": UA, "Accept": "application/json"})
-        d = json.loads(urllib.request.urlopen(r, timeout=30).read())
-        print("ISO", u, d.get("title"))
-        for v in d["variants"]: print("   V", repr(v["title"]), v["price"] / 100, v.get("available"))
-    except Exception as e: print("ISOFAIL", u, e)
+import sys; sys.path.insert(0, "scripts")
+import importlib.util
+spec = importlib.util.spec_from_file_location("pc", "scripts/price_check.py")
+src = open("scripts/price_check.py").read().split("hist = json.loads")[0]
+ns = {}; exec(src, ns)
+for u in ["https://www.vitaminshoppe.com/p/-/d4-3005", "https://www.vitacost.com/products/dymatize-iso100-hydrolyzed-100-whey-protein-isolate-gourmet-vanilla-5-lb-2-3-kg-66697"]:
+    try: print("LD", u, ns["fetch_ld"](u))
+    except Exception as e: print("LDFAIL", u, e)

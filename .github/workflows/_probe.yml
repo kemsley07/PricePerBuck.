@@ -10,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/_probe.py
-      - run: python3 scripts/price_check.py
+      - run: echo skip
       - name: Commit prices to this branch
         run: |
           git config user.name "ppb-price-bot"
