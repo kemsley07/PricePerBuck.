@@ -2340,7 +2340,7 @@
     }
    ],
    "auto_check": true,
-   "availability": null,
+   "availability": "out",
    "brand": "Sunwarrior",
    "category": "Protein",
    "direct": false,
@@ -2352,7 +2352,7 @@
    "network": "Sovrn only",
    "page": "/products/sunwarrior-active-protein-1-kg",
    "price": 49.97,
-   "price_date": "2026-12-11",
+   "price_date": "2026-12-28",
    "price_source": "Sunwarrior",
    "store": "sunwarrior.com",
    "url": "https://sunwarrior.com/products/active-protein"
@@ -2794,7 +2794,7 @@
    "network": "Sovrn only",
    "page": "/products/sunwarrior-organic-pea-protein-1220-g-unflavored",
    "price": 34.97,
-   "price_date": "2026-12-14",
+   "price_date": "2026-12-28",
    "price_source": "Sunwarrior",
    "store": "sunwarrior.com",
    "url": "https://sunwarrior.com/products/organic-pea-protein-powder-unflavored"

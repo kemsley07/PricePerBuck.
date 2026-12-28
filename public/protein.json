@@ -289,10 +289,10 @@
   "protein_per_serving_g": 30,
   "servings": 20,
   "price": 49.97,
-  "price_date": "11 Dec 2026",
+  "price_date": "28 Dec 2026",
   "price_source": "Sunwarrior",
   "url": "https://sunwarrior.com/products/active-protein",
-  "note": "Out of stock at check; serving size worked out from 1000 g / 20",
+  "note": "Vanilla, out of stock on Sunwarrior's site 28 Dec; serving size worked out from 1000 g / 20",
   "also": [
    {
     "store": "Amazon",
@@ -301,7 +301,8 @@
   ],
   "check": {
    "url": "https://sunwarrior.com/products/active-protein"
-  }
+  },
+  "availability": "out"
  },
  {
   "brand": "Naked Nutrition",
@@ -681,7 +682,7 @@
   "servings": 35,
   "url": "https://sunwarrior.com/products/organic-pea-protein-powder-unflavored",
   "price": 34.97,
-  "price_date": "14 Dec 2026",
+  "price_date": "28 Dec 2026",
   "price_source": "Sunwarrior",
   "check": {
    "url": "https://sunwarrior.com/products/organic-pea-protein-powder-unflavored"
