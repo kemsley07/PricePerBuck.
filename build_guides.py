@@ -1521,9 +1521,15 @@ def product_li(sec, p):
         if lo is not None:
             t += f" 30-day low ${plain_num(lo)}." if lo < p["price"] else " Lowest price in the last 30 days."
         info.append(f'<small class="checked">{e(t)}</small>')
-    if p.get("also"):
-        info.append('<small class="checked also">Also at: ' + ", ".join(
-            f'<a href="{e(o["url"])}" rel="sponsored nofollow noopener" target="_blank">{e(o["store"])}</a>' for o in p["also"]) + "</small>")
+    # A clear button to the store on every row, so nobody has to guess that the product name is the link.
+    go = []
+    if p.get("url"):
+        go.append(f'<a class="btn sm" href="{e(p["url"])}" rel="sponsored nofollow noopener" target="_blank">'
+                  f'Check price at {e(p.get("price_source") or p["brand"])}</a>')
+    go += [f'<a class="btn sm alt" href="{e(o["url"])}" rel="sponsored nofollow noopener" target="_blank">{e(o["store"])}</a>'
+           for o in p.get("also", [])]
+    if go:
+        info.append('<p class="go">' + "".join(go) + "</p>")
     d = p.get("deal")
     if d:
         info.append(
@@ -1686,7 +1692,9 @@ best_now = []
 for sec_, head_ in (("batteries", "LiFePO4 batteries"), ("power", "Power stations"), ("protein", "Protein powder")):
     xs_ = sorted([x for x in DATA[sec_] if x.get("per") is not None and x.get("availability", "in") == "in"], key=lambda x: x["per"])[:3]
     best_now.append(f"<li><b>{head_}:</b> " + ", ".join(
-        f'<a href="/products/{x["id"]}">{e(_name(x))}</a> (${x["per"]:.3f}/{UNIT[x["kind"]]})' for x in xs_) + "</li>")
+        f'<a href="/products/{x["id"]}">{e(_name(x))}</a> (${x["per"]:.3f}/{UNIT[x["kind"]]}'
+        + (f', <a href="{e(x["url"])}" rel="sponsored nofollow noopener" target="_blank">check price</a>' if x.get("url") else "")
+        + ")" for x in xs_) + "</li>")
 home.append('<h2>Best value right now</h2><ul class="rel">' + "".join(best_now) + "</ul>")
 DIRECT = {"LiTime", "EcoFlow", "Bluetti", "Anker"}
 mv = [c for c in COMPARE if c["type"] == "model" and DIRECT & {c["x"]["brand"], c["y"]["brand"]}][:12]
