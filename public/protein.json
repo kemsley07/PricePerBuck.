@@ -55,23 +55,44 @@
   "serving_g": 30,
   "protein_per_serving_g": 25,
   "servings": 76,
-  "url": "https://dymatize.com/iso100",
+  "url": "https://www.vitacost.com/products/dymatize-iso100-hydrolyzed-100-whey-protein-isolate-gourmet-vanilla-5-lb-2-3-kg-66697",
   "also": [
    {
     "store": "Amazon",
     "url": "https://www.amazon.com/s?k=Dymatize+ISO100+Hydrolyzed+Whey+Isolate+5+lb&tag=priceperbuck-20"
    }
-  ]
+  ],
+  "price": 188.87,
+  "price_date": "28 Dec 2026",
+  "price_source": "Vitacost",
+  "note": "Gourmet Vanilla; Dymatize doesn't sell on its own site",
+  "check": {
+   "type": "ldjson",
+   "url": "https://www.vitacost.com/products/dymatize-iso100-hydrolyzed-100-whey-protein-isolate-gourmet-vanilla-5-lb-2-3-kg-66697"
+  }
  },
  {
   "brand": "Isopure",
-  "name": "Zero Carb Whey Isolate 3 lb",
+  "name": "Zero Carb Unflavored Whey Isolate 2.55 lb",
   "type": "Isolate",
-  "size_g": 1360,
-  "serving_g": 31,
+  "size_g": 1157,
+  "serving_g": 29,
   "protein_per_serving_g": 25,
-  "servings": 44,
-  "url": "https://www.amazon.com/s?k=Isopure+Zero+Carb+3+lb&tag=priceperbuck-20"
+  "servings": 40,
+  "url": "https://www.theisopurecompany.com/products/unflavored-protein-powder",
+  "price": 103.49,
+  "price_date": "28 Dec 2026",
+  "price_source": "Isopure",
+  "check": {
+   "url": "https://www.theisopurecompany.com/products/unflavored-protein-powder",
+   "variant": "Unflavored / 40 Servings"
+  },
+  "also": [
+   {
+    "store": "Amazon",
+    "url": "https://www.amazon.com/s?k=Isopure+Zero+Carb+Unflavored&tag=priceperbuck-20"
+   }
+  ]
  },
  {
   "brand": "Naked Nutrition",

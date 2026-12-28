@@ -1515,6 +1515,9 @@ def product_li(sec, p):
         info.append(f'<small class="lead">Same usable energy as about {p["watt_hours"] / 600:.1f} × 12V 100Ah lead-acid (run to 50%)</small>')
     if p.get("price"):
         t = f'Price checked {p["price_date"]} on {p["price_source"]} site' + (f' ({p["note"]})' if p.get("note") else "") + "."
+        pd_ = pdate(p.get("price_date"))
+        if pd_ and (datetime.date.today() - pd_).days > 14:
+            t += " This price is over 2 weeks old, so check the store."
         if "amazon." in p.get("url", ""):
             t += " Amazon price may differ."
         lo = low30(sec, p)
