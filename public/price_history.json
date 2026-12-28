@@ -55,6 +55,24 @@
    879.0
   ]
  ],
+ "batteries:Epoch:12V 100Ah Eco Series": [
+  [
+   "2026-12-28",
+   325.0
+  ]
+ ],
+ "batteries:Epoch:12V 314Ah Eco Series": [
+  [
+   "2026-12-28",
+   849.0
+  ]
+ ],
+ "batteries:Epoch:48V 125Ah Essential Series": [
+  [
+   "2026-12-28",
+   2199.0
+  ]
+ ],
  "batteries:LiTime:12V 100Ah ComFlex Smart": [
   [
    "2026-12-14",
@@ -379,6 +397,30 @@
    859.99
   ]
  ],
+ "power:Anker:SOLIX C1000 Gen 2": [
+  [
+   "2026-12-28",
+   529.99
+  ]
+ ],
+ "power:Anker:SOLIX C2000 Gen 2": [
+  [
+   "2026-12-28",
+   999.99
+  ]
+ ],
+ "power:Anker:SOLIX F3800 Plus": [
+  [
+   "2026-12-28",
+   2999.99
+  ]
+ ],
+ "power:Anker:SOLIX S2000": [
+  [
+   "2026-12-28",
+   749.99
+  ]
+ ],
  "power:Bluetti:AC180": [
   [
    "2026-12-14",
@@ -519,6 +561,12 @@
   [
    "2026-12-28",
    999.0
+  ]
+ ],
+ "power:Bluetti:Premium 100 V2": [
+  [
+   "2026-12-28",
+   849.0
   ]
  ],
  "power:EcoFlow:DELTA 3": [
@@ -715,6 +763,12 @@
    949.0
   ]
  ],
+ "power:Jackery:Explorer 2000 v2": [
+  [
+   "2026-12-28",
+   999.0
+  ]
+ ],
  "power:Jackery:Explorer 300": [
   [
    "2026-12-14",
@@ -741,6 +795,12 @@
   [
    "2026-12-28",
    299.0
+  ]
+ ],
+ "power:Jackery:Explorer 300D": [
+  [
+   "2026-12-28",
+   249.0
   ]
  ],
  "power:Jackery:Explorer 5000 Plus": [
@@ -1021,6 +1081,24 @@
   [
    "2026-12-28",
    74.99
+  ]
+ ],
+ "protein:Optimum Nutrition:Gold Standard 100% Casein 4 lb": [
+  [
+   "2026-12-28",
+   97.49
+  ]
+ ],
+ "protein:Optimum Nutrition:Gold Standard 100% Whey 2 lb (isolate-led blend)": [
+  [
+   "2026-12-28",
+   74.49
+  ]
+ ],
+ "protein:Optimum Nutrition:Gold Standard 100% Whey 5 lb (isolate-led blend)": [
+  [
+   "2026-12-28",
+   131.99
   ]
  ],
  "protein:Orgain:Grass Fed Whey Protein 24 oz unflavored": [
