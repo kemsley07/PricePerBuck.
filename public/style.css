@@ -25,7 +25,7 @@ footer{color:var(--mute);font-size:.85rem;border-top:1px solid var(--line);margi
 
 small.checked{display:block;margin-top:2px;opacity:.75}
 #more{border:1px solid var(--line);background:var(--card);padding:.6rem .9rem .3rem;margin:0 0 1rem}
-#more legend{font-weight:800;padding:0 .3rem}
+#more summary{font-weight:800;cursor:pointer;padding:.2rem 0 .3rem}
 .checks,.fit{display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center;margin-bottom:.5rem}
 .checks label{display:flex;gap:.35rem;align-items:center}
 .checks input{width:auto;padding:0}
@@ -93,3 +93,6 @@ details.good summary{color:#167a42}details.catch summary{color:#b83232}
 .btn{display:inline-block;background:var(--tag);color:#14213d;font-weight:700;text-decoration:none;padding:.6rem 1rem;border-radius:.5rem}
 .btn.alt{background:transparent;border:2px solid var(--tag);margin:.3rem 0 0 .3rem}
 .pd{font-size:.78em;margin-left:.5em;white-space:nowrap}
+.go{margin:.45rem 0 0;display:flex;flex-wrap:wrap;gap:.4rem}
+.btn.sm{padding:.45rem .8rem;font-size:.92rem}
+.go .btn.alt{margin:0}
