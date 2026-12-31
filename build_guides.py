@@ -320,9 +320,26 @@ def pwr_spec(x):
     return ", ".join(bits)
 
 
+def store_of(x):
+    return x.get("price_source") or x["brand"]
+
+
+def buy_text(x):
+    """Label for the store button: BUY when it can be bought, honest wording when it can't."""
+    av = x.get("availability", "in")
+    st = store_of(x)
+    if av == "out" or "out of stock" in (x.get("note") or "").lower():
+        return f"Check stock at {st}"
+    return f"BUY at {st}"
+
+
+def also_text(o):
+    return f'Buy on {o["store"]}'
+
+
 def buy_btn(x):
     return (f'<a class="btn sm tb" href="{e(x["url"])}" rel="nofollow sponsored noopener" target="_blank">'
-            f'Check price at {e(x.get("price_source") or x["brand"])}</a>') if x.get("url") else ""
+            f'{e(buy_text(x))}</a>') if x.get("url") else ""
 
 
 def table(items, spec, path=None):
@@ -652,7 +669,7 @@ def sticker_table(items, title, n=12):
     rows = "".join(
         f'<tr><td>{i}</td><td><a href="/products/{x["id"]}">{e(_name(x))}</a><small>{e(_size(x))}</small></td>'
         f'<td><b>{money(x["price"])}</b></td><td>{_per(x)}</td><td>{e(x.get("price_source") or x["brand"])}</td>'
-        f'<td><a class="btn" href="{e(x["url"])}" rel="nofollow sponsored">Check price</a></td></tr>'
+        f'<td><a class="btn" href="{e(x["url"])}" rel="nofollow sponsored noopener" target="_blank">{"BUY" if buy_text(x).startswith("BUY") else e(buy_text(x).split(" at ")[0])}</a></td></tr>'
         for i, x in enumerate(r, 1))
     return (f'<h2>{e(title)}</h2><div class="tbl"><table><thead><tr><th>#</th><th>Product</th><th>Price</th>'
             '<th>Per unit</th><th>Sold by</th><th></th></tr></thead><tbody>' + rows + "</tbody></table></div>")
@@ -680,7 +697,7 @@ def watt_table(items, n=15):
     rows = "".join(
         f'<tr><td>{i}</td><td><a href="/products/{x["id"]}">{e(_name(x))}</a><small>{x["watt_hours"]:,.0f} Wh battery</small></td>'
         f'<td>{x["output_watts"]:,}W</td><td>{money(x["price"])}</td><td><b>${x["price"] / x["output_watts"]:.2f}/W</b></td>'
-        f'<td><a class="btn" href="{e(x["url"])}" rel="nofollow sponsored">Check price</a></td></tr>'
+        f'<td><a class="btn" href="{e(x["url"])}" rel="nofollow sponsored noopener" target="_blank">{"BUY" if buy_text(x).startswith("BUY") else e(buy_text(x).split(" at ")[0])}</a></td></tr>'
         for i, x in enumerate(r, 1))
     return ('<h2>Cheapest per watt of inverter output</h2><div class="tbl"><table><thead><tr><th>#</th><th>Power station</th>'
             '<th>AC output</th><th>Price</th><th>$/W</th><th></th></tr></thead><tbody>' + rows + "</tbody></table></div>")
@@ -1471,7 +1488,7 @@ def model_page(c):
            f'<th><a href="/products/{y["id"]}">{e(ny)}</a></th></tr></thead>'
            f'<tbody>{spec_rows(x, y)}</tbody></table></div>')
     buys = '<p class="buy">' + " ".join(
-        f'<a class="cta" href="{e(p["url"])}" rel="nofollow sponsored noopener" target="_blank">Check {e(p["brand"])} price</a>'
+        f'<a class="cta" href="{e(p["url"])}" rel="nofollow sponsored noopener" target="_blank">{e(buy_text(p))}</a>'
         for p in (x, y)) + "</p>"
     shares = '<p class="buy">' + " ".join(
         share_btn(f'/{SECTION[kind]}#p-{p["id"]}', f'{p["brand"]} {p["name"]}', label=f'Share the {p["brand"]}')
@@ -1548,7 +1565,7 @@ def alt_html(x, section_items):
     return (f'<p class="alt-buy"><b>In stock instead:</b> <a href="/products/{y["id"]}">{e(y["brand"])} {e(y["name"])}</a> '
             f'at ${y["per"]:.3f}/{UNIT[y["kind"]]} '
             f'<a class="btn sm" href="{e(y["url"])}" rel="sponsored nofollow noopener" target="_blank">'
-            f'Check price at {e(y.get("price_source") or y["brand"])}</a></p>')
+            f'{e(buy_text(y))}</a></p>')
 
 
 def product_li(sec, p):
@@ -1592,8 +1609,8 @@ def product_li(sec, p):
     go = []
     if p.get("url"):
         go.append(f'<a class="btn sm" href="{e(p["url"])}" rel="sponsored nofollow noopener" target="_blank">'
-                  f'Check price at {e(p.get("price_source") or p["brand"])}</a>')
-    go += [f'<a class="btn sm alt" href="{e(o["url"])}" rel="sponsored nofollow noopener" target="_blank">{e(o["store"])}</a>'
+                  f'{e(buy_text(p))}</a>')
+    go += [f'<a class="btn sm alt" href="{e(o["url"])}" rel="sponsored nofollow noopener" target="_blank">{e(also_text(o))}</a>'
            for o in p.get("also", [])]
     if go:
         info.append('<p class="go">' + "".join(go) + "</p>")
@@ -1646,7 +1663,7 @@ def build_category(sec):
         meta = (f'<p class="topbuy">Best value in stock: <a href="/products/{b["id"]}"><b>{e(b["brand"])} {e(b["name"])}</b></a> '
                 f'at <b>${b["per"]:.3f}/{UNIT[kind]}</b> ({money(b["price"])}) '
                 f'<a class="btn sm" href="{e(b["url"])}" rel="sponsored nofollow noopener" target="_blank">'
-                f'Check price at {e(b.get("price_source") or b["brand"])}</a></p>') + meta
+                f'{e(buy_text(b))}</a></p>') + meta
     text = replace_block(text, "meta", meta)
     text = replace_block(text, "ld", ld_json(CAT_NAME[sec], f"/{sec}", [("Home", "/"), (CAT_NAME[sec], f"/{sec}")],
                                                items, latest_date(priced)))
@@ -1769,8 +1786,7 @@ for sec_, head_ in (("batteries", "LiFePO4 batteries"), ("power", "Power station
     xs_ = sorted([x for x in DATA[sec_] if x.get("per") is not None and x.get("availability", "in") == "in"], key=lambda x: x["per"])[:3]
     best_now.append(f"<li><b>{head_}:</b> " + ", ".join(
         f'<a href="/products/{x["id"]}">{e(_name(x))}</a> (${x["per"]:.3f}/{UNIT[x["kind"]]}'
-        + (f', <a href="{e(x["url"])}" rel="sponsored nofollow noopener" target="_blank">check price</a>' if x.get("url") else "")
-        + ")" for x in xs_) + "</li>")
+        + ")" + (f' <a class="btn sm" href="{e(x["url"])}" rel="sponsored nofollow noopener" target="_blank">BUY</a>' if x.get("url") else "") for x in xs_) + "</li>")
 home.append('<h2>Best value right now</h2><ul class="rel">' + "".join(best_now) + "</ul>")
 DIRECT = {"LiTime", "EcoFlow", "Bluetti", "Anker"}
 mv = [c for c in COMPARE if c["type"] == "model" and DIRECT & {c["x"]["brand"], c["y"]["brand"]}][:12]
@@ -1909,8 +1925,8 @@ for sec, allx in DATA.items():
                 f'<p>{e(spec)}.</p>'
                 f'<p>Ranked <b>#{rank_all} of {len(priced)}</b> {e(NOUN[kind][1])} we track by cost per {unit_w}.</p>{cmp_line}'
                 + oos_alt + (deal_body(deal) if deal else "") +
-                f'<p><a class="btn" href="{e(x["url"])}" rel="nofollow sponsored">Check today\'s price at {e(x.get("price_source") or x["brand"])}</a>'
-                + "".join(f' <a class="btn alt" href="{e(o["url"])}" rel="nofollow sponsored">Also on {e(o["store"])}</a>' for o in x.get("also", []))
+                f'<p><a class="btn" href="{e(x["url"])}" rel="nofollow sponsored noopener" target="_blank">{e(buy_text(x))} · {money(x["price"])}</a>'
+                + "".join(f' <a class="btn alt" href="{e(o["url"])}" rel="nofollow sponsored noopener" target="_blank">{e(also_text(o))}</a>' for o in x.get("also", []))
                 + '</p>'
                 f'<p><small>Price checked {e(x.get("price_date", ""))} on {e(x.get("price_source") or x["brand"])}\'s own site. '
                 f'Prices change, so check before you buy.'
